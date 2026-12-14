@@ -26,15 +26,16 @@
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:12px}
+li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:grab;user-select:none;-webkit-user-select:none}
+li.dragging{position:relative;z-index:5;cursor:grabbing;border-color:var(--red);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.grip{flex:none;width:34px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:22px;line-height:1;cursor:grab;touch-action:none}
 .ic{flex:none;width:38px;height:44px;border-radius:6px;display:grid;place-items:center;font:700 11px "Space Grotesk";background:var(--ink);color:var(--bg)}
 .ic.img{background:var(--red);color:#fff}
 .nm{flex:1;overflow:hidden}
 .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .nm small{color:var(--mut)}
-.mv{display:flex;gap:4px}
-.mv button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer}
-.mv button:disabled{opacity:.3;cursor:default}
+.del{flex:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer}
+.del:hover{color:var(--red);border-color:var(--red)}
 .empty{color:var(--mut);font-size:15px;margin-top:14px}
 </style>
 <main>
@@ -46,7 +47,7 @@ li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px 
       <input type="file" id="pick" multiple accept=".pdf,application/pdf,image/jpeg,image/png">
     </label>
     <ul id="list"></ul>
-    <p class="empty" id="empty">Aún no agregas archivos. Se unirán en el orden de la lista; usa las flechas para acomodarlos.</p>
+    <p class="empty" id="empty">Aún no agregas archivos. Se unirán en el orden de la lista; arrástralos para cambiar el orden.</p>
   </section>
 
 <style>
@@ -142,21 +143,50 @@ const fmt=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(2)+' MB';
 function render(){
   const ul=$('list');ul.textContent='';
   files.forEach((f,i)=>{
-    const li=document.createElement('li');
+    const li=document.createElement('li');li.dataset.id=f.id;
+    const g=document.createElement('button');g.className='grip';g.textContent='⠿';
+    g.setAttribute('aria-label','Mover '+f.name+'. Arrástralo o usa las flechas del teclado');
+    g.onkeydown=e=>{
+      if(e.key==='ArrowUp'&&i>0){e.preventDefault();swap(i,i-1);focusGrip(i-1)}
+      if(e.key==='ArrowDown'&&i<files.length-1){e.preventDefault();swap(i,i+1);focusGrip(i+1)}};
     const ic=document.createElement('div');ic.className='ic'+(f.pdf?'':' img');ic.textContent=f.pdf?'PDF':'IMG';
     const nm=document.createElement('div');nm.className='nm';
     const n=document.createElement('div');n.textContent=f.name;
-    const s=document.createElement('small');s.textContent=fmt(f.size);
+    const s=document.createElement('small');s.textContent=(i+1)+'° · '+fmt(f.size);
     nm.append(n,s);
-    const mv=document.createElement('div');mv.className='mv';
-    [['↑','Subir',i===0,()=>swap(i,i-1)],['↓','Bajar',i===files.length-1,()=>swap(i,i+1)],['✕','Quitar',false,()=>{files.splice(i,1);render()}]].forEach(([t,l,d,fn])=>{
-      const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',l+' '+f.name);b.disabled=d;b.onclick=fn;mv.append(b)});
-    li.append(ic,nm,mv);ul.append(li);
+    const x=document.createElement('button');x.className='del';x.textContent='✕';x.setAttribute('aria-label','Quitar '+f.name);
+    x.onclick=()=>{files.splice(i,1);render()};
+    li.append(g,ic,nm,x);ul.append(li);
+    li.addEventListener('pointerdown',e=>drag(e,li));
   });
   $('empty').hidden=files.length>0;
   $('go').disabled=!files.length;
 }
 function swap(a,b){[files[a],files[b]]=[files[b],files[a]];render()}
+function focusGrip(i){const g=$('list').children[i];if(g)g.querySelector('.grip').focus()}
+
+// Arrastrar para ordenar: con el mouse desde cualquier parte de la fila; en celular desde la manija ⠿
+function drag(e,li){
+  if(e.button>0||e.target.closest('.del'))return;
+  if(e.pointerType!=='mouse'&&!e.target.closest('.grip'))return;
+  e.preventDefault();
+  const ul=$('list'),off=e.clientY-li.getBoundingClientRect().top;
+  li.classList.add('dragging');
+  const mv=ev=>{
+    let before=null;
+    for(const sb of ul.children){if(sb===li)continue;const b=sb.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){before=sb;break}}
+    if(li.nextElementSibling!==before)ul.insertBefore(li,before);
+    li.style.transform='';
+    li.style.transform='translateY('+(ev.clientY-off-li.getBoundingClientRect().top)+'px)';
+  };
+  const up=()=>{
+    document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    const order=[...ul.children].map(x=>+x.dataset.id);
+    files.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    render();
+  };
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+}
 
 async function add(fl){
   const list=Array.from(fl||[]);

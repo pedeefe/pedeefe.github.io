@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:#b8f5d0;--card:light-dark(#f6f6f6,#151515);--acc:light-dark(#0b0b0b,#b8f5d0);--accInk:light-dark(#fff,#0b0b0b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--red:#e0242f;--redL:#ff5a63;--card:light-dark(#f6f6f6,#151515);--acc:light-dark(#0b0b0b,#e0242f);--accInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px}
-button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #2bb673;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #e0242f;outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -22,11 +22,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 <body>
 
 <style>
-header{background:var(--mint);color:#0b0b0b;padding:34px 0 30px}
+header{background:var(--red);color:#fff;padding:34px 0 30px}
 header h1{font-size:clamp(32px,6vw,50px)}
 .brand{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:14px}
 header p{margin:10px 0 0;max-width:60ch;font-size:17px}
-.lock{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#0b0b0b;color:var(--mint);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.lock{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#fff;color:#b0141e;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
 </style>
 <header>
   <div class="wrap">
@@ -42,14 +42,14 @@ main{padding:28px 0 48px}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--card);transition:border-color .15s,background .15s}
-.drop.on{border-color:#2bb673;background:light-dark(#ecfbf2,#10231a)}
+.drop.on{border-color:#e0242f;background:light-dark(#fdecec,#2a0d10)}
 .drop b{font-family:"Space Grotesk";font-size:20px}
 .drop span{color:var(--mut);font-size:14px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:12px}
 .ic{flex:none;width:38px;height:44px;border-radius:6px;display:grid;place-items:center;font:700 11px "Space Grotesk";background:var(--ink);color:var(--bg)}
-.ic.img{background:var(--mint);color:#0b0b0b}
+.ic.img{background:var(--red);color:#fff}
 .nm{flex:1;overflow:hidden}
 .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .nm small{color:var(--mut)}
@@ -84,7 +84,7 @@ aside h2{font-size:22px}
 .go{min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--accInk);font:700 18px "Space Grotesk";cursor:pointer}
 .go:disabled{opacity:.35;cursor:default}
 .bar{height:8px;border-radius:9px;background:var(--card);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#2bb673;transition:width .2s}
+.bar i{display:block;height:100%;width:0;background:#e0242f;transition:width .2s}
 #msg{font-size:14px;color:var(--mut);min-height:1.4em;margin:0}
 </style>
   <aside>
@@ -119,11 +119,11 @@ aside h2{font-size:22px}
 #res{background:#0b0b0b;color:#fff;padding:30px 0 36px}
 #res .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
 @media(max-width:640px){#res .wrap{grid-template-columns:minmax(0,1fr)}}
-#res h2{font-size:clamp(28px,5vw,42px);color:var(--mint)}
+#res h2{font-size:clamp(28px,5vw,42px);color:var(--redL)}
 #res p{margin:8px 0 0;color:#cfcfcf}
 .sizes{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;font-family:"Space Grotesk"}
 .sizes s{color:#888;font-size:20px}.sizes b{font-size:30px}
-.dl{min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--mint);color:#0b0b0b;font:700 18px "Space Grotesk";cursor:pointer}
+.dl{min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 18px "Space Grotesk";cursor:pointer}
 #dlNote{font-size:14px}
 </style>
 <section id="res" hidden>

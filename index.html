@@ -3,291 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedeefe · Junta y comprime PDF</title>
-<meta name="claude:search" content="Pedeefe es una herramienta para juntar varios PDF e imágenes en un solo archivo y comprimirlo para que pese menos. Se agregan archivos, se ordenan, se elige el nivel de compresión o un peso máximo, y se descarga el resultado. Todo se procesa en el navegador sin subir archivos. Parecida a iLovePDF o Smallpdf.">
+<title>Pedeefe · Herramientas PDF gratis y privadas</title>
+<meta name="claude:search" content="Pedeefe es una colección de herramientas gratuitas para PDF en español: juntar y comprimir, organizar páginas, separar y editar o firmar. Todo se procesa en el navegador sin subir archivos. Encabezado rojo con tarjetas para cada herramienta, parecido a iLovePDF.">
+<meta name="description" content="Junta, comprime, organiza, separa, edita y firma tus PDF gratis. Sin registro y sin subir tus archivos: todo se hace en tu navegador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--red:#e0242f;--redL:#ff5a63;--card:light-dark(#f6f6f6,#151515);--acc:light-dark(#0b0b0b,#e0242f);--accInk:#fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
-button,input,select{font:inherit;font-size:16px}
-button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #e0242f;outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:-20px}
+.tool{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.06);transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-2px);border-color:var(--red)}
+.tool svg{width:44px;height:44px;color:var(--red)}
+.tool h2{font-size:21px}
+.tool p{margin:0;color:var(--mut);font-size:15px}
+.tool span{margin-top:auto;font-weight:600;color:var(--red);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:44px}
+.why h3{font-size:19px;margin-bottom:6px}
+.why p{margin:0;color:var(--mut);font-size:15px}
+.why b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--red);margin-bottom:4px}
 </style>
 </head>
 <body>
-
-<style>
-header{background:var(--red);color:#fff;padding:34px 0 30px}
-header h1{font-size:clamp(32px,6vw,50px)}
-.brand{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:14px}
-header p{margin:10px 0 0;max-width:60ch;font-size:17px}
-.lock{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#fff;color:#b0141e;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
-</style>
 <header>
   <div class="wrap">
-    <div class="brand">pedeefe</div>
-    <h1>Junta y comprime tus PDF</h1>
-    <p>Une PDF y fotos (INE, comprobantes, actas) en un solo archivo y hazlo más ligero para subirlo a cualquier trámite.</p>
+    <div class="top">
+      <a class="brand" href="index.html">pedeefe</a>
+      <nav class="tools" aria-label="Herramientas">
+        <a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a>
+      </nav>
+    </div>
+    <h1>Todo lo que necesitas para tus PDF</h1>
+    <p>Junta, comprime, organiza, separa, edita y firma tus documentos. Gratis, sin registro y en español.</p>
     <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
   </div>
 </header>
 
-<style>
-main{padding:28px 0 48px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--card);transition:border-color .15s,background .15s}
-.drop.on{border-color:#e0242f;background:light-dark(#fdecec,#2a0d10)}
-.drop b{font-family:"Space Grotesk";font-size:20px}
-.drop span{color:var(--mut);font-size:14px}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
-ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:12px}
-.ic{flex:none;width:38px;height:44px;border-radius:6px;display:grid;place-items:center;font:700 11px "Space Grotesk";background:var(--ink);color:var(--bg)}
-.ic.img{background:var(--red);color:#fff}
-.nm{flex:1;overflow:hidden}
-.nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.nm small{color:var(--mut)}
-.mv{display:flex;gap:4px}
-.mv button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer}
-.mv button:disabled{opacity:.3;cursor:default}
-.empty{color:var(--mut);font-size:15px;margin-top:14px}
-</style>
 <main>
- <div class="wrap grid">
-  <section>
-    <label class="drop" id="drop">
-      <b>Arrastra tus archivos aquí</b>
-      <span>o toca para elegir · PDF, JPG o PNG</span>
-      <input type="file" id="pick" multiple accept=".pdf,application/pdf,image/jpeg,image/png">
-    </label>
-    <ul id="list"></ul>
-    <p class="empty" id="empty">Aún no agregas archivos. Se unirán en el orden de la lista; usa las flechas para acomodarlos.</p>
-  </section>
+  <div class="wrap">
+    <div class="grid">
+      <a class="tool" href="juntar.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="8" width="18" height="24" rx="2"/><rect x="24" y="16" width="18" height="24" rx="2"/><path d="M15 38v4h10"/></svg>
+        <h2>Juntar y comprimir</h2>
+        <p>Une varios PDF y fotos en un solo archivo y hazlo más ligero para tus trámites.</p>
+        <span>Abrir →</span>
+      </a>
+      <a class="tool" href="organizar.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="6" width="15" height="19" rx="2"/><rect x="27" y="6" width="15" height="19" rx="2"/><rect x="6" y="29" width="15" height="13" rx="2"/><path d="M30 36a7 7 0 1 0 2-5M30 29v5h5" stroke-linecap="round"/></svg>
+        <h2>Organizar páginas</h2>
+        <p>Gira, quita y reacomoda las páginas de tu PDF viendo cada una.</p>
+        <span>Abrir →</span>
+      </a>
+      <a class="tool" href="separar.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="15" height="28" rx="2"/><rect x="27" y="10" width="15" height="28" rx="2"/><path d="M24 4v40" stroke-dasharray="4 4"/></svg>
+        <h2>Separar PDF</h2>
+        <p>Saca solo las páginas que necesitas o divide el PDF en archivos sueltos.</p>
+        <span>Abrir →</span>
+      </a>
+      <a class="tool" href="editar.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 6h20l8 8v28H10z"/><path d="M16 34c3-6 5 4 8-1s3 3 7 0"/><path d="M16 18h14M16 24h10"/></svg>
+        <h2>Editar y firmar</h2>
+        <p>Escribe texto, pon tu firma y tapa lo que no quieras que se vea.</p>
+        <span>Abrir →</span>
+      </a>
+    </div>
 
-<style>
-aside{border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start;display:grid;gap:16px}
-aside h2{font-size:22px}
-.f{display:grid;gap:6px}
-.f label{font-weight:600;font-size:15px}
-.f small{color:var(--mut);font-size:13px}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);padding:4px;border-radius:12px}
-.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
-.row{display:flex;gap:8px;align-items:center}
-.f input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-.go{min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--accInk);font:700 18px "Space Grotesk";cursor:pointer}
-.go:disabled{opacity:.35;cursor:default}
-.bar{height:8px;border-radius:9px;background:var(--card);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#e0242f;transition:width .2s}
-#msg{font-size:14px;color:var(--mut);min-height:1.4em;margin:0}
-</style>
-  <aside>
-    <h2>Opciones</h2>
-    <div class="f">
-      <label>Compresión</label>
-      <div class="seg" id="lvl">
-        <button data-v="0" aria-pressed="false">Ninguna</button>
-        <button data-v="1" aria-pressed="false">Ligera</button>
-        <button data-v="2" aria-pressed="true">Media</button>
-        <button data-v="3" aria-pressed="false">Fuerte</button>
-      </div>
-      <small id="lvlHelp"></small>
+    <div class="why">
+      <div><b>100% privado</b><h3>Tus documentos no se suben</h3><p>Todo se procesa en tu propio navegador. Tu INE, contratos o recibos nunca pasan por un servidor.</p></div>
+      <div><b>Gratis</b><h3>Sin cuentas ni marcas de agua</h3><p>No necesitas registrarte y tus archivos salen limpios, sin logotipos agregados.</p></div>
+      <div><b>En español</b><h3>Hecho para trámites en México</h3><p>Pensado para juntar documentos y dejarlos debajo del peso que piden las páginas de gobierno y escuelas.</p></div>
     </div>
-    <div class="f">
-      <label for="max">Peso máximo (opcional)</label>
-      <div class="row"><input id="max" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="Ej. 2"><span>MB</span></div>
-      <small>Si el trámite pide "menos de 2 MB", escríbelo aquí y se ajusta solo.</small>
-    </div>
-    <div class="f">
-      <label for="fname">Nombre del archivo</label>
-      <input id="fname" value="documentos">
-    </div>
-    <button class="go" id="go" disabled>Crear PDF</button>
-    <div class="bar" hidden id="barW"><i id="bar"></i></div>
-    <p id="msg"></p>
-  </aside>
- </div>
+  </div>
 </main>
 
-<style>
-#res{background:#0b0b0b;color:#fff;padding:30px 0 36px}
-#res .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
-@media(max-width:640px){#res .wrap{grid-template-columns:minmax(0,1fr)}}
-#res h2{font-size:clamp(28px,5vw,42px);color:var(--redL)}
-#res p{margin:8px 0 0;color:#cfcfcf}
-.sizes{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;font-family:"Space Grotesk"}
-.sizes s{color:#888;font-size:20px}.sizes b{font-size:30px}
-.dl{min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 18px "Space Grotesk";cursor:pointer}
-#dlNote{font-size:14px}
-</style>
-<section id="res" hidden>
-  <div class="wrap">
-    <div>
-      <h2 id="resT">Listo</h2>
-      <div class="sizes"><s id="before"></s><b id="after"></b></div>
-      <p id="resD"></p>
-      <p id="dlNote"></p>
-    </div>
-    <button class="dl" id="dl">Descargar PDF</button>
-  </div>
-</section>
-
-<style>
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
-footer p{margin:0 0 6px;max-width:75ch}
-</style>
 <footer>
   <div class="wrap">
-    <p><b>Pedeefe</b> · Cómo funciona: todo se hace en tu navegador con pdf-lib y pdf.js. Nada se sube a internet.</p>
-    <p>Al comprimir, cada página se convierte en imagen: el archivo pesa mucho menos, pero el texto ya no se puede seleccionar. Si necesitas copiar texto después, usa "Ninguna".</p>
+    <p><b>Pedeefe</b> · Herramientas PDF gratis. Todo se hace en tu navegador con pdf-lib y pdf.js; nada se sube a internet.</p>
   </div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id);
-const LV=[null,{s:1.6,q:.72,t:'Buena calidad, reduce un poco.'},{s:1.25,q:.55,t:'Equilibrio entre calidad y peso. Ideal para trámites.'},{s:1,q:.4,t:'Lo más ligero posible. Puede verse algo borroso.'}];
-const EXTRA={s:.8,q:.3};
-let files=[],lvl=2,out=null,dl=null,uid=0;
-const fmt=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(2)+' MB';
-try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
-
-function render(){
-  const ul=$('list');ul.textContent='';
-  files.forEach((f,i)=>{
-    const li=document.createElement('li');
-    const ic=document.createElement('div');ic.className='ic'+(f.pdf?'':' img');ic.textContent=f.pdf?'PDF':'IMG';
-    const nm=document.createElement('div');nm.className='nm';
-    const n=document.createElement('div');n.textContent=f.name;
-    const s=document.createElement('small');s.textContent=fmt(f.size);
-    nm.append(n,s);
-    const mv=document.createElement('div');mv.className='mv';
-    [['↑','Subir',i===0,()=>swap(i,i-1)],['↓','Bajar',i===files.length-1,()=>swap(i,i+1)],['✕','Quitar',false,()=>{files.splice(i,1);render()}]].forEach(([t,l,d,fn])=>{
-      const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',l+' '+f.name);b.disabled=d;b.onclick=fn;mv.append(b)});
-    li.append(ic,nm,mv);ul.append(li);
-  });
-  $('empty').hidden=files.length>0;
-  $('go').disabled=!files.length;
-}
-function swap(a,b){[files[a],files[b]]=[files[b],files[a]];render()}
-
-async function add(fl){
-  const list=Array.from(fl||[]);
-  for(const f of list){
-    const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
-    const img=/image\/(jpeg|png)/.test(f.type);
-    if(!pdf&&!img){msg('“'+f.name+'” no es PDF, JPG ni PNG; lo omití.');continue}
-    files.push({id:++uid,name:f.name,size:f.size,pdf,png:f.type==='image/png',buf:await f.arrayBuffer()});
-  }
-  render();
-}
-const msg=t=>{$('msg').textContent=t};
-const prog=p=>{$('barW').hidden=p==null;$('bar').style.width=((p||0)*100)+'%'};
-
-async function merge(){
-  const d=await PDFLib.PDFDocument.create();
-  for(const f of files){
-    if(f.pdf){
-      let src;
-      try{src=await PDFLib.PDFDocument.load(f.buf.slice(0),{ignoreEncryption:true})}
-      catch(e){throw new Error('No pude abrir “'+f.name+'”. Puede estar dañado o protegido con contraseña.')}
-      const pg=await d.copyPages(src,src.getPageIndices());pg.forEach(p=>d.addPage(p));
-    }else{
-      const im=f.png?await d.embedPng(f.buf.slice(0)):await d.embedJpg(f.buf.slice(0));
-      const W=612,H=792,m=36,k=Math.min((W-2*m)/im.width,(H-2*m)/im.height,1);
-      const w=im.width*k,h=im.height*k,p=d.addPage([W,H]);
-      p.drawImage(im,{x:(W-w)/2,y:H-m-h,width:w,height:h});
-    }
-  }
-  return d.save();
-}
-
-async function compress(bytes,L,label){
-  const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
-  const d=await PDFLib.PDFDocument.create();
-  const c=document.createElement('canvas'),x=c.getContext('2d');
-  for(let i=1;i<=doc.numPages;i++){
-    msg(label+' · página '+i+' de '+doc.numPages);prog(i/doc.numPages);
-    const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:L.s});
-    c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);
-    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-    await pg.render({canvasContext:x,viewport:v}).promise;
-    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',L.q));
-    const im=await d.embedJpg(await blob.arrayBuffer());
-    d.addPage([v1.width,v1.height]).drawImage(im,{x:0,y:0,width:v1.width,height:v1.height});
-    pg.cleanup();
-  }
-  await doc.destroy();
-  return d.save();
-}
-
-async function build(){
-  $('go').disabled=true;$('res').hidden=true;out=null;
-  const before=files.reduce((a,f)=>a+f.size,0);
-  const maxMB=parseFloat($('max').value),max=maxMB>0?maxMB*1048576:0;
-  let note='';
-  try{
-    msg('Juntando archivos…');prog(.1);
-    const merged=await merge();
-    let best=merged;
-    const tries=max?(merged.length<=max&&!lvl?[]:LV.slice(Math.max(lvl,1)).concat(EXTRA)):(lvl?[LV[lvl]]:[]);
-    for(const [i,L] of tries.entries()){
-      const r=await compress(merged,L,tries.length>1?'Comprimiendo (intento '+(i+1)+')':'Comprimiendo');
-      if(r.length<best.length)best=r;
-      if(!max||best.length<=max)break;
-    }
-    if(lvl&&best===merged)note='Este archivo ya estaba bien optimizado; comprimirlo lo haría más pesado, así que lo dejé igual.';
-    if(max&&best.length>max)note='No logré bajarlo de '+maxMB+' MB sin que se vuelva ilegible. Prueba quitar páginas o fotos muy grandes.';
-    else if(max)note='Cumple con el límite de '+maxMB+' MB.';
-    out=best;
-    const pages=(await PDFLib.PDFDocument.load(best.slice(0),{ignoreEncryption:true})).getPageCount();
-    $('before').textContent=fmt(before);
-    $('after').textContent=fmt(best.length);
-    const pct=Math.round((1-best.length/before)*100);
-    $('resT').textContent=pct>0?'Listo: '+pct+'% más ligero':'Listo';
-    $('resD').textContent=pages+(pages===1?' página':' páginas')+' en un solo PDF. '+note;
-    $('res').hidden=false;$('dlNote').textContent='';
-    $('res').scrollIntoView({behavior:'smooth',block:'start'});
-    msg('');
-  }catch(e){msg(e.message||'Algo salió mal al procesar los archivos.')}
-  prog(null);$('go').disabled=!files.length;
-}
-
-$('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.v;
-  for(const x of $('lvl').children)x.setAttribute('aria-pressed',x===b);help()};
-function help(){$('lvlHelp').textContent=lvl?LV[lvl].t:'Solo junta los archivos, sin tocar la calidad.'}
-help();
-
-const dz=$('drop');
-$('pick').onchange=e=>{add(e.target.files);e.target.value=''};
-['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
-['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
-dz.addEventListener('drop',e=>add(e.dataTransfer.files));
-$('go').onclick=build;
-
-$('dl').onclick=async()=>{
-  if(!out)return;
-  let n=($('fname').value.trim()||'documentos').replace(/\.pdf$/i,'')+'.pdf';
-  if(!dl){
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=n;
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    $('dlNote').textContent='Descargado como '+n+'.';return}
-  try{await dl.save({filename:n,data:new Blob([out],{type:'application/pdf'})});$('dlNote').textContent='Guardado como '+n+'.'}
-  catch(e){$('dlNote').textContent=e&&e.code==='declined'?'Descarga cancelada.':'No se pudo guardar el archivo aquí. Intenta desde una computadora.'}
-};
-
-try{window.claude&&window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
-render();
-}
-</script>
 </body>
 </html>

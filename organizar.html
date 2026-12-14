@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizar páginas de un PDF: girar, quitar y reordenar · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para organizar las páginas de un PDF. Se ven miniaturas de cada página y se pueden girar, quitar y arrastrar para cambiar el orden, luego se descarga el nuevo PDF. Todo en el navegador sin subir archivos.">
+<meta name="description" content="Gira, quita y reordena las páginas de tu PDF viendo cada una. Gratis, sin registro y sin subir tus archivos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">pedeefe</a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html" aria-current="page">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a></nav>
+    </div>
+    <h1>Organiza las páginas de tu PDF</h1>
+    <p>Gira páginas que salieron de lado, quita las que no necesitas y ponlas en el orden correcto.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.bar2 .grp{display:flex;gap:8px;flex-wrap:wrap}
+#fileName{font-weight:600}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pg{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;background:var(--bg);cursor:grab}
+.pg.drag{opacity:.4}
+.pg.over{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.thumb{height:170px;display:grid;place-items:center;background:var(--card);border-radius:8px;overflow:hidden}
+.thumb canvas{max-width:100%;max-height:100%;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .2s}
+.pg .n{font-size:13px;color:var(--mut);text-align:center}
+.pg .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.pg .acts button{height:40px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.pg .acts button:disabled{opacity:.3;cursor:default}
+.pg .acts .del:hover{color:var(--red);border-color:var(--red)}
+</style>
+<main>
+  <div class="wrap">
+    <label class="drop" id="drop">
+      <b>Elige el PDF que quieres organizar</b>
+      <span>Arrástralo aquí o toca para buscarlo</span>
+      <input type="file" id="pick" accept=".pdf,application/pdf">
+    </label>
+    <div id="work" hidden>
+      <div class="bar2">
+        <div><span id="fileName"></span> · <span id="count" class="note"></span></div>
+        <div class="grp">
+          <button class="ghost" id="rotAll">↻ Girar todas</button>
+          <button class="ghost" id="reset">Deshacer cambios</button>
+          <button class="ghost" id="other">Abrir otro PDF</button>
+        </div>
+      </div>
+      <p class="note">Arrastra las páginas para cambiarlas de lugar, o usa las flechas. ↺ ↻ giran la página y ✕ la quita.</p>
+      <div class="pages" id="pages"></div>
+    </div>
+    <p class="msg" id="msg"></p>
+  </div>
+</main>
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <span id="saveInfo" class="note"></span>
+    <button class="go red" id="save">Guardar PDF</button>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Pedeefe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador con pdf-lib y pdf.js; nada se sube a internet.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+
+const $=P.$;
+let buf=null,name='',doc=null,pages=[],dragFrom=null;
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg').textContent='Elige un archivo PDF.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+
+async function load(f){
+  $('msg').textContent='Abriendo '+f.name+'…';
+  try{
+    buf=await f.arrayBuffer();name=f.name;
+    doc=await P.openPdf(buf);
+    pages=[];
+    for(let i=0;i<doc.numPages;i++){
+      const p=await doc.getPage(i+1);
+      const c=document.createElement('canvas');
+      const v1=p.getViewport({scale:1});
+      await P.render(p,Math.min(130/v1.width,150/v1.height),c);
+      pages.push({i,rot:0,c,base:p.rotate});
+    }
+    $('fileName').textContent=f.name;
+    $('drop').hidden=true;$('work').hidden=false;$('savebar').hidden=false;$('msg').textContent='';
+    draw();
+  }catch(e){$('msg').textContent='No pude abrir ese PDF. Puede estar dañado o protegido con contraseña.'}
+}
+
+function draw(){
+  const g=$('pages');g.textContent='';
+  pages.forEach((p,k)=>{
+    const d=document.createElement('div');d.className='pg';d.draggable=true;
+    const t=document.createElement('div');t.className='thumb';
+    p.c.style.transform='rotate('+p.rot+'deg)';t.append(p.c);
+    const n=document.createElement('div');n.className='n';n.textContent='Página '+(p.i+1)+(p.rot?' · girada':'');
+    const a=document.createElement('div');a.className='acts';
+    const btn=(txt,lbl,fn,dis,cls)=>{const b=document.createElement('button');b.textContent=txt;b.title=lbl;b.setAttribute('aria-label',lbl+' página '+(p.i+1));b.disabled=!!dis;if(cls)b.className=cls;b.onclick=fn;a.append(b)};
+    btn('←','Mover a la izquierda',()=>move(k,k-1),k===0);
+    btn('↺','Girar a la izquierda',()=>{p.rot=(p.rot+270)%360;draw()});
+    btn('↻','Girar a la derecha',()=>{p.rot=(p.rot+90)%360;draw()});
+    btn('✕','Quitar',()=>{pages.splice(k,1);draw()},pages.length===1,'del');
+    d.append(t,n,a);
+    d.addEventListener('dragstart',e=>{dragFrom=k;d.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+    d.addEventListener('dragend',()=>{d.classList.remove('drag')});
+    d.addEventListener('dragover',e=>{if(dragFrom==null)return;e.preventDefault();d.classList.add('over')});
+    d.addEventListener('dragleave',()=>d.classList.remove('over'));
+    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');if(dragFrom!=null&&dragFrom!==k)move(dragFrom,k);dragFrom=null});
+    g.append(d);
+  });
+  const quit=doc.numPages-pages.length;
+  $('count').textContent=pages.length+(pages.length===1?' página':' páginas')+(quit?' ('+quit+' quitada'+(quit>1?'s':'')+')':'');
+  $('saveInfo').textContent='El nuevo PDF tendrá '+pages.length+(pages.length===1?' página.':' páginas.');
+}
+function move(a,b){if(b<0||b>=pages.length)return;const [x]=pages.splice(a,1);pages.splice(b,0,x);draw()}
+$('rotAll').onclick=()=>{pages.forEach(p=>p.rot=(p.rot+90)%360);draw()};
+$('reset').onclick=()=>load(new File([buf],name,{type:'application/pdf'}));
+
+$('save').onclick=async()=>{
+  $('save').disabled=true;$('saveInfo').textContent='Creando PDF…';
+  try{
+    const src=await P.loadLib(buf),out=await PDFLib.PDFDocument.create();
+    const copied=await out.copyPages(src,pages.map(p=>p.i));
+    copied.forEach((pg,k)=>{const r=(pg.getRotation().angle+pages[k].rot)%360;pg.setRotation(PDFLib.degrees(r));out.addPage(pg)});
+    const bytes=await out.save();
+    const n=P.base(name)+'-organizado.pdf';
+    await P.save(bytes,n);
+    $('saveInfo').textContent='Listo: '+n+' ('+P.fmt(bytes.length)+').';
+  }catch(e){$('saveInfo').textContent=e&&e.code?P.saveError(e):(e.message||'Algo salió mal.')}
+  $('save').disabled=false;
+};
+
+}
+</script>
+</body>
+</html>

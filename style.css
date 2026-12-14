@@ -12,7 +12,9 @@ button,input,select{font:inherit;font-size:16px}
 /* Encabezado */
 header{background:var(--red);color:#fff;padding:16px 0 30px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.brand{font:700 24px "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0b0b0b;padding:5px 14px 5px 5px;border-radius:14px;font:700 24px "Space Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.brand .logo{width:36px;height:36px;flex:none}
+.brand .ee{color:var(--red)}
 nav.tools{display:flex;gap:4px;flex-wrap:wrap}
 nav.tools a{color:#fff;text-decoration:none;padding:0 12px;border-radius:99px;font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
 nav.tools a:hover{background:rgba(255,255,255,.18)}

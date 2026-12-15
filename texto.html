@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraer texto de un PDF para copiarlo · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para extraer el texto de un PDF, copiarlo con un botón o descargarlo como archivo .txt. Avisa qué páginas son imagen y no tienen texto. Todo en el navegador.">
+<meta name="description" content="Saca todo el texto de tu PDF para copiarlo y pegarlo donde quieras, o bajarlo como .txt. Gratis, sin registro y sin subir tus archivos.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/texto.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Extraer texto de un PDF para copiarlo · Pedeefe">
+<meta property="og:description" content="Saca todo el texto de tu PDF para copiarlo y pegarlo donde quieras, o bajarlo como .txt. Gratis, sin registro y sin subir tus archivos.">
+<meta property="og:url" content="https://pedeefe.github.io/texto.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: herramientas PDF gratis">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a><a href="index.html#herramientas">Más herramientas</a></nav>
+    </div>
+    <h1>Saca el texto de tu PDF</h1>
+    <p>Copia el texto de cualquier PDF con un solo botón, sin pelearte con la selección.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.layout{display:grid;gap:14px;margin-top:20px}
+.head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.head h2{font-size:21px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:55vh;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:8px;font-size:15px;margin:0}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+</style>
+<main>
+  <div class="wrap">
+    <label class="drop" id="drop">
+      <b>Elige el PDF del que quieres el texto</b>
+      <span>Arrástralo aquí o toca para buscarlo</span>
+      <input type="file" id="pick" accept=".pdf,application/pdf">
+    </label>
+    <p class="msg" id="msg0"></p>
+    <div class="layout" id="work" hidden>
+      <div class="head">
+        <div><h2 id="fileName"></h2><span class="note" id="stats"></span></div>
+        <div class="row">
+          <button class="go red" id="copy">Copiar todo</button>
+          <button class="ghost" id="txt">Bajar .txt</button>
+          <button class="ghost" id="other">Abrir otro PDF</button>
+        </div>
+      </div>
+      <div class="bar" id="bar"><i></i></div>
+      <label class="chk"><input type="checkbox" id="marks" checked> Marcar dónde empieza cada página</label>
+      <p class="warn" id="warn" hidden></p>
+      <textarea id="out" spellcheck="false" aria-label="Texto del PDF"></textarea>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador; nada se sube a internet.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const $=P.$;
+let name='',pages=[],busy=false;
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg0').textContent='Elige un archivo PDF.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+$('marks').onchange=show;
+
+// Une los pedazos de texto de una página respetando renglones y espacios.
+function pageText(items){
+  let out='',prev=null;
+  for(const it of items){
+    if(!('str' in it))continue;
+    const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
+    if(prev){
+      if(Math.abs(y-prev.y)>h*0.6){if(!out.endsWith('\n'))out+='\n'}
+      else if(!prev.eol&&out&&!/\s$/.test(out)&&it.str&&!/^\s/.test(it.str)&&x-prev.end>h*0.2)out+=' ';
+    }
+    out+=it.str;
+    if(it.hasEOL&&!out.endsWith('\n'))out+='\n';
+    prev={y,end:x+(it.width||0),eol:it.hasEOL};
+  }
+  return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+async function load(f){
+  if(busy)return;busy=true;
+  $('msg0').textContent='Abriendo '+f.name+'…';
+  try{
+    const doc=await P.openPdf(await f.arrayBuffer());
+    name=f.name;pages=[];
+    $('fileName').textContent=f.name;$('drop').hidden=true;$('work').hidden=false;$('msg0').textContent='';$('msg').textContent='';
+    $('out').value='';$('warn').hidden=true;$('bar').hidden=false;
+    for(let i=1;i<=doc.numPages;i++){
+      $('stats').textContent='Leyendo página '+i+' de '+doc.numPages+'…';
+      $('bar').firstChild.style.width=(i/doc.numPages*100)+'%';
+      const tc=await (await doc.getPage(i)).getTextContent();
+      pages.push(pageText(tc.items));
+    }
+    $('bar').hidden=true;show();
+  }catch(e){
+    $('drop').hidden=false;$('work').hidden=true;
+    $('msg0').innerHTML=e&&e.name==='PasswordException'?'Este PDF tiene contraseña. Primero quítasela en <a href="contrasena.html">Poner o quitar contraseña</a>.':'No pude abrir ese PDF. Puede estar dañado.';
+  }
+  busy=false;
+}
+
+function show(){
+  const marks=$('marks').checked;
+  $('out').value=pages.map((t,i)=>(marks?'——— Página '+(i+1)+' ———\n':'')+t).join(marks?'\n\n':'\n\n').trim();
+  const all=pages.join(' '),words=(all.match(/\S+/g)||[]).length;
+  $('stats').textContent=pages.length+(pages.length===1?' página · ':' páginas · ')+words.toLocaleString('es-MX')+' palabras';
+  const empty=pages.map((t,i)=>t?0:i+1).filter(Boolean);
+  if(!empty.length){$('warn').hidden=true;return}
+  $('warn').hidden=false;
+  $('warn').textContent=empty.length===pages.length
+    ?'Este PDF no tiene texto que se pueda copiar: sus páginas son fotos o escaneos. Para eso se necesita reconocer letras en la imagen (OCR), que esta herramienta todavía no hace.'
+    :(empty.length===1?'La página '+empty[0]+' no tiene texto: parece una foto o un escaneo.':'Las páginas '+empty.join(', ')+' no tienen texto: parecen fotos o escaneos.');
+}
+
+$('copy').onclick=async()=>{
+  const t=$('out').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('out').select();document.execCommand('copy')}
+  $('msg').textContent='Copiado. Ya lo puedes pegar donde quieras.';
+};
+$('txt').onclick=async()=>{
+  try{await P.save(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),P.base(name)+'.txt');$('msg').textContent='Listo: '+P.base(name)+'.txt'}
+  catch(e){$('msg').textContent=P.saveError(e)}
+};
+}
+</script>
+</body>
+</html>

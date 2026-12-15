@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poner o quitar contraseña a un PDF · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para proteger un PDF con contraseña (cifrado AES de 256 bits) o quitar la contraseña de un PDF propio cuando se conoce la clave. Usa qpdf en el navegador sin subir archivos.">
+<meta name="description" content="Protege tu PDF con contraseña o quítasela a un PDF tuyo del que sabes la clave. Gratis, sin registro y sin subir tus archivos.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/contrasena.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Poner o quitar contraseña a un PDF · Pedeefe">
+<meta property="og:description" content="Protege tu PDF con contraseña o quítasela a un PDF tuyo del que sabes la clave. Gratis, sin registro y sin subir tus archivos.">
+<meta property="og:url" content="https://pedeefe.github.io/contrasena.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: herramientas PDF gratis">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a><a href="index.html#herramientas">Más herramientas</a></nav>
+    </div>
+    <h1>Pon o quita la contraseña</h1>
+    <p>Protege tus documentos con una clave, o quítasela a un PDF tuyo para no escribirla cada vez.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.box{max-width:560px;margin:20px auto 0;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:12px}
+.tabs button{min-height:46px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:700 16px "Space Grotesk",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 14px}
+.file b{overflow-wrap:anywhere}
+.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.pw{display:flex;gap:6px}
+.pw input{flex:1}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:8px;font-size:14px;margin:0}
+.ok{color:light-dark(#1a7f37,#4ade80)}
+</style>
+<main>
+  <div class="wrap">
+    <div class="box">
+      <div class="tabs" role="group" aria-label="Qué quieres hacer">
+        <button id="tLock" aria-pressed="true">Poner contraseña</button>
+        <button id="tUnlock" aria-pressed="false">Quitar contraseña</button>
+      </div>
+      <label class="drop" id="drop">
+        <b>Elige tu PDF</b>
+        <span>Arrástralo aquí o toca para buscarlo</span>
+        <input type="file" id="pick" accept=".pdf,application/pdf">
+      </label>
+      <div class="file" id="file" hidden><div><b id="fileName"></b><br><span class="note" id="fileInfo"></span></div><button class="ghost" id="other">Cambiar</button></div>
+
+      <div id="lockForm" style="display:grid;gap:12px">
+        <label class="f">Contraseña nueva
+          <span class="pw"><input type="password" id="pw1" autocomplete="new-password"><button class="ghost" type="button" data-eye="pw1">Ver</button></span>
+        </label>
+        <label class="f">Escríbela otra vez
+          <span class="pw"><input type="password" id="pw2" autocomplete="new-password"><button class="ghost" type="button" data-eye="pw2">Ver</button></span>
+        </label>
+        <p class="warn">Apúntala en un lugar seguro. Si la olvidas, nadie podrá abrir el PDF, ni nosotros.</p>
+        <button class="go red" id="lock" disabled>Proteger y descargar</button>
+      </div>
+
+      <div id="unlockForm" style="display:grid;gap:12px" hidden>
+        <label class="f">Contraseña actual del PDF
+          <span class="pw"><input type="password" id="pw0" autocomplete="current-password"><button class="ghost" type="button" data-eye="pw0">Ver</button></span>
+        </label>
+        <p class="note" style="margin:0">Solo funciona con PDFs tuyos o de los que conoces la contraseña. Aquí no se adivinan claves.</p>
+        <button class="go red" id="unlock" disabled>Quitar contraseña y descargar</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador; nada se sube a internet.</p>
+    <p>La protección usa cifrado AES de 256 bits con <a href="https://qpdf.sourceforge.io">qpdf</a>. Para quitar una contraseña necesitas saberla: esta página no adivina ni rompe claves.</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="common.js"></script>
+<script src="lib/qpdf.js"></script>
+<script>
+{
+const $=P.$;
+let buf=null,name='',mode='lock',state=null,wasm=null;
+
+function setMode(m){
+  mode=m;$('tLock').setAttribute('aria-pressed',m==='lock');$('tUnlock').setAttribute('aria-pressed',m==='unlock');
+  $('lockForm').hidden=m!=='lock';$('unlockForm').hidden=m!=='unlock';$('msg').textContent='';info();check();
+}
+$('tLock').onclick=()=>setMode('lock');$('tUnlock').onclick=()=>setMode('unlock');
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Ver':'Ocultar'});
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg').textContent='Elige un archivo PDF.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+['pw0','pw1','pw2'].forEach(id=>$(id).addEventListener('input',btns));
+['pw0','pw1','pw2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')(mode==='lock'?$('lock'):$('unlock')).click()}));
+
+// Revisa si el PDF pide contraseña para abrirse.
+async function load(f){
+  $('msg').textContent='Revisando '+f.name+'…';
+  buf=await f.arrayBuffer();name=f.name;
+  const enc=/\/Encrypt\b/.test(new TextDecoder('latin1').decode(new Uint8Array(buf)));
+  try{const d=await P.openPdf(buf);state=enc?'restricted':'open';d.destroy()}
+  catch(e){state=e&&e.name==='PasswordException'?'locked':'broken'}
+  $('drop').hidden=true;$('file').hidden=false;$('fileName').textContent=f.name;$('msg').textContent='';
+  if(state==='locked'&&mode==='lock')setMode('unlock');else{info();check()}
+  if(state==='broken')$('msg').textContent='No pude leer ese PDF. Puede estar dañado.';
+}
+function info(){
+  if(!buf)return;
+  $('fileInfo').textContent=P.fmt(buf.byteLength)+' · '+{open:'Sin contraseña',restricted:'Abre sin contraseña, pero tiene restricciones',locked:'Tiene contraseña para abrirse',broken:'No se pudo leer'}[state];
+}
+function btns(){
+  $('lock').disabled=!buf||state==='broken'||!$('pw1').value;
+  $('unlock').disabled=!buf||state==='broken'||(state==='locked'&&!$('pw0').value);
+}
+function check(){
+  btns();
+  if(mode==='lock'&&state==='locked'&&buf)$('msg').textContent='Este PDF ya tiene contraseña. Primero quítasela.';
+  else if(mode==='unlock'&&state==='open'&&buf)$('msg').textContent='Este PDF no tiene contraseña. No hay nada que quitar.';
+  else $('msg').textContent='';
+}
+
+// Corre qpdf (compilado para el navegador) sobre el archivo.
+async function qpdf(args){
+  if(!wasm)wasm=await (await fetch('lib/qpdf.wasm')).arrayBuffer();
+  const errs=[];
+  const q=await Module({wasmBinary:wasm,noInitialRun:true,print:()=>{},printErr:t=>errs.push(t)});
+  q.FS.writeFile('/in.pdf',new Uint8Array(buf));
+  let rc;try{rc=q.callMain([...args,'/in.pdf','/out.pdf'])}catch(e){rc=e&&e.status!=null?e.status:2}
+  let out=null;try{out=q.FS.readFile('/out.pdf')}catch(e){}
+  return {rc,out,errs:errs.join('\n')};
+}
+const busy=(b,on)=>{b.disabled=on};
+
+
+$('lock').onclick=async()=>{
+  const a=$('pw1').value,b=$('pw2').value;
+  if(state==='locked'){$('msg').textContent='Este PDF ya tiene contraseña. Primero quítasela.';return}
+  if(a!==b){$('msg').textContent='Las dos contraseñas no son iguales.';return}
+  if(a.length<4){$('msg').textContent='Usa al menos 4 caracteres.';return}
+  busy($('lock'),true);$('msg').textContent='Protegiendo…';
+  try{
+    const r=await qpdf(['--encrypt',a,a,'256','--']);
+    if(!r.out||r.rc===2)throw new Error(r.errs);
+    const nm=P.base(name)+'-protegido.pdf';await P.save(r.out,nm);
+    $('msg').innerHTML='<span class="ok">Listo: '+nm.replace(/</g,'&lt;')+'.</span> Ahora pide la contraseña para abrirse.';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'No se pudo proteger este PDF.'}
+  busy($('lock'),false);btns();
+};
+
+$('unlock').onclick=async()=>{
+  if(state==='open'){$('msg').textContent='Este PDF no tiene contraseña. No hay nada que quitar.';return}
+  busy($('unlock'),true);$('msg').textContent='Quitando contraseña…';
+  try{
+    const pw=$('pw0').value,r=await qpdf((pw?['--password='+pw]:[]).concat(['--decrypt']));
+    if(/invalid password/i.test(r.errs)||r.rc===2&&!r.out){$('msg').textContent='La contraseña no es correcta. Revisa mayúsculas y minúsculas.';busy($('unlock'),false);return}
+    if(!r.out)throw new Error(r.errs);
+    const nm=P.base(name)+'-sin-contrasena.pdf';await P.save(r.out,nm);
+    $('msg').innerHTML='<span class="ok">Listo: '+nm.replace(/</g,'&lt;')+'.</span> Ya abre sin pedir contraseña.';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'No se pudo quitar la contraseña.'}
+  busy($('unlock'),false);
+};
+}
+</script>
+</body>
+</html>

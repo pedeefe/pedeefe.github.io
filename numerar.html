@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerar páginas y poner marca de agua a un PDF · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para numerar las páginas de un PDF y ponerle marca de agua de texto (diagonal, al centro o repetida), con vista previa. Todo en el navegador sin subir archivos.">
+<meta name="description" content="Agrega números de página y una marca de agua como &quot;Solo para trámite de beca&quot; a tu PDF. Gratis, sin registro y sin subir tus archivos.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/numerar.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Numerar páginas y poner marca de agua a un PDF · Pedeefe">
+<meta property="og:description" content="Agrega números de página y una marca de agua como &quot;Solo para trámite de beca&quot; a tu PDF. Gratis, sin registro y sin subir tus archivos.">
+<meta property="og:url" content="https://pedeefe.github.io/numerar.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: herramientas PDF gratis">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a><a href="index.html#herramientas">Más herramientas</a></nav>
+    </div>
+    <h1>Numera y pon marca de agua</h1>
+    <p>Agrega números de página y un texto como &quot;Solo para trámite de beca&quot; para que nadie use tus copias para otra cosa.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}
+aside{border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start;display:grid;gap:14px}
+aside h2{font-size:21px}
+.sec{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.sec>label.chk{font:700 18px "Space Grotesk",sans-serif}
+.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{width:100%;accent-color:var(--red)}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;font-size:13px;padding:0 10px}
+.prev{position:sticky;top:12px;align-self:start;display:grid;gap:8px;justify-items:center;background:var(--card);border-radius:14px;padding:16px}
+.prev canvas{max-width:100%;height:auto!important;box-shadow:0 2px 10px rgba(0,0,0,.2);background:#fff}
+.pnav{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+[data-off] .body{opacity:.4;pointer-events:none}
+</style>
+<main>
+  <div class="wrap">
+    <label class="drop" id="drop">
+      <b>Elige tu PDF</b>
+      <span>Arrástralo aquí o toca para buscarlo</span>
+      <input type="file" id="pick" accept=".pdf,application/pdf">
+    </label>
+    <p class="msg" id="msg0"></p>
+    <div class="layout" id="work" hidden>
+      <aside>
+        <div><h2 id="fileName"></h2><span class="note" id="count"></span></div>
+        <div class="sec" id="secNum">
+          <label class="chk"><input type="checkbox" id="numOn" checked> Numerar páginas</label>
+          <div class="body" style="display:grid;gap:10px">
+            <div class="two">
+              <label class="f">Dónde
+                <select id="pos"><option value="bc">Abajo al centro</option><option value="br">Abajo a la derecha</option><option value="tr">Arriba a la derecha</option><option value="bl">Abajo a la izquierda</option></select>
+              </label>
+              <label class="f">Cómo se ve
+                <select id="fmt"><option value="n">1</option><option value="p">Página 1</option><option value="pt" selected>Página 1 de 10</option><option value="nt">1 / 10</option></select>
+              </label>
+            </div>
+            <div class="two">
+              <label class="f">Empezar en <input type="number" id="start" value="1" min="0" inputmode="numeric"></label>
+              <label class="f">Tamaño <select id="nsize"><option value="9">Chico</option><option value="11" selected>Normal</option><option value="14">Grande</option></select></label>
+            </div>
+            <label class="chk"><input type="checkbox" id="skip"> No numerar la primera página (portada)</label>
+          </div>
+        </div>
+        <div class="sec" id="secWm">
+          <label class="chk"><input type="checkbox" id="wmOn" checked> Marca de agua</label>
+          <div class="body" style="display:grid;gap:10px">
+            <label class="f">Texto <input type="text" id="wm" value="Solo para trámite de beca" maxlength="80"></label>
+            <div class="chips" id="chips"><button class="ghost">Solo para trámite de beca</button><button class="ghost">Copia</button><button class="ghost">Confidencial</button><button class="ghost">Solo para trámite</button></div>
+            <div class="two">
+              <label class="f">Estilo
+                <select id="style"><option value="diag">Diagonal grande</option><option value="tile">Repetida en toda la hoja</option><option value="center">Horizontal al centro</option></select>
+              </label>
+              <label class="f">Color
+                <select id="color"><option value="gray">Gris</option><option value="red">Rojo</option><option value="blue">Azul</option><option value="black">Negro</option></select>
+              </label>
+            </div>
+            <label class="f">Transparencia <input type="range" id="op" min="10" max="80" value="30"></label>
+          </div>
+        </div>
+        <button class="go red" id="save">Descargar PDF</button>
+        <button class="ghost" id="other">Abrir otro PDF</button>
+        <p class="msg" id="msg"></p>
+      </aside>
+      <section class="prev">
+        <canvas id="cv" aria-label="Vista previa"></canvas>
+        <div class="pnav"><button class="ghost ico" id="prevP" aria-label="Página anterior">‹</button><span id="pinfo"></span><button class="ghost ico" id="nextP" aria-label="Página siguiente">›</button></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador; nada se sube a internet.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const $=P.$,{PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+let buf=null,name='',n=0,pv=0,timer=0,ticket=0;
+const COLORS={gray:rgb(.45,.45,.45),red:rgb(.88,.14,.18),blue:rgb(.1,.3,.75),black:rgb(0,0,0)};
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg0').textContent='Elige un archivo PDF.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+
+async function load(f){
+  $('msg0').textContent='Abriendo '+f.name+'…';
+  try{
+    const b=await f.arrayBuffer();
+    const d=await PDFDocument.load(b.slice(0));
+    buf=b;name=f.name;n=d.getPageCount();pv=0;
+    $('fileName').textContent=f.name;$('count').textContent=n+(n===1?' página':' páginas');
+    $('drop').hidden=true;$('work').hidden=false;$('msg0').textContent='';$('msg').textContent='';
+    refresh();
+  }catch(e){$('msg0').innerHTML=/encrypt/i.test(e&&e.message)?'Este PDF tiene contraseña. Primero quítasela en <a href="contrasena.html">Poner o quitar contraseña</a>.':'No pude abrir ese PDF. Puede estar dañado.'}
+}
+
+// Solo letras que entiende la fuente básica del PDF (acentos y ñ sí).
+const clean=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'');
+
+function label(i){
+  const first=$('skip').checked?1:0;if(i<first)return '';
+  const st=parseInt($('start').value,10);const num=(isNaN(st)?1:st)+i-first,tot=(isNaN(st)?1:st)+n-1-first;
+  return {n:''+num,p:'Página '+num,pt:'Página '+num+' de '+tot,nt:num+' / '+tot}[$('fmt').value];
+}
+
+// Convierte una posición "como se ve" a coordenadas reales de la página (aunque esté girada).
+function placer(page){
+  const r=((page.getRotation().angle%360)+360)%360,b=page.getCropBox();
+  const W=b.width,H=b.height,vw=r%180?H:W,vh=r%180?W:H;
+  const map=(vx,vy)=>{
+    if(r===90)return [b.x+W-vy,b.y+vx];
+    if(r===180)return [b.x+W-vx,b.y+H-vy];
+    if(r===270)return [b.x+vy,b.y+H-vx];
+    return [b.x+vx,b.y+vy];
+  };
+  // Dibuja texto con su centro en (cx,cy) visual, girado a grados visuales.
+  const text=(s,font,size,cx,cy,ang,opts)=>{
+    const w=font.widthOfTextAtSize(s,size),h=font.heightAtSize(size,{descender:false});
+    const a=ang*Math.PI/180,ox=cx-(Math.cos(a)*w/2-Math.sin(a)*h*0.4),oy=cy-(Math.sin(a)*w/2+Math.cos(a)*h*0.4);
+    const [x,y]=map(ox,oy);
+    page.drawText(s,Object.assign({x,y,size,font,rotate:degrees(ang+r)},opts));
+  };
+  return {vw,vh,text};
+}
+
+async function build(only){
+  const doc=await PDFDocument.load(buf.slice(0));
+  const reg=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
+  const pages=doc.getPages(),numOn=$('numOn').checked,wmOn=$('wmOn').checked,wm=clean($('wm').value.trim());
+  const color=COLORS[$('color').value],op=+$('op').value/100,style=$('style').value,ns=+$('nsize').value,pos=$('pos').value;
+  pages.forEach((page,i)=>{
+    if(only!=null&&i!==only)return;
+    const {vw,vh,text}=placer(page);
+    if(wmOn&&wm){
+      const o={color,opacity:op};
+      if(style==='diag'){
+        const ang=Math.atan2(vh,vw)*180/Math.PI,diag=Math.hypot(vw,vh);
+        const size=Math.min(diag*0.75/bold.widthOfTextAtSize(wm,1),vh*0.16);
+        text(wm,bold,size,vw/2,vh/2,ang,o);
+      }else if(style==='center'){
+        const size=Math.min(vw*0.8/bold.widthOfTextAtSize(wm,1),vh*0.1);
+        text(wm,bold,size,vw/2,vh/2,0,o);
+      }else{
+        // Filas paralelas al texto, inclinadas 30°, que cubren toda la hoja.
+        const size=Math.max(12,Math.min(vw,vh)/22),w=bold.widthOfTextAtSize(wm,size),su=w+size*3,sv=size*4.5,a=Math.PI/6,R=Math.hypot(vw,vh)/2+su;
+        let row=0;for(let v=-R;v<=R;v+=sv,row++)for(let u=-R+(row%2)*su/2;u<=R;u+=su){
+          const x=vw/2+u*Math.cos(a)-v*Math.sin(a),y=vh/2+u*Math.sin(a)+v*Math.cos(a);
+          if(x<-w||x>vw+w||y<-w||y>vh+w)continue;text(wm,bold,size,x,y,30,o)}
+      }
+    }
+    if(numOn){
+      const s=label(i);if(!s)return;
+      const m=Math.max(18,Math.min(vw,vh)*0.045),w=reg.widthOfTextAtSize(s,ns);
+      const cx={bc:vw/2,br:vw-m-w/2,tr:vw-m-w/2,bl:m+w/2}[pos],cy=pos==='tr'?vh-m:m;
+      text(s,reg,ns,cx,cy,0,{color:rgb(.15,.15,.15)});
+    }
+  });
+  if(only!=null){const one=await PDFDocument.create();const [p]=await one.copyPages(doc,[only]);one.addPage(p);return one.save()}
+  return doc.save();
+}
+
+function refresh(){clearTimeout(timer);timer=setTimeout(preview,180)}
+async function preview(){
+  const my=++ticket;
+  try{
+    const bytes=await build(pv);if(my!==ticket)return;
+    const d=await pdfjsLib.getDocument({data:bytes}).promise;const page=await d.getPage(1);
+    const v=page.getViewport({scale:1}),box=$('cv').parentElement.clientWidth-32;
+    if(my!==ticket)return;
+    await P.render(page,Math.min(box/v.width,620/v.height,1.6),$('cv'));
+    $('pinfo').textContent='Página '+(pv+1)+' de '+n;$('prevP').disabled=pv===0;$('nextP').disabled=pv>=n-1;
+  }catch(e){$('msg').textContent='No pude mostrar la vista previa.'}
+}
+$('prevP').onclick=()=>{if(pv>0){pv--;refresh()}};
+$('nextP').onclick=()=>{if(pv<n-1){pv++;refresh()}};
+['numOn','wmOn'].forEach(id=>$(id).addEventListener('change',()=>{$(id==='numOn'?'secNum':'secWm').toggleAttribute('data-off',!$(id).checked)}));
+document.querySelectorAll('aside input,aside select').forEach(el=>el.addEventListener('input',refresh));
+$('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('wm').value=e.target.textContent;$('wmOn').checked=true;$('secWm').removeAttribute('data-off');refresh()}};
+
+$('save').onclick=async()=>{
+  if(!$('numOn').checked&&!($('wmOn').checked&&$('wm').value.trim())){$('msg').textContent='Activa los números o escribe una marca de agua.';return}
+  $('save').disabled=true;$('msg').textContent='Creando PDF…';
+  try{
+    const bytes=await build(),nm=P.base(name)+($('wmOn').checked&&$('wm').value.trim()?'-marca':'')+($('numOn').checked?'-numerado':'')+'.pdf';
+    await P.save(bytes,nm);$('msg').textContent='Listo: '+nm+' ('+P.fmt(bytes.length)+').';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Algo salió mal.'}
+  $('save').disabled=false;
+};
+}
+</script>
+</body>
+</html>

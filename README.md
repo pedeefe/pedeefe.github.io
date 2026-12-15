@@ -6,7 +6,13 @@ Herramientas PDF gratis, en español y privadas: todo se procesa en el navegador
 - **Organizar** (`organizar.html`): gira, quita y reordena páginas.
 - **Separar** (`separar.html`): saca algunas páginas o divide cada página en su propio PDF (.zip).
 - **Editar y firmar** (`editar.html`): escribe texto, pon tu firma y tapa con corrector.
+- **Foto a PDF** (`foto-a-pdf.html`): toma foto a un documento, ajusta las esquinas y queda como escaneado. Las credenciales (INE) van a tamaño real.
+- **PDF a JPG** (`pdf-a-jpg.html`): cada página como imagen; descarga, comparte o baja todas en .zip.
+- **Numerar y marca de agua** (`numerar.html`): números de página y texto de marca de agua con vista previa.
+- **Poner o quitar contraseña** (`contrasena.html`): cifrado AES-256 o quitar la clave conociéndola (qpdf en WebAssembly, en `lib/`).
+- **Llenar formulario** (`formulario.html`): escribe en los campos de un formulario PDF.
+- **Extraer texto** (`texto.html`): copia o descarga el texto del PDF.
 
 Página: https://pedeefe.github.io
 
-Hecho con [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/) y [JSZip](https://stuk.github.io/jszip/).
+Hecho con [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/) , [JSZip](https://stuk.github.io/jszip/) y [qpdf](https://qpdf.sourceforge.io) compilado a WebAssembly ([qpdf-wasm](https://github.com/neslinesli93/qpdf-wasm), licencias Apache-2.0 e ISC).

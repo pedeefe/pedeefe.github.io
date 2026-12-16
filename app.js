@@ -21,7 +21,7 @@
   };
   const MSG = T.msg;
   // Buzón de ideas: llegan por correo con FormSubmit (formsubmit.co), sin servidor propio.
-  const IDEAS = 'https://formsubmit.co/ajax/pedeefe.mx@gmail.com';
+  const IDEAS = 'https://formsubmit.co/pedeefe.mx@gmail.com';
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -116,15 +116,17 @@
       const idea = box.idea.value.trim(), mail = box.email.value.trim();
       if (!idea) { msg.textContent = T.empty; return; }
       if (box._honey.value) { done(); return; }
-      sendB.disabled = true; msg.textContent = T.sending;
-      try {
-        const r = await fetch(IDEAS, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ idea, email: mail || '(sin correo)', pagina: location.pathname, idioma: EN ? 'en' : 'es', _subject: T.subj, _template: 'table', _captcha: 'false' }) });
-        if (!r.ok) throw 0;
-        box.querySelector('.pd-row').remove(); box.querySelectorAll('.pd-f').forEach(n => n.remove());
-        msg.textContent = T.thanks; msg.style.color = 'var(--ink)';
-        const c = el('button', 'go red', T.ok); c.type = 'button'; c.onclick = done; box.append(c); c.focus();
-      } catch (err) { msg.textContent = T.fail; sendB.disabled = false; }
+      // Se manda como formulario normal a un marco oculto: no hay que esperar la respuesta del servicio.
+      let fr = document.getElementById('pd-idea-frame');
+      if (!fr) { fr = el('iframe'); fr.id = fr.name = 'pd-idea-frame'; fr.hidden = true; fr.title = 'envio'; document.body.append(fr); }
+      const f = el('form'); f.method = 'POST'; f.action = IDEAS; f.target = 'pd-idea-frame'; f.hidden = true;
+      const add = (k, v) => { const i = el('input'); i.type = 'hidden'; i.name = k; i.value = v; f.append(i); };
+      add('idea', idea); add('email', mail || '-'); add('pagina', location.pathname); add('idioma', EN ? 'en' : 'es');
+      add('_subject', T.subj); add('_template', 'table'); add('_captcha', 'false');
+      document.body.append(f); f.submit(); setTimeout(() => f.remove(), 1000);
+      box.querySelector('.pd-row').remove(); box.querySelectorAll('.pd-f').forEach(n => n.remove());
+      msg.textContent = T.thanks; msg.style.color = 'var(--ink)';
+      const c = el('button', 'go red', T.ok); c.type = 'button'; c.onclick = done; box.append(c); c.focus();
     };
     document.body.append(bg, box); box.querySelector('textarea').focus();
   }

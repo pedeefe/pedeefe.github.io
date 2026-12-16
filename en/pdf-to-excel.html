@@ -79,7 +79,7 @@ table.xl td.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="top2">
         <div><h2 id="fileName"></h2><span class="note" id="count"></span></div>
         <div class="opts">
-          <label>Excel sheets <select id="split"><option value="page">One per PDF page</option><option value="one">Everything in one sheet</option></select></label>
+          <label>Excel sheets <select id="split"><option value="one">Everything in one sheet</option><option value="page">One per PDF page</option></select></label>
           <label>Numbers <select id="nums"><option value="mx">1,234.50</option><option value="eu">1.234,50</option><option value="text">Keep as text</option></select></label>
         </div>
       </div>
@@ -126,39 +126,164 @@ async function load(f){
   build();show(0);
 }
 
-// Renglones de una página: cada renglón es una lista de "pedazos" con su posición horizontal.
+/* ---------- Leer la página ----------
+   Cada página se vuelve una lista de bloques, de arriba hacia abajo:
+   - tablas con líneas dibujadas (se usan las líneas para saber dónde empieza y termina cada celda),
+   - tablas sin líneas (se adivinan las columnas por cómo está alineado el texto),
+   - renglones de texto normal (títulos, párrafos), que van en la columna A. */
 async function readPage(page){
-  const v=page.getViewport({scale:1}),tc=await page.getTextContent();
-  const it=tc.items.filter(i=>'str' in i&&i.str.trim()).map(i=>{const [x,y]=v.convertToViewportPoint(i.transform[4],i.transform[5]);
-    const h=Math.hypot(i.transform[2],i.transform[3])||10;return {s:i.str,x,y,h,x1:x+i.width}});
-  it.sort((a,b)=>a.y-b.y||a.x-b.x);
-  const rows=[];
-  for(const t of it){const r=rows.find(r=>Math.abs(r.y-t.y)<Math.min(r.h,t.h)*0.45);if(r){r.items.push(t);r.h=Math.max(r.h,t.h)}else rows.push({y:t.y,h:t.h,items:[t]})}
-  rows.sort((a,b)=>a.y-b.y);
-  // Une pedazos muy pegados (misma celda) y separa donde hay hueco.
-  return rows.map(r=>{r.items.sort((a,b)=>a.x-b.x);const cells=[];
-    for(const t of r.items){const c=cells[cells.length-1];const gap=c?t.x-c.x1:1e9;
-      if(c&&gap<t.h*0.9){c.s+=(gap>t.h*0.12&&!c.s.endsWith(' ')&&!t.s.startsWith(' ')?' ':'')+t.s;c.x1=Math.max(c.x1,t.x1)}else cells.push({s:t.s,x:t.x,x1:t.x1})}
-    cells.forEach(c=>c.s=c.s.replace(/\s+/g,' ').trim());return {y:r.y,cells:cells.filter(c=>c.s),w:v.width}}).filter(r=>r.cells.length);
+  const tc=await page.getTextContent();
+  // Leemos la página en el sentido en que va el texto (por si la página o el texto están girados).
+  const votes={};for(const i of tc.items){if(!i.str||!i.str.trim())continue;const a=(Math.round(Math.atan2(i.transform[1],i.transform[0])*2/Math.PI)*90+360)%360;votes[a]=(votes[a]||0)+i.str.length}
+  const ang=+(Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0]||0);
+  const v=page.getViewport({scale:1,rotation:ang});
+  const items=[];
+  for(const i of tc.items){
+    if(!('str' in i)||!i.str.trim())continue;
+    const [x,y]=v.convertToViewportPoint(i.transform[4],i.transform[5]);
+    const h=Math.hypot(i.transform[2],i.transform[3])||10,cw=i.str.length?i.width/i.str.length:h*0.5;
+    // Algunos PDF ponen una fila entera en un solo pedazo con espacios de relleno: lo partimos.
+    const re=/\S+(?: \S+)*/g;let m;
+    while((m=re.exec(i.str))){const x0=x+m.index*cw;items.push({s:m[0],x:x0,x1:x0+m[0].length*cw,y,h})}
+  }
+  const segs=await ruling(page,v);
+  const grids=findGrids(segs);
+  const blocks=[];
+  for(const g of grids){const t=gridTable(g,items);if(t)blocks.push(t)}
+  const rest=items.filter(t=>!t.used);
+  blocks.push(...textBlocks(rest,v.width));
+  blocks.sort((a,b)=>a.y-b.y);blocks.H=v.height;
+  return blocks;
 }
 
-// Columnas: huecos verticales que ningún pedazo atraviesa.
-function columns(rows){
-  if(!rows.length)return [];
-  const W=rows[0].w,occ=new Uint16Array(Math.ceil(W)+2);
-  const usable=rows.filter(r=>r.cells.length>1||(r.cells[0].x1-r.cells[0].x)<W*0.35);
-  (usable.length?usable:rows).forEach(r=>r.cells.forEach(c=>{for(let x=Math.max(0,Math.floor(c.x));x<=Math.min(W,Math.ceil(c.x1));x++)occ[x]++}));
-  const bounds=[];let inGap=false,start=0;
-  for(let x=0;x<=W+1;x++){const empty=!occ[x];
-    if(empty&&!inGap){inGap=true;start=x}
-    if(!empty&&inGap){inGap=false;if(start>0)bounds.push((start+x)/2)}}
-  return bounds;
+/* Líneas y rectángulos dibujados en la página (en coordenadas de la vista, y hacia abajo). */
+async function ruling(page,v){
+  const ops=await page.getOperatorList(),O=pdfjsLib.OPS,out=[];
+  const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+  let ctm=v.transform.slice();const stack=[];let path=[];
+  const pt=(x,y)=>[ctm[0]*x+ctm[2]*y+ctm[4],ctm[1]*x+ctm[3]*y+ctm[5]];
+  for(let k=0;k<ops.fnArray.length;k++){const f=ops.fnArray[k],a=ops.argsArray[k];
+    if(f===O.save)stack.push(ctm.slice());
+    else if(f===O.restore){if(stack.length)ctm=stack.pop()}
+    else if(f===O.transform)ctm=mul(ctm,a);
+    else if(f===O.constructPath){const sub=a[0],c=a[1];let j=0,cur=null,first=null;
+      for(const o of sub){
+        if(o===O.moveTo){cur=first=pt(c[j],c[j+1]);j+=2}
+        else if(o===O.lineTo){const p2=pt(c[j],c[j+1]);j+=2;if(cur)path.push([cur,p2]);cur=p2}
+        else if(o===O.rectangle){const x=c[j],y=c[j+1],w=c[j+2],h=c[j+3];j+=4;
+          const A=pt(x,y),B=pt(x+w,y),C=pt(x+w,y+h),D=pt(x,y+h);path.push([A,B],[B,C],[C,D],[D,A]);cur=first=A}
+        else if(o===O.curveTo)j+=6;else if(o===O.curveTo2||o===O.curveTo3)j+=4;
+        else if(o===O.closePath){if(cur&&first)path.push([cur,first]);cur=first}
+      }}
+    else if(f===O.stroke||f===O.closeStroke||f===O.fill||f===O.eoFill||f===O.fillStroke||f===O.eoFillStroke||f===O.closeFillStroke||f===O.closeEOFillStroke){out.push(...path);path=[]}
+    else if(f===O.endPath)path=[];
+  }
+  // Solo nos sirven las horizontales y verticales.
+  const H=[],V=[];
+  for(const [p,q] of out){const dx=Math.abs(p[0]-q[0]),dy=Math.abs(p[1]-q[1]);
+    if(dy<1.5&&dx>4)H.push({y:(p[1]+q[1])/2,a:Math.min(p[0],q[0]),b:Math.max(p[0],q[0])});
+    else if(dx<1.5&&dy>4)V.push({x:(p[0]+q[0])/2,a:Math.min(p[1],q[1]),b:Math.max(p[1],q[1])})}
+  return {H,V};
 }
-function tableOf(rows){
-  const b=columns(rows),n=b.length+1;
-  return rows.map(r=>{const out=new Array(n).fill('');
-    if(r.cells.length===1&&r.cells[0].x1-r.cells[0].x>=r.w*0.35){out[0]=r.cells[0].s;return out} // títulos largos van en la columna A
-    r.cells.forEach(c=>{let k=0;while(k<b.length&&(c.x+c.x1)/2>b[k])k++;out[k]=out[k]?out[k]+' '+c.s:c.s});return out});
+const uniq=(vals,tol)=>{vals=vals.slice().sort((a,b)=>a-b);const o=[];for(const x of vals)if(!o.length||x-o[o.length-1]>tol)o.push(x);return o};
+// Grupos de líneas que se cruzan = una tabla con cuadrícula.
+function findGrids({H,V}){
+  if(H.length+V.length>3000)return []; // página llena de dibujos: mejor no buscar cuadrícula
+  const all=[...H.map(h=>({k:'h',...h})),...V.map(v=>({k:'v',...v}))],par=all.map((_,i)=>i);
+  const root=i=>{while(par[i]!==i)i=par[i]=par[par[i]];return i};
+  const T=2.5;
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const A=all[i],B=all[j];let hit=false;
+    if(A.k!==B.k){const h=A.k==='h'?A:B,v=A.k==='h'?B:A;hit=v.x>=h.a-T&&v.x<=h.b+T&&h.y>=v.a-T&&h.y<=v.b+T}
+    else if(A.k==='h')hit=Math.abs(A.y-B.y)<T&&A.a<=B.b+T&&B.a<=A.b+T;
+    else hit=Math.abs(A.x-B.x)<T&&A.a<=B.b+T&&B.a<=A.b+T;
+    if(hit)par[root(i)]=root(j)}
+  const groups={};all.forEach((s,i)=>{(groups[root(i)]=groups[root(i)]||[]).push(s)});
+  const out=[];
+  for(const g of Object.values(groups)){
+    const hs=g.filter(s=>s.k==='h'),vs=g.filter(s=>s.k==='v');if(hs.length<2||vs.length<2)continue;
+    const xs=uniq(vs.map(s=>s.x),3),ys=uniq(hs.map(s=>s.y),3);
+    if(xs.length<2||ys.length<2||(xs.length-1)*(ys.length-1)<2)continue; // un solo recuadro no es tabla
+    out.push({xs,ys,vs,hs,x0:xs[0],x1:xs[xs.length-1],y0:ys[0],y1:ys[ys.length-1]});
+  }
+  return out;
+}
+// Junta el texto de una celda: renglón por renglón, con espacios donde van.
+function joinText(ts,cw){
+  ts.sort((a,b)=>a.y-b.y||a.x-b.x);const lines=[];
+  for(const t of ts){const l=lines[lines.length-1];if(l&&Math.abs(l.y-t.y)<Math.min(l.h,t.h)*0.5)l.it.push(t);else lines.push({y:t.y,h:t.h,it:[t]})}
+  const L=lines.map(l=>{l.it.sort((a,b)=>a.x-b.x);let s='',e=null;
+    for(const t of l.it){if(e!==null&&t.x-e>t.h*0.1&&!s.endsWith(' '))s+=' ';s+=t.s;e=t.x1}
+    return {s:s.trim(),w:e-l.it[0].x}});
+  let out='';
+  L.forEach((l,i)=>{if(!i){out=l.s;return}const p=L[i-1];
+    // Palabra que no cabía y el PDF partió sin guion: el renglón de arriba es una sola "palabra" que llena la celda.
+    const cut=cw&&!/\s/.test(p.s)&&!/[.,;:)\]]$/.test(p.s)&&p.w>cw*0.8&&/^[a-záéíóúñü]/.test(l.s);
+    out+=(cut||/[-/]$/.test(out)?'':' ')+l.s});
+  return out.replace(/\s+/g,' ').trim();
+}
+function gridTable(g,items){
+  const {xs,ys}=g,nc=xs.length-1,nr=ys.length-1,cells=[...Array(nr)].map(()=>[...Array(nc)].map(()=>[]));
+  let any=false;
+  for(const t of items){
+    if(t.used)continue;const cy=t.y-t.h*0.3,sx=t.x+Math.min(2,(t.x1-t.x)/2);
+    if(cy<g.y0||cy>g.y1||sx<g.x0||sx>g.x1)continue;
+    let r=0;while(r<nr-1&&cy>ys[r+1])r++;let c=0;while(c<nc-1&&sx>xs[c+1])c++;
+    cells[r][c].push(t);t.used=true;any=true}
+  if(!any)return null;
+  const rows=cells.map(r=>r.map((ts,c)=>joinText(ts,xs[c+1]-xs[c]-4))).filter(r=>r.some(x=>x));
+  return {y:g.y0,table:true,rows};
+}
+
+/* Texto sin cuadrícula */
+const BUL=/^([•·▪◦‣●○■□\-–*]|\d{1,2}[.)]|[a-z][.)])$/;
+function textBlocks(items,W){
+  items.sort((a,b)=>a.y-b.y||a.x-b.x);
+  const rows=[];
+  for(const t of items){const r=rows.find(r=>Math.abs(r.y-t.y)<Math.min(r.h,t.h)*0.45);if(r){r.it.push(t);r.h=Math.max(r.h,t.h)}else rows.push({y:t.y,h:t.h,it:[t]})}
+  rows.sort((a,b)=>a.y-b.y);
+  // Celdas de cada renglón: se separa donde hay un hueco más grande que un espacio normal.
+  for(const r of rows){r.it.sort((a,b)=>a.x-b.x);const cells=[];
+    for(const t of r.it){const c=cells[cells.length-1],gap=c?t.x-c.x1:1e9;
+      if(c&&(gap<t.h*0.8||(cells.length===1&&BUL.test(c.s)))){c.s+=(gap>t.h*0.1?' ':'')+t.s;c.x1=Math.max(c.x1,t.x1)}else cells.push({s:t.s,x:t.x,x1:t.x1})}
+    r.cells=cells}
+  // Tramos de tabla: renglones seguidos con 2 o más celdas (y los renglones cortos que continúan una celda).
+  const blocks=[];let run=null;
+  const close=()=>{if(run){blocks.push(run.rows.length>1?looseTable(run.rows):{y:run.rows[0].y,rows:[run.rows[0].cells.map(c=>c.s)]});run=null}};
+  for(let i=0;i<rows.length;i++){const r=rows[i],prev=i?rows[i-1]:null,gap=prev?r.y-prev.y:1e9;
+    const multi=r.cells.length>1,narrow=r.cells.length===1&&(r.cells[0].x1-r.cells[0].x)<W*0.4;
+    if(run&&gap>Math.max(r.h,prev.h)*2.6)close();
+    if(multi||(run&&narrow&&gap<Math.max(r.h,prev.h)*1.7)){if(!run)run={rows:[]};run.rows.push(r)}
+    else{close();const s=r.cells.map(c=>c.s).join(' '),pb=blocks[blocks.length-1];
+      // Párrafo que sigue en el renglón de abajo: va en la misma celda.
+      if(pb&&pb.para&&gap<Math.max(r.h,prev.h)*1.6&&!/^([•·▪◦‣●○■□\-–*]|\d{1,2}[.)])\s/.test(s)&&pb.w>W*0.45){pb.rows[0][0]+=' '+s;pb.w=r.cells[r.cells.length-1].x1-r.cells[0].x;continue}
+      blocks.push({y:r.y,para:true,w:r.cells[r.cells.length-1].x1-r.cells[0].x,rows:[[s]]})}
+  }
+  close();
+  return blocks;
+}
+// Columnas de una tabla sin líneas: huecos verticales que (casi) ningún renglón atraviesa.
+function looseTable(rows){
+  const x0=Math.min(...rows.flatMap(r=>r.cells.map(c=>c.x))),x1=Math.max(...rows.flatMap(r=>r.cells.map(c=>c.x1)));
+  const n=Math.ceil(x1-x0)+2,occ=new Uint16Array(n),h=rows.map(r=>r.h).sort((a,b)=>a-b)[rows.length>>1];
+  const tol=rows.length>=8?Math.floor(rows.length*0.06):0;
+  for(const r of rows)for(const c of r.cells)for(let x=Math.floor(c.x-x0);x<=Math.ceil(c.x1-x0);x++)occ[x]++;
+  const b=[];let st=-1;
+  for(let x=0;x<n;x++){const empty=occ[x]<=tol;
+    if(empty&&st<0)st=x;
+    if(!empty&&st>=0){if(st>0&&x-st>=h*0.4)b.push(x0+(st+x)/2);st=-1}}
+  const nc=b.length+1,colOf=x=>{let k=0;while(k<b.length&&x>b[k])k++;return k};
+  const out=[];
+  for(const r of rows){const o=new Array(nc).fill('');
+    for(const c of r.cells){const a=colOf(c.x),z=colOf(c.x1),k=a===z?a:a;o[k]=o[k]?o[k]+' '+c.s:c.s}
+    // Renglón que solo continúa el texto de arriba (sin nada en la primera columna): se une a la fila anterior.
+    const last=out[out.length-1],filled=o.filter(Boolean).length;
+    if(last&&!o[0]&&r.y-last._y<r.h*1.7&&filled<=Math.max(1,last.filter(Boolean).length/2)){
+      o.forEach((v,k)=>{if(v)last[k]=last[k]?last[k]+' '+v:v});last._y=r.y;continue}
+    o._y=r.y;out.push(o)}
+  return {y:rows[0].y,table:true,rows:out.map(r=>r.slice())};
+}
+function tableOf(blocks){
+  const out=[];for(const b of blocks)out.push(...b.rows);return out;
 }
 function trim(t){ // quita columnas vacías
   if(!t.length)return t;const n=Math.max(...t.map(r=>r.length));const keep=[];
@@ -175,8 +300,26 @@ function num(s){
 }
 function build(){
   const per=$('split').value==='page';sheets=[];
-  if(per)pages.forEach((r,i)=>{if(r.length)sheets.push({name:'Page '+(i+1),rows:trim(tableOf(r))})});
-  else{const all=[];pages.forEach(r=>{if(r.length){const t=trim(tableOf(r));if(all.length)all.push([]);all.push(...t)}});if(all.length)sheets.push({name:'PDF',rows:all})}
+  if(per)pages.forEach((bl,i)=>{if(bl.length)sheets.push({name:'Page '+(i+1),rows:trim(tableOf(bl))})});
+  else{
+    // Todo junto: se quitan encabezados y pies de página repetidos (como "Página 2"),
+    // y si una tabla sigue en la página siguiente, se pega sin hueco y sin repetir su encabezado.
+    const key=b=>b.rows.length<=3?b.rows.map(r=>r.join('|')).join('/').replace(/\d+/g,'#'):null,seen={};
+    pages.forEach(bl=>{const ks=new Set();bl.forEach(b=>{const k=key(b);if(k&&(b.y<bl.H*0.1||b.y>bl.H*0.9))ks.add(k)});ks.forEach(k=>seen[k]=(seen[k]||0)+1)});
+    const all=[];let lastT=null;
+    pages.forEach((bl,pi)=>{
+      const keep=bl.filter(b=>{const k=key(b);if(!k||!(seen[k]>1))return true;
+        if(b.y>bl.H*0.9)return false;               // pie de página repetido: fuera
+        if(b.y<bl.H*0.1)return pi===pages.findIndex(x=>x.some(c=>key(c)===k)); // encabezado: solo la primera vez
+        return true});
+      keep.forEach((b,j)=>{
+        const cont=j===0&&b.table&&lastT&&lastT.rows[0].length===b.rows[0].length;
+        let rows=b.rows;
+        if(cont&&rows[0].join('|')===lastT.rows[0].join('|'))rows=rows.slice(1);
+        if(!cont&&all.length&&j===0)all.push([]);
+        all.push(...rows);lastT=b.table?b:null});
+      if(keep.length&&!keep[keep.length-1].table)lastT=null});
+    if(all.length)sheets.push({name:'PDF',rows:trim(all)})}
   $('save').disabled=!sheets.length;
 }
 function show(i){
@@ -198,10 +341,13 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const col=k=>{let t='';k++;while(k){const m=(k-1)%26;t=String.fromCharCode(65+m)+t;k=(k-m-1)/26}return t};
 function sheetXml(rows){
   const n=Math.max(1,...rows.map(r=>r.length)),w=[];
-  for(let k=0;k<n;k++)w.push(Math.min(60,Math.max(8,...rows.map(r=>(r[k]||'').length+2))));
+  // El ancho de cada columna sale de las filas de tabla; los párrafos sueltos se desbordan a la derecha como en Excel.
+  const tab=rows.filter(r=>r.filter(Boolean).length>1),base=tab.length?tab:rows;
+  for(let k=0;k<n;k++)w.push(Math.min(50,Math.max(8,...base.map(r=>(r[k]||'').length+2))));
   const cols='<cols>'+w.map((x,k)=>'<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+x+'" customWidth="1"/>').join('')+'</cols>';
-  const data=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,k)=>{if(!v)return '';const ref=col(k)+(i+1),x=num(v);
-    return x!=null?'<c r="'+ref+'"'+(/%$/.test(v.trim())?' s="1"':'')+'><v>'+x+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}).join('')+'</row>').join('');
+  const data=rows.map((r,i)=>{const isTab=r.filter(Boolean).length>1;return '<row r="'+(i+1)+'">'+r.map((v,k)=>{if(!v)return '';const ref=col(k)+(i+1),x=num(v);
+    // Texto largo dentro de una tabla: se acomoda en varias líneas dentro de su celda.
+    return x!=null?'<c r="'+ref+'"'+(/%$/.test(v.trim())?' s="1"':'')+'><v>'+x+'</v></c>':'<c r="'+ref+'"'+(isTab&&v.length>w[k]?' s="2"':'')+' t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}).join('')+'</row>'}).join('');
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews>'+cols+'<sheetData>'+data+'</sheetData></worksheet>';
 }
 async function xlsx(){
@@ -210,7 +356,7 @@ async function xlsx(){
   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+S+'/officeDocument" Target="xl/workbook.xml"/></Relationships>');
   z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+S+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+esc(s.name.slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>');
   z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+S+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rIdS" Type="'+S+'/styles" Target="styles.xml"/></Relationships>');
-  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
   sheets.forEach((s,i)=>z.file('xl/worksheets/sheet'+(i+1)+'.xml',sheetXml(s.rows)));
   return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }

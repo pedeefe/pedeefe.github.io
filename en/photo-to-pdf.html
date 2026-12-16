@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo to PDF: scan documents with your phone · Pedeefe</title>
+<meta name="claude:search" content="Pedeefe tool to turn photos into PDF. Take a photo with the camera or pick one from the gallery, adjust the 4 corners of the document, straighten and enhance it so it looks scanned, and download a PDF. Everything in the browser without uploading files.">
+<meta name="description" content="Snap a photo of your ID or a sheet of paper, crop it and turn it into a PDF that looks scanned. Free, no sign-up and no uploads.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/en/photo-to-pdf.html">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/foto-a-pdf.html">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/photo-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/foto-a-pdf.html">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedeefe">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Photo to PDF: scan documents with your phone · Pedeefe">
+<meta property="og:description" content="Snap a photo of your ID or a sheet of paper, crop it and turn it into a PDF that looks scanned. Free, no sign-up and no uploads.">
+<meta property="og:url" content="https://pedeefe.github.io/en/photo-to-pdf.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: free PDF tools">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, home" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Tools"><a href="merge-compress.html">Merge &amp; compress</a><a href="organize.html">Organize</a><a href="split.html">Split</a><a href="edit-sign.html">Edit &amp; sign</a><a href="index.html#tools">More tools</a></nav><a class="lang" href="../foto-a-pdf.html" hreflang="es" lang="es">Español</a>
+    </div>
+    <h1>Turn photos into PDF</h1>
+    <p>Take a photo of your ID, a receipt or a sheet of paper. We crop it, straighten it and it looks scanned.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your files never leave your device</span>
+  </div>
+</header>
+<style>
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(max-width:560px){.pick{grid-template-columns:1fr}}
+.pick .drop{min-height:150px}
+.pick .drop svg{width:40px;height:40px;color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}
+.it{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;background:var(--bg)}
+.it .th{border:0;padding:0;width:100%;aspect-ratio:3/4;display:grid;place-items:center;background:var(--card);border-radius:8px;overflow:hidden;cursor:pointer}
+.it .th img{max-width:100%;max-height:100%;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.it .cap{font-size:13px;color:var(--mut);text-align:center}
+.it .row{display:flex;gap:4px;justify-content:center}
+.it .row button{min-height:40px;min-width:40px;padding:0 8px;font-size:15px}
+.add{border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--mut);font-weight:600;cursor:pointer;min-height:200px;padding:10px}
+.add:hover{border-color:var(--red);color:var(--red)}
+aside{border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start;display:grid;gap:14px;position:sticky;top:12px}
+.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);padding:4px;border-radius:10px}
+.seg button{min-height:42px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);width:100%}
+/* Editor de recorte */
+.ed{position:fixed;inset:0;z-index:50;background:#111;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.ed .bar2{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.ed .bar2 p{margin:0;font-size:14px;opacity:.85}
+.ed .stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;padding:24px}
+.ed .stage>canvas{display:block}
+.ed svg.ov{position:absolute;overflow:visible;pointer-events:none}
+.ed .h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(224,36,47,.85);touch-action:none;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ed .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.ed .lens{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid #fff;pointer-events:none;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.6);background:#000}
+.ed .lens canvas{position:absolute;max-width:none;max-height:none}
+.ed .lens::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #e0242f;border-radius:50%}
+</style>
+<main>
+  <div class="wrap">
+    <div class="pick" id="pick0">
+      <label class="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <b>Take a photo</b>
+        <span>Opens your phone camera</span>
+        <input type="file" id="cam" accept="image/*" capture="environment">
+      </label>
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+        <b>Choose photos</b>
+        <span>From your gallery or computer; you can pick several</span>
+        <input type="file" id="pick" accept="image/*" multiple>
+      </label>
+    </div>
+    <p class="note">Tip: put the paper on a dark table, with good light and no shadows. That way the edges are detected better.</p>
+    <p class="msg" id="msg0"></p>
+    <div class="layout" id="work" hidden>
+      <section>
+        <p class="note" style="margin-top:0">Tap a photo (or ✂) to adjust the crop. Each photo becomes a page.</p>
+        <div class="list" id="list"></div>
+      </section>
+      <aside>
+        <div class="f">Look
+          <div class="seg" id="mode"><button data-m="color" aria-pressed="true">Color</button><button data-m="doc" aria-pressed="false">Scanned</button><button data-m="orig" aria-pressed="false">Original</button></div>
+          <span class="note" id="modeTip" style="font-weight:400">Brighter colors and a whiter background. Good for ID cards.</span>
+        </div>
+        <label class="f">Page size
+          <select id="size"><option value="letter">Letter (for printing)</option><option value="fit">Same as the crop</option></select>
+        </label>
+        <p class="note" style="margin:0">If a photo is of an ID card, it is placed at real size. If you add the front and back one after the other, they go together on the same page.</p>
+        <button class="go red" id="save">Create PDF</button>
+        <p class="msg" id="msg"></p>
+      </aside>
+    </div>
+    <input type="file" id="more" accept="image/*" multiple hidden>
+  </div>
+</main>
+<div class="ed" id="ed" hidden role="dialog" aria-modal="true" aria-label="Adjust crop">
+  <div class="bar2"><p>Drag the 4 circles to the corners of the document.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="eAuto">Detect</button><button class="ghost" id="eFull">Whole photo</button><button class="ghost" id="eRot">Rotate ↻</button></div></div>
+  <div class="stage" id="stage"><canvas id="ecv"></canvas><svg class="ov" id="eov"><polygon fill="rgba(224,36,47,.18)" stroke="#e0242f" stroke-width="3"/></svg></div>
+  <div class="bar2"><button class="ghost" id="eCancel">Cancel</button><button class="go red" id="eOk">Done</button></div>
+</div>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Free PDF tools. Everything happens in your browser; nothing is uploaded.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="../common.js?v=2"></script>
+<script>
+{
+const $=P.$;
+const MAX=2000;           // lado máximo de la foto con la que trabajamos
+let items=[],mode='color',busy=false,uid=0;
+const TIPS={color:'Brighter colors and a whiter background. Good for ID cards.',doc:'Removes shadows and leaves crisp black text on white. Ideal for papers and receipts.',orig:'Only crops and straightens, without changing colors.'};
+
+P.dropzone($('drop'),$('pick'),add);
+$('cam').addEventListener('change',e=>{const f=Array.from(e.target.files||[]);e.target.value='';if(f.length)add(f)});
+$('more').addEventListener('change',e=>{const f=Array.from(e.target.files||[]);e.target.value='';if(f.length)add(f)});
+
+async function loadImage(file){
+  try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){}
+  const url=URL.createObjectURL(file);
+  try{return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url})}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+}
+
+async function add(files){
+  files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if(!files.length){$('msg0').textContent='Choose photos (JPG or PNG).';return}
+  for(const f of files){
+    $('msg0').textContent='Reading '+f.name+'…';
+    let img;try{img=await loadImage(f)}catch(e){$('msg0').textContent='I couldn\'t open '+f.name+'. If it is HEIC, share it as JPG.';continue}
+    const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight,k=Math.min(1,MAX/Math.max(w,h));
+    const src=document.createElement('canvas');src.width=Math.round(w*k);src.height=Math.round(h*k);
+    src.getContext('2d').drawImage(img,0,0,src.width,src.height);if(img.close)img.close();
+    const it={id:++uid,src,quad:detect(src)};items.push(it);
+    await processItem(it);
+  }
+  $('msg0').textContent='';
+  $('pick0').hidden=true;$('work').hidden=false;
+  draw();
+  // Si solo hay una foto nueva, abre de una vez el recorte para revisarlo.
+  if(files.length===1)openEditor(items[items.length-1]);
+}
+
+/* ---------- Detección de las orillas del documento ---------- */
+function detect(src){
+  const W=src.width,H=src.height,k=Math.min(1,320/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+  x.filter='blur(1.5px)';x.drawImage(src,0,0,w,h);x.filter='none';
+  const d=x.getImageData(0,0,w,h).data,N=w*h,L=new Uint8Array(N),hist=new Array(256).fill(0);
+  for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    // El papel es claro y casi sin color.
+    const v=Math.max(0,Math.min(255,0.299*r+0.587*g+0.114*b-0.35*(mx-mn)));L[i]=v;hist[v|0]++}
+  // Umbral de Otsu
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+  let sB=0,wB=0,best=0,t=128;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];
+    const mB=sB/wB,mF=(sum-sB)/wF,between=wB*wF*(mB-mF)*(mB-mF);if(between>best){best=between;t=i}}
+  // Mancha clara más grande
+  const lab=new Int32Array(N),q=new Int32Array(N);let bestId=0,bestN=0,id=0;
+  for(let s=0;s<N;s++){
+    if(lab[s]||L[s]<=t)continue;id++;let head=0,tail=0;q[tail++]=s;lab[s]=id;
+    while(head<tail){const p=q[head++],px=p%w,py=(p-px)/w;
+      if(px>0&&!lab[p-1]&&L[p-1]>t){lab[p-1]=id;q[tail++]=p-1}
+      if(px<w-1&&!lab[p+1]&&L[p+1]>t){lab[p+1]=id;q[tail++]=p+1}
+      if(py>0&&!lab[p-w]&&L[p-w]>t){lab[p-w]=id;q[tail++]=p-w}
+      if(py<h-1&&!lab[p+w]&&L[p+w]>t){lab[p+w]=id;q[tail++]=p+w}}
+    if(tail>bestN){bestN=tail;bestId=id}
+  }
+  const full=inset(W,H);
+  if(!bestId||bestN<N*0.08||bestN>N*0.97)return full;
+  // Esquinas: puntos extremos de la mancha (x+y y x−y)
+  let tl=[0,0,1e9],br=[0,0,-1e9],tr=[0,0,-1e9],bl=[0,0,1e9];
+  for(let p=0;p<N;p++){if(lab[p]!==bestId)continue;const px=p%w,py=(p-px)/w,s=px+py,df=px-py;
+    if(s<tl[2])tl=[px,py,s];if(s>br[2])br=[px,py,s];if(df>tr[2])tr=[px,py,df];if(df<bl[2])bl=[px,py,df]}
+  const quad=[tl,tr,br,bl].map(p=>[Math.min(W,Math.max(0,(p[0]+.5)/k)),Math.min(H,Math.max(0,(p[1]+.5)/k))]);
+  if(area(quad)<W*H*0.08)return full;
+  return quad;
+}
+const inset=(W,H)=>[[0,0],[W,0],[W,H],[0,H]];
+const area=q=>Math.abs(q.reduce((a,p,i)=>{const n=q[(i+1)%4];return a+p[0]*n[1]-n[0]*p[1]},0))/2;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+
+/* ---------- Enderezar (transformación de perspectiva) ---------- */
+function homography(dst,srcQ){
+  // Resuelve H tal que H·(u,v,1) ≈ (x,y,1) para las 4 parejas de puntos.
+  const A=[],b=[];
+  for(let i=0;i<4;i++){const [u,v]=dst[i],[x,y]=srcQ[i];
+    A.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);A.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y)}
+  for(let c=0;c<8;c++){let m=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;
+    [A[c],A[m]]=[A[m],A[c]];[b[c],b[m]]=[b[m],b[c]];
+    for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];if(!f)continue;for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+  return b.map((v,i)=>v/A[i][i]);
+}
+function warp(src,q){
+  let w=Math.max(dist(q[0],q[1]),dist(q[3],q[2])),h=Math.max(dist(q[0],q[3]),dist(q[1],q[2]));
+  const k=Math.min(1,MAX/Math.max(w,h));w=Math.max(8,Math.round(w*k));h=Math.max(8,Math.round(h*k));
+  const H=homography([[0,0],[w,0],[w,h],[0,h]],q);
+  const S=src.width,T=src.height,sd=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,S,T).data;
+  const out=document.createElement('canvas');out.width=w;out.height=h;
+  const ox=out.getContext('2d'),od=ox.createImageData(w,h),o=od.data;
+  for(let v=0;v<h;v++)for(let u=0;u<w;u++){
+    const z=H[6]*u+H[7]*v+1,x=(H[0]*u+H[1]*v+H[2])/z-.5,y=(H[3]*u+H[4]*v+H[5])/z-.5;
+    let x0=Math.floor(x),y0=Math.floor(y);const fx=x-x0,fy=y-y0;
+    x0=Math.max(0,Math.min(S-1,x0));y0=Math.max(0,Math.min(T-1,y0));const x1=Math.min(S-1,x0+1),y1=Math.min(T-1,y0+1);
+    const a=(y0*S+x0)*4,b=(y0*S+x1)*4,c=(y1*S+x0)*4,d=(y1*S+x1)*4,j=(v*w+u)*4;
+    for(let ch=0;ch<3;ch++)o[j+ch]=(sd[a+ch]*(1-fx)+sd[b+ch]*fx)*(1-fy)+(sd[c+ch]*(1-fx)+sd[d+ch]*fx)*fy;
+    o[j+3]=255;
+  }
+  ox.putImageData(od,0,0);
+  return out;
+}
+
+/* ---------- Mejorar la imagen ---------- */
+function enhance(cv,m){
+  if(m==='orig')return cv;
+  const w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true}),id=x.getImageData(0,0,w,h),d=id.data,N=w*h;
+  if(m==='color'){
+    const hist=new Uint32Array(256);for(let i=0;i<N;i++)hist[(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2])|0]++;
+    const pct=p=>{let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=N*p)return i}return 255};
+    const lo=pct(0.01),hi=Math.max(lo+40,pct(0.93)),sc=255/(hi-lo);
+    for(let i=0;i<N*4;i+=4){const r=(d[i]-lo)*sc,g=(d[i+1]-lo)*sc,b=(d[i+2]-lo)*sc,l=0.299*r+0.587*g+0.114*b;
+      d[i]=l+(r-l)*1.2;d[i+1]=l+(g-l)*1.2;d[i+2]=l+(b-l)*1.2}
+  }else{
+    // Fondo estimado: el valor más claro de la zona, suavizado. Dividir entre él quita sombras.
+    const L=new Float32Array(N);for(let i=0;i<N;i++)L[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+    const s=Math.max(4,Math.round(Math.max(w,h)/48)),bw=Math.ceil(w/s),bh=Math.ceil(h/s),B=new Float32Array(bw*bh);
+    for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let mx=0;
+      for(let y=by*s;y<Math.min(h,by*s+s);y+=2)for(let xx=bx*s;xx<Math.min(w,bx*s+s);xx+=2)if(L[y*w+xx]>mx)mx=L[y*w+xx];B[by*bw+bx]=mx}
+    const pass=(A,r,fn)=>{const R=new Float32Array(bw*bh);for(let y=0;y<bh;y++)for(let x2=0;x2<bw;x2++){let acc=fn==='max'?0:0,n=0;
+      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x2+dx;if(yy<0||xx<0||yy>=bh||xx>=bw)continue;const v=A[yy*bw+xx];if(fn==='max'){if(v>acc)acc=v}else{acc+=v;n++}}
+      R[y*bw+x2]=fn==='max'?acc:acc/n}return R};
+    const BG=pass(pass(B,2,'max'),2,'avg');
+    for(let y=0;y<h;y++){const fy=Math.min(bh-1.001,Math.max(0,y/s-.5)),y0=fy|0,ty=fy-y0;
+      for(let xx=0;xx<w;xx++){const fx=Math.min(bw-1.001,Math.max(0,xx/s-.5)),x0=fx|0,tx=fx-x0;
+        const y1=Math.min(bh-1,y0+1),x1=Math.min(bw-1,x0+1);
+        const bg=(BG[y0*bw+x0]*(1-tx)+BG[y0*bw+x1]*tx)*(1-ty)+(BG[y1*bw+x0]*(1-tx)+BG[y1*bw+x1]*tx)*ty;
+        let r=L[y*w+xx]/Math.max(bg,30);r=Math.min(1,Math.max(0,(r-0.45)/0.43));r=Math.pow(r,1.6);
+        const i=(y*w+xx)*4;d[i]=d[i+1]=d[i+2]=r*255}}
+  }
+  x.putImageData(id,0,0);return cv;
+}
+
+async function processItem(it){
+  const cv=enhance(warp(it.src,it.quad),mode);
+  it.w=cv.width;it.h=cv.height;
+  it.blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',mode==='doc'?0.8:0.86));
+  if(it.url)URL.revokeObjectURL(it.url);it.url=URL.createObjectURL(it.blob);
+  cv.width=cv.height=0;
+}
+
+/* ---------- Lista de páginas ---------- */
+function draw(){
+  const g=$('list');g.textContent='';
+  items.forEach((it,i)=>{
+    const c=document.createElement('div');c.className='it';
+    c.innerHTML='<button class="th" aria-label="Adjust crop"><img alt=""></button><div class="cap"></div><div class="row"><button class="ghost" data-a="up" aria-label="Move earlier">←</button><button class="ghost" data-a="edit" aria-label="Adjust crop" title="Adjust crop">✂</button><button class="ghost" data-a="down" aria-label="Move later">→</button><button class="ghost" data-a="del" aria-label="Remove">✕</button></div>';
+    c.querySelector('img').src=it.url;c.querySelector('.cap').textContent='Page '+(i+1)+(isCard(it)?' · ID card':'');
+    c.querySelector('.th').onclick=()=>openEditor(it);
+    c.querySelector('[data-a=up]').disabled=i===0;c.querySelector('[data-a=down]').disabled=i===items.length-1;
+    c.querySelector('.row').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+      if(a==='edit')openEditor(it);
+      if(a==='up'&&i>0){[items[i-1],items[i]]=[items[i],items[i-1]];draw()}
+      if(a==='down'&&i<items.length-1){[items[i+1],items[i]]=[items[i],items[i+1]];draw()}
+      if(a==='del'){URL.revokeObjectURL(it.url);items.splice(i,1);if(!items.length){$('work').hidden=true;$('pick0').hidden=false}draw()}};
+    g.append(c);
+  });
+  const more=document.createElement('button');more.className='add';more.innerHTML='+ Add<br>another photo';more.onclick=()=>$('more').click();g.append(more);
+  $('save').textContent='Create PDF ('+items.length+(items.length===1?' page)':' pages)');
+}
+
+$('mode').onclick=async e=>{const m=e.target.dataset.m;if(!m||m===mode||busy)return;mode=m;
+  $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('modeTip').textContent=TIPS[m];
+  busy=true;$('msg').textContent='Applying…';for(const it of items)await processItem(it);busy=false;$('msg').textContent='';draw()};
+
+/* ---------- Editor de esquinas ---------- */
+let E=null;
+function openEditor(it){
+  E={it,src:it.src,quad:it.quad.map(p=>p.slice())};
+  $('ed').hidden=false;document.body.style.overflow='hidden';
+  const cv=$('ecv');cv.width=E.src.width;cv.height=E.src.height;cv.getContext('2d').drawImage(E.src,0,0);
+  document.querySelectorAll('.ed .h,.ed .lens').forEach(n=>n.remove());
+  E.handles=[0,1,2,3].map(i=>{const h=document.createElement('div');h.className='h';h.setAttribute('aria-label','Corner '+(i+1));$('stage').append(h);bindHandle(h,i);return h});
+  E.lens=document.createElement('div');E.lens.className='lens';E.lens.hidden=true;const lc=document.createElement('canvas');lc.width=lc.height=110;E.lens.append(lc);$('stage').append(E.lens);
+  requestAnimationFrame(layout);
+}
+function fitCanvas(){const st=$('stage'),cv=$('ecv'),aw=st.clientWidth-48,ah=st.clientHeight-48,k=Math.min(aw/cv.width,ah/cv.height);
+  cv.style.width=Math.max(10,cv.width*k)+'px';cv.style.height=Math.max(10,cv.height*k)+'px'}
+function geo(){const s=$('stage').getBoundingClientRect(),c=$('ecv').getBoundingClientRect();return {ox:c.left-s.left,oy:c.top-s.top,k:c.width/E.src.width,s,c}}
+function layout(){
+  if(!E)return;fitCanvas();const g=geo(),ov=$('eov');
+  Object.assign(ov.style,{left:g.ox+'px',top:g.oy+'px',width:g.c.width+'px',height:g.c.height+'px'});
+  ov.setAttribute('viewBox','0 0 '+g.c.width+' '+g.c.height);
+  ov.querySelector('polygon').setAttribute('points',E.quad.map(p=>p[0]*g.k+','+p[1]*g.k).join(' '));
+  E.handles.forEach((h,i)=>{h.style.left=g.ox+E.quad[i][0]*g.k+'px';h.style.top=g.oy+E.quad[i][1]*g.k+'px'});
+}
+addEventListener('resize',()=>{if(E&&!$('ed').hidden)layout()});
+function bindHandle(h,i){
+  h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.dataset.drag=1;E.lens.hidden=false;move(e)});
+  const move=e=>{if(!h.dataset.drag)return;const g=geo();
+    const x=Math.max(0,Math.min(E.src.width,(e.clientX-g.c.left)/g.k)),y=Math.max(0,Math.min(E.src.height,(e.clientY-g.c.top)/g.k));
+    E.quad[i]=[x,y];layout();
+    // Lupa arriba del dedo para ver la esquina exacta.
+    const lc=E.lens.firstChild,lx=e.clientX-g.s.left,ly=e.clientY-g.s.top;
+    Object.assign(E.lens.style,{left:Math.max(0,Math.min(g.s.width-110,lx-55))+'px',top:Math.max(0,ly-180)+'px'});
+    const cx=lc.getContext('2d'),r=55/(g.k*3);cx.fillStyle='#000';cx.fillRect(0,0,110,110);
+    cx.drawImage(E.src,x-r,y-r,r*2,r*2,0,0,110,110);};
+  h.addEventListener('pointermove',move);
+  const up=()=>{delete h.dataset.drag;E.lens.hidden=true};
+  h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+}
+function closeEditor(){$('ed').hidden=true;document.body.style.overflow='';E=null}
+$('eCancel').onclick=closeEditor;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&E)closeEditor()});
+$('eAuto').onclick=()=>{E.quad=detect(E.src);layout()};
+$('eFull').onclick=()=>{E.quad=inset(E.src.width,E.src.height);layout()};
+$('eRot').onclick=()=>{
+  const s=E.src,r=document.createElement('canvas');r.width=s.height;r.height=s.width;
+  const x=r.getContext('2d');x.translate(r.width,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);
+  const H=s.height,q=E.quad.map(([px,py])=>[H-py,px]);
+  E.quad=[q[3],q[0],q[1],q[2]];E.src=r;
+  const cv=$('ecv');cv.width=r.width;cv.height=r.height;cv.getContext('2d').drawImage(r,0,0);
+  requestAnimationFrame(layout);
+};
+$('eOk').onclick=async()=>{
+  if(area(E.quad)<100){$('msg').textContent='The crop is too small.';return}
+  const it=E.it;it.src=E.src;it.quad=E.quad;closeEditor();
+  $('msg').textContent='Straightening…';await processItem(it);$('msg').textContent='';draw();
+};
+
+/* ---------- Crear el PDF ---------- */
+// Una credencial (INE) mide 8.56 × 5.4 cm: proporción de ~1.59.
+const isCard=it=>{const a=Math.max(it.w,it.h)/Math.min(it.w,it.h);return a>1.45&&a<1.75};
+const CARD=[8.56/2.54*72,5.4/2.54*72];
+
+$('save').onclick=async()=>{
+  if(!items.length||busy)return;busy=true;$('save').disabled=true;$('msg').textContent='Creating PDF…';
+  try{
+    const {PDFDocument}=PDFLib,doc=await PDFDocument.create(),letter=$('size').value==='letter';
+    const imgs=[];for(const it of items)imgs.push({it,img:await doc.embedJpg(await it.blob.arrayBuffer())});
+    for(let i=0;i<imgs.length;i++){
+      const {it,img}=imgs[i];
+      if(!letter){const k=792/Math.max(it.w,it.h),pw=it.w*k,ph=it.h*k;doc.addPage([pw,ph]).drawImage(img,{x:0,y:0,width:pw,height:ph});continue}
+      if(isCard(it)){
+        // Credenciales a tamaño real; si la siguiente también es credencial, va en la misma hoja (frente y reverso).
+        const pg=doc.addPage([612,792]),pair=[imgs[i]];
+        if(i+1<imgs.length&&isCard(imgs[i+1].it)){pair.push(imgs[i+1]);i++}
+        let y=792-72;
+        for(const p of pair){const land=p.it.w>=p.it.h,w=land?CARD[0]:CARD[1],h=land?CARD[1]:CARD[0];y-=h;pg.drawImage(p.img,{x:(612-w)/2,y,width:w,height:h});y-=36}
+        continue;
+      }
+      const land=it.w>it.h*1.15,PW=land?792:612,PH=land?612:792,m=30,k=Math.min((PW-2*m)/it.w,(PH-2*m)/it.h),w=it.w*k,h=it.h*k;
+      doc.addPage([PW,PH]).drawImage(img,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h});
+    }
+    const bytes=await doc.save(),nm='scanned-photos.pdf';
+    await P.save(bytes,nm);
+    $('msg').textContent='Done: '+nm+' ('+doc.getPageCount()+(doc.getPageCount()===1?' page, ':' pages, ')+P.fmt(bytes.length)+').';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Something went wrong creating the PDF.'}
+  busy=false;$('save').disabled=false;
+};
+}
+</script>
+<script src="../app.js?v=2"></script>
+</body>
+</html>

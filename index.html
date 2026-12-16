@@ -9,6 +9,9 @@
 <meta name="description" content="Junta, comprime, separa, edita, firma y llena tus PDF. Convierte fotos a PDF y PDF a JPG. Gratis, sin registro y sin subir tus archivos.">
 <!-- seo -->
 <link rel="canonical" href="https://pedeefe.github.io/">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -36,7 +39,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <style>
 header{padding-bottom:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:-20px}
@@ -49,6 +52,9 @@ header{padding-bottom:44px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:44px}
 .why h3{font-size:19px;margin-bottom:6px}
 .why p{margin:0;color:var(--mut);font-size:15px}
+.ideas{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:44px;padding:22px;border-radius:16px;background:var(--card);border-left:5px solid var(--red)}
+.ideas h2{font-size:24px}
+.ideas p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .why b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--red);margin-bottom:4px}
 </style>
 </head>
@@ -59,7 +65,7 @@ header{padding-bottom:44px}
       <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
       <nav class="tools" aria-label="Herramientas">
         <a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a>
-      </nav>
+      </nav><a class="lang" href="en/" hreflang="en" lang="en">English</a>
     </div>
     <h1>Todo lo que necesitas para tus PDF</h1>
     <p>Junta, comprime, separa, firma, llena y protege tus documentos, o conviértelos a foto y de foto a PDF. Gratis, sin registro y en español.</p>
@@ -137,6 +143,10 @@ header{padding-bottom:44px}
       <div><b>Gratis</b><h3>Sin cuentas ni marcas de agua</h3><p>No necesitas registrarte y tus archivos salen limpios, sin logotipos agregados.</p></div>
       <div><b>En español</b><h3>Hecho para trámites en México</h3><p>Pensado para juntar documentos y dejarlos debajo del peso que piden las páginas de gobierno y escuelas.</p></div>
     </div>
+    <div class="ideas">
+      <div><h2>¿Qué herramienta te falta?</h2><p>Cuéntanos qué te gustaría hacer con tus PDF y tratamos de agregarlo. Así nacieron varias de estas herramientas.</p></div>
+      <button class="go red" type="button" data-idea>Mandar una idea</button>
+    </div>
   </div>
 </main>
 
@@ -145,6 +155,6 @@ header{padding-bottom:44px}
     <p><b>Pedeefe</b> · Herramientas PDF gratis. Todo se hace en tu navegador con pdf-lib y pdf.js; nada se sube a internet.</p>
   </div>
 </footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -18,3 +18,7 @@ Página: https://pedeefe.github.io
 Hecho con [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/) , [JSZip](https://stuk.github.io/jszip/) y [qpdf](https://qpdf.sourceforge.io) compilado a WebAssembly ([qpdf-wasm](https://github.com/neslinesli93/qpdf-wasm), licencias Apache-2.0 e ISC).
 
 **App instalable:** `manifest.webmanifest`, `sw.js` (guarda la página para abrir rápido y sin internet; nunca guarda los PDF) y `app.js` (botón "Instalar app", instrucciones para iPhone y la invitación a compartir por WhatsApp al terminar). Íconos en `icons/`. Si cambias archivos que guarda el service worker, sube `CACHE` en `sw.js`.
+
+**Inglés:** la versión en inglés vive en `en/` con nombres de archivo en inglés (por ejemplo `en/merge-compress.html`). Cada página enlaza a su versión en el otro idioma (selector arriba y `hreflang`).
+
+**Buzón de ideas:** el botón "¿Qué herramienta te falta?" (en `app.js`) manda las ideas por correo a pedeefe.mx@gmail.com con [FormSubmit](https://formsubmit.co). La primera vez FormSubmit pide confirmar el correo con un clic.

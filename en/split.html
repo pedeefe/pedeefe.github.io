@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split PDF: extract pages or split into files · Pedeefe</title>
+<meta name="claude:search" content="Pedeefe tool to split a PDF. Pick pages by tapping thumbnails or typing a range and extract them into a new PDF, or split every page into its own file inside a .zip. Everything in the browser without uploading files.">
+<meta name="description" content="Extract only the pages you need from a PDF or split it into separate files. Free, no sign-up and no uploads.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/en/split.html">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/separar.html">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/split.html">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/separar.html">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedeefe">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Split PDF: extract pages or split into files · Pedeefe">
+<meta property="og:description" content="Extract only the pages you need from a PDF or split it into separate files. Free, no sign-up and no uploads.">
+<meta property="og:url" content="https://pedeefe.github.io/en/split.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: free PDF tools">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, home" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Tools"><a href="merge-compress.html">Merge &amp; compress</a><a href="organize.html">Organize</a><a href="split.html" aria-current="page">Split</a><a href="edit-sign.html">Edit &amp; sign</a><a href="index.html#tools">More tools</a></nav><a class="lang" href="../separar.html" hreflang="es" lang="es">Español</a>
+    </div>
+    <h1>Split your PDF</h1>
+    <p>Extract only the pages you need or split the document into separate files.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your files never leave your device</span>
+  </div>
+</header>
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;align-content:start}
+.pg{position:relative;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);cursor:pointer;display:grid;gap:6px;text-align:center;font-size:13px;color:var(--mut)}
+.pg[aria-pressed=true]{border-color:var(--red);color:var(--ink);font-weight:600}
+.pg[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+.pg .thumb{height:120px;display:grid;place-items:center;background:var(--card);border-radius:6px;overflow:hidden}
+.pg canvas{max-width:100%;max-height:100%;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+aside{border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start;display:grid;gap:14px;position:sticky;top:12px}
+aside h2{font-size:21px}
+aside h3{font-size:17px}
+.opt{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.opt label{font-weight:600;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<main>
+  <div class="wrap">
+    <label class="drop" id="drop">
+      <b>Choose the PDF you want to split</b>
+      <span>Drag it here or tap to browse</span>
+      <input type="file" id="pick" accept=".pdf,application/pdf">
+    </label>
+    <div class="layout" id="work" hidden>
+      <section>
+        <p class="note" style="margin-top:0">Tap the pages you want to extract. They will be marked in red.</p>
+        <div class="pages" id="pages"></div>
+      </section>
+      <aside>
+        <div>
+          <h2 id="fileName"></h2>
+          <span class="note" id="count"></span>
+        </div>
+        <div class="opt">
+          <h3>Extract some pages</h3>
+          <label for="range">Pages (e.g. 1-3, 5, 8)</label>
+          <input type="text" id="range" inputmode="numeric" placeholder="1-3, 5">
+          <div class="row"><button class="ghost" id="all">All</button><button class="ghost" id="none">None</button></div>
+          <button class="go red" id="extract" disabled>Extract to a PDF</button>
+        </div>
+        <div class="opt">
+          <h3>Split everything</h3>
+          <p class="note" style="margin:0">Each page becomes its own PDF, all together in a .zip file.</p>
+          <button class="go" id="split">Split every page</button>
+        </div>
+        <button class="ghost" id="other">Open another PDF</button>
+        <p class="msg" id="msg"></p>
+      </aside>
+    </div>
+    <p class="msg" id="msg0"></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Free PDF tools. Everything happens in your browser with pdf-lib and pdf.js; nothing is uploaded.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="../common.js?v=2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+
+const $=P.$;
+let buf=null,name='',n=0,sel=new Set(),cards=[];
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg0').textContent='Choose a PDF file.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+
+async function load(f){
+  $('msg0').textContent='Opening '+f.name+'…';
+  try{
+    buf=await f.arrayBuffer();name=f.name;
+    const doc=await P.openPdf(buf);n=doc.numPages;sel=new Set();cards=[];
+    const g=$('pages');g.textContent='';
+    $('fileName').textContent=f.name;$('count').textContent=n+(n===1?' page':' pages');
+    $('drop').hidden=true;$('work').hidden=false;$('msg0').textContent='';
+    for(let i=0;i<n;i++){
+      const b=document.createElement('button');b.className='pg';b.setAttribute('aria-pressed','false');
+      const t=document.createElement('div');t.className='thumb';const c=document.createElement('canvas');t.append(c);
+      const l=document.createElement('span');l.textContent='Page '+(i+1);
+      b.append(t,l);b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);sync(true)};
+      g.append(b);cards.push(b);
+    }
+    sync(true);
+    for(let i=0;i<n;i++){const p=await doc.getPage(i+1);const v=p.getViewport({scale:1});await P.render(p,Math.min(100/v.width,115/v.height),cards[i].querySelector('canvas'))}
+  }catch(e){$('msg0').textContent='I couldn\'t open that PDF. It may be damaged or password-protected.'}
+}
+
+function toRange(s){const a=[...s].sort((x,y)=>x-y),out=[];for(let i=0;i<a.length;i++){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;out.push(j>i?(a[i]+1)+'-'+(a[j]+1):''+(a[i]+1));i=j}return out.join(', ')}
+function parse(str){const s=new Set();let bad=false;
+  str.split(/[,;\s]+/).filter(Boolean).forEach(part=>{const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m){bad=true;return}
+    let a=+m[1],b=m[2]?+m[2]:a;if(a>b)[a,b]=[b,a];for(let k=a;k<=b;k++){if(k>=1&&k<=n)s.add(k-1);else bad=true}});
+  return {s,bad}}
+function sync(fromCards){
+  cards.forEach((c,i)=>c.setAttribute('aria-pressed',sel.has(i)));
+  if(fromCards)$('range').value=toRange(sel);
+  $('extract').disabled=!sel.size;
+  $('extract').textContent=sel.size?'Extract '+sel.size+(sel.size===1?' page':' pages')+' to a PDF':'Extract to a PDF';
+}
+$('range').oninput=()=>{const r=parse($('range').value);sel=r.s;sync(false);$('msg').textContent=r.bad?'Some numbers don\'t exist in this PDF (it has '+n+' pages).':''};
+$('all').onclick=()=>{sel=new Set([...Array(n).keys()]);sync(true)};
+$('none').onclick=()=>{sel=new Set();sync(true)};
+
+async function build(src,idx){const out=await PDFLib.PDFDocument.create();(await out.copyPages(src,idx)).forEach(p=>out.addPage(p));return out.save()}
+
+$('extract').onclick=async()=>{
+  const idx=[...sel].sort((a,b)=>a-b);$('extract').disabled=true;$('msg').textContent='Creating PDF…';
+  try{
+    const bytes=await build(await P.loadLib(buf),idx);
+    const nm=P.base(name)+'-pages-'+toRange(sel).replace(/\s/g,'').replace(/,/g,'_')+'.pdf';
+    await P.save(bytes,nm);$('msg').textContent='Done: '+nm+' ('+P.fmt(bytes.length)+').';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):(e.message||'Something went wrong.')}
+  sync(false);
+};
+$('split').onclick=async()=>{
+  $('split').disabled=true;
+  try{
+    const src=await P.loadLib(buf),zip=new JSZip(),b=P.base(name),w=String(n).length;
+    for(let i=0;i<n;i++){$('msg').textContent='Splitting page '+(i+1)+' of '+n+'…';zip.file(b+'-page-'+String(i+1).padStart(w,'0')+'.pdf',await build(src,[i]))}
+    $('msg').textContent='Packing…';
+    const blob=await zip.generateAsync({type:'blob'});
+    await P.save(blob,b+'-split.zip','application/zip');
+    $('msg').textContent='Done: '+n+' files in '+b+'-split.zip ('+P.fmt(blob.size)+').';
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):(e.message||'Something went wrong.')}
+  $('split').disabled=false;
+};
+
+}
+</script>
+<script src="../app.js?v=2"></script>
+</body>
+</html>

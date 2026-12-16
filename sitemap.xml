@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pedeefe.github.io/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://pedeefe.github.io/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://pedeefe.github.io/juntar.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pedeefe.github.io/organizar.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pedeefe.github.io/separar.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -11,4 +11,15 @@
   <url><loc>https://pedeefe.github.io/contrasena.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://pedeefe.github.io/formulario.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://pedeefe.github.io/texto.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/merge-compress.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/organize.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/split.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/edit-sign.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/photo-to-pdf.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/pdf-to-jpg.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/page-numbers-watermark.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/password.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/fill-form.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://pedeefe.github.io/en/extract-text.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

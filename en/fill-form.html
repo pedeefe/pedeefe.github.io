@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill out PDF forms online · Pedeefe</title>
+<meta name="claude:search" content="Pedeefe tool to fill out PDF forms that already have fields (text, checkboxes, choices). Type directly on the pages and download the filled PDF. Everything in the browser without uploading files.">
+<meta name="description" content="Type into the fields of a PDF form, tick the boxes and download it ready. Free, no sign-up and no uploads.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/en/fill-form.html">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/formulario.html">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/fill-form.html">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/formulario.html">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedeefe">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Fill out PDF forms online · Pedeefe">
+<meta property="og:description" content="Type into the fields of a PDF form, tick the boxes and download it ready. Free, no sign-up and no uploads.">
+<meta property="og:url" content="https://pedeefe.github.io/en/fill-form.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: free PDF tools">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, home" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Tools"><a href="merge-compress.html">Merge &amp; compress</a><a href="organize.html">Organize</a><a href="split.html">Split</a><a href="edit-sign.html">Edit &amp; sign</a><a href="index.html#tools">More tools</a></nav><a class="lang" href="../formulario.html" hreflang="es" lang="es">Español</a>
+    </div>
+    <h1>Fill out your PDF form</h1>
+    <p>If your PDF already has spaces to type in, fill them here right on the page and download it ready.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your files never leave your device</span>
+  </div>
+</header>
+<style>
+.layout{display:grid;gap:16px;margin-top:20px}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.head h2{font-size:21px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.sheets{display:grid;gap:18px;justify-items:center;background:var(--card);border-radius:14px;padding:16px 8px}
+.sheet{position:relative;width:100%;max-width:860px;box-shadow:0 2px 12px rgba(0,0,0,.2);background:#fff}
+.sheet canvas{display:block;width:100%!important;height:auto!important}
+.sheet .fld{position:absolute;box-sizing:border-box;margin:0;border:1px solid rgba(224,36,47,.55);background:rgba(255,236,180,.55);color:#000;font-family:Helvetica,Arial,sans-serif;padding:0 3px;border-radius:2px;min-height:0;width:auto;height:auto}
+.sheet .fld:focus{background:rgba(255,255,255,.95);outline:2px solid var(--red);outline-offset:0}
+.sheet textarea.fld{resize:none;line-height:1.2;padding-top:2px}
+.sheet select.fld{padding:0}
+.sheet input.fld[type=checkbox],.sheet input.fld[type=radio]{appearance:auto;accent-color:#e0242f;padding:0;margin:0}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:8px;font-size:15px;margin:0}
+.savebar .msg{flex:1}
+</style>
+<main>
+  <div class="wrap">
+    <label class="drop" id="drop">
+      <b>Choose the PDF form</b>
+      <span>Drag it here or tap to browse</span>
+      <input type="file" id="pick" accept=".pdf,application/pdf">
+    </label>
+    <p class="msg" id="msg0"></p>
+    <div class="layout" id="work" hidden>
+      <div class="head">
+        <div><h2 id="fileName"></h2><span class="note" id="count"></span></div>
+        <button class="ghost" id="other">Open another PDF</button>
+      </div>
+      <p class="warn" id="warn" hidden></p>
+      <p class="note" id="tip" style="margin:0">Tap the yellow boxes to type. Checkboxes toggle with one tap.</p>
+      <div class="sheets" id="sheets"></div>
+    </div>
+  </div>
+</main>
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <label class="chk"><input type="checkbox" id="flat"> Make it non-editable</label>
+    <p class="msg" id="msg"></p>
+    <button class="go red" id="save">Download filled PDF</button>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Free PDF tools. Everything happens in your browser; nothing is uploaded.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="../common.js?v=2"></script>
+<script>
+{
+const $=P.$;
+let buf=null,name='',vals={},kinds={},els={},ro=null;
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg0').textContent='Choose a PDF file.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+
+function put(name,v,src){vals[name]=v;(els[name]||[]).forEach(e=>{if(e===src)return;
+  if(e.type==='checkbox')e.checked=!!v;else if(e.type==='radio')e.checked=e.value===v;else e.value=v})}
+
+async function load(f){
+  $('msg0').textContent='Opening '+f.name+'…';
+  let doc;
+  try{buf=await f.arrayBuffer();doc=await P.openPdf(buf)}
+  catch(e){$('msg0').innerHTML=e&&e.name==='PasswordException'?'This PDF has a password. Remove it first with <a href="password.html">Add or remove password</a>.':'I couldn\'t open that PDF. It may be damaged.';return}
+  name=f.name;vals={};kinds={};els={};
+  const g=$('sheets');g.textContent='';
+  $('fileName').textContent=f.name;$('drop').hidden=true;$('work').hidden=false;$('msg0').textContent='';$('msg').textContent='';
+  let count=0;
+  for(let i=1;i<=doc.numPages;i++){
+    const page=await doc.getPage(i),v=page.getViewport({scale:1.5});
+    const sheet=document.createElement('div');sheet.className='sheet';sheet.style.aspectRatio=v.width+'/'+v.height;
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);sheet.append(c);g.append(sheet);
+    // Se dibuja la hoja sin los campos; los campos se ponen encima como cajas para escribir.
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:ctx,viewport:v,annotationMode:pdfjsLib.AnnotationMode.ENABLE_FORMS}).promise;
+    const anns=await page.getAnnotations();
+    for(const a of anns){
+      if(a.subtype!=='Widget'||!a.fieldName||a.hidden)continue;
+      const t=a.fieldType;let el=null;
+      if(t==='Tx'){
+        el=document.createElement(a.multiLine?'textarea':'input');if(!a.multiLine)el.type='text';
+        if(a.maxLen)el.maxLength=a.maxLen;
+        const fv=Array.isArray(a.fieldValue)?a.fieldValue[0]:a.fieldValue;
+        if(!(a.fieldName in vals))vals[a.fieldName]=fv||'';
+        el.value=vals[a.fieldName];kinds[a.fieldName]='text';
+        if(a.readOnly)el.readOnly=true;
+        el.addEventListener('input',()=>put(a.fieldName,el.value,el));
+      }else if(t==='Btn'&&a.checkBox){
+        el=document.createElement('input');el.type='checkbox';
+        if(!(a.fieldName in vals))vals[a.fieldName]=!!a.fieldValue&&a.fieldValue!=='Off';
+        el.checked=vals[a.fieldName];kinds[a.fieldName]='check';
+        el.addEventListener('change',()=>put(a.fieldName,el.checked,el));
+      }else if(t==='Btn'&&a.radioButton){
+        el=document.createElement('input');el.type='radio';el.name='r_'+a.fieldName;el.value=a.buttonValue;
+        if(!(a.fieldName in vals))vals[a.fieldName]=a.fieldValue&&a.fieldValue!=='Off'?a.fieldValue:'';
+        el.checked=vals[a.fieldName]===a.buttonValue;kinds[a.fieldName]='radio';
+        el.addEventListener('change',()=>{if(el.checked)put(a.fieldName,el.value,el)});
+      }else if(t==='Ch'){
+        el=document.createElement('select');
+        if(a.combo){const o=document.createElement('option');o.value='';o.textContent='';el.append(o)}
+        (a.options||[]).forEach(op=>{const o=document.createElement('option');o.value=op.exportValue;o.textContent=op.displayValue;el.append(o)});
+        const fv=Array.isArray(a.fieldValue)?a.fieldValue[0]:a.fieldValue;
+        if(!(a.fieldName in vals))vals[a.fieldName]=fv||'';
+        el.value=vals[a.fieldName];kinds[a.fieldName]='choice';
+        el.addEventListener('change',()=>put(a.fieldName,el.value,el));
+      }
+      if(!el)continue;
+      const [x1,y1,x2,y2]=v.convertToViewportRectangle(a.rect),L=Math.min(x1,x2),T=Math.min(y1,y2),W=Math.abs(x2-x1),H=Math.abs(y2-y1);
+      el.className='fld';el.title=a.alternativeText||a.fieldName;el.setAttribute('aria-label',a.alternativeText||a.fieldName);
+      Object.assign(el.style,{left:L/v.width*100+'%',top:T/v.height*100+'%',width:W/v.width*100+'%',height:H/v.height*100+'%'});
+      el.dataset.h=H/v.height;el.dataset.multi=a.multiLine?1:0;
+      if(el.type==='checkbox'||el.type==='radio'){const s=Math.min(W,H)/v.width*100;Object.assign(el.style,{width:s+'%',height:'auto',aspectRatio:'1',left:(L+(W-Math.min(W,H))/2)/v.width*100+'%'})}
+      sheet.append(el);(els[a.fieldName]=els[a.fieldName]||[]).push(el);count++;
+    }
+  }
+  const names=Object.keys(kinds);
+  $('count').textContent=doc.numPages+(doc.numPages===1?' page · ':' pages · ')+names.length+(names.length===1?' field':' fields');
+  $('savebar').hidden=!names.length;$('tip').hidden=!names.length;
+  $('warn').hidden=!!names.length;
+  if(!names.length)$('warn').innerHTML='This PDF has no fields to fill. To type anywhere on the page use <a href="edit-sign.html">Edit &amp; sign</a>.';
+  fit();
+}
+
+// Ajusta el tamaño de letra de cada caja al tamaño de la hoja en pantalla.
+function fit(){document.querySelectorAll('.sheet').forEach(s=>{const h=s.clientHeight;s.querySelectorAll('.fld').forEach(e=>{
+  if(e.type==='checkbox'||e.type==='radio')return;
+  const px=+e.dataset.h*h;e.style.fontSize=Math.max(8,Math.min(e.dataset.multi==='1'?14:px*0.68,16))+'px'})})}
+addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(fit,100)});
+
+const clean=s=>String(s).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/\r/g,'').replace(/[^\n\x20-\x7E -ÿ]/g,'');
+
+$('save').onclick=async()=>{
+  $('save').disabled=true;$('msg').textContent='Filling PDF…';
+  try{
+    let doc;
+    try{doc=await PDFLib.PDFDocument.load(buf.slice(0))}
+    catch(e){throw new Error(/encrypt/i.test(e.message)?'This PDF is protected and can\'t be filled here. Remove its password first.':'I couldn\'t open the PDF to fill it.')}
+    const form=doc.getForm(),font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),skipped=[];
+    for(const [n,v] of Object.entries(vals)){
+      let f;try{f=form.getField(n)}catch(e){skipped.push(n);continue}
+      try{
+        if(f instanceof PDFLib.PDFTextField){let t=clean(v);const m=f.getMaxLength();if(m!=null)t=t.slice(0,m);if(!f.isMultiline())t=t.replace(/\n/g,' ');
+          // Letra automática en cajas de varios renglones sale gigante: se fija a un tamaño normal.
+          if(f.isMultiline()){const da=f.acroField.getDefaultAppearance()||'',m2=da.match(/([\d.]+)\s+Tf/);const wd=f.acroField.getWidgets()[0],hh=wd?wd.getRectangle().height:100;if(!m2||+m2[1]===0||+m2[1]>Math.max(14,hh/3))f.setFontSize(10)}
+          f.setText(t.trimEnd()||undefined)}
+        else if(f instanceof PDFLib.PDFCheckBox){v?f.check():f.uncheck()}
+        else if(f instanceof PDFLib.PDFRadioGroup){
+          if(!v){f.clear();continue}
+          // El valor de cada botón puede ser un nombre interno distinto al texto de la opción.
+          const opts=f.getOptions(),on=f.acroField.getOnValues().map(x=>x.decodeText?x.decodeText():String(x).replace(/^\//,'')),k=on.indexOf(v);
+          if(opts.includes(v))f.select(v);else if(k>=0&&opts[k]!=null)f.select(opts[k]);else skipped.push(n);
+        }
+        else if(f instanceof PDFLib.PDFDropdown||f instanceof PDFLib.PDFOptionList){
+          if(!v){f.clear();continue}
+          const opts=f.getOptions(),el=(els[n]||[])[0],disp=el&&el.selectedOptions[0]?el.selectedOptions[0].textContent:v;
+          if(opts.includes(v))f.select(v);else if(opts.includes(disp))f.select(disp);else skipped.push(n);
+        }
+      }catch(e){skipped.push(n)}
+    }
+    form.updateFieldAppearances(font);
+    if($('flat').checked)form.flatten();
+    const bytes=await doc.save(),nm=P.base(name)+'-filled.pdf';
+    await P.save(bytes,nm);
+    $('msg').textContent='Done: '+nm+(skipped.length?' ('+skipped.length+' field(s) could not be filled).':'.');
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):(e.message||'Something went wrong.')}
+  $('save').disabled=false;
+};
+}
+</script>
+<script src="../app.js?v=2"></script>
+</body>
+</html>

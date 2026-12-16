@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -104,7 +104,7 @@
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script src="lib/qpdf.js"></script>
 <script>
 {
@@ -171,7 +171,7 @@ $('lock').onclick=async()=>{
   try{
     const r=await qpdf(['--encrypt',a,a,'256','--']);
     if(!r.out||r.rc===2)throw new Error(r.errs);
-    const nm=P.base(name)+'-protegido.pdf';await P.save(r.out,nm);
+    const nm=await P.save(r.out,P.base(name)+'-protegido.pdf');
     $('msg').innerHTML='<span class="ok">Listo: '+nm.replace(/</g,'&lt;')+'.</span> Ahora pide la contraseña para abrirse.';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'No se pudo proteger este PDF.'}
   busy($('lock'),false);btns();
@@ -184,7 +184,7 @@ $('unlock').onclick=async()=>{
     const pw=$('pw0').value,r=await qpdf((pw?['--password='+pw]:[]).concat(['--decrypt']));
     if(/invalid password/i.test(r.errs)||r.rc===2&&!r.out){$('msg').textContent='La contraseña no es correcta. Revisa mayúsculas y minúsculas.';busy($('unlock'),false);return}
     if(!r.out)throw new Error(r.errs);
-    const nm=P.base(name)+'-sin-contrasena.pdf';await P.save(r.out,nm);
+    const nm=await P.save(r.out,P.base(name)+'-sin-contrasena.pdf');
     $('msg').innerHTML='<span class="ok">Listo: '+nm.replace(/</g,'&lt;')+'.</span> Ya abre sin pedir contraseña.';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'No se pudo quitar la contraseña.'}
   busy($('unlock'),false);

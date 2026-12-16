@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <header>
@@ -101,7 +101,7 @@ table.xl td.num{text-align:right;font-variant-numeric:tabular-nums}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="../common.js?v=2"></script>
+<script src="../common.js?v=3"></script>
 <script>
 {
 const $=P.$;
@@ -216,7 +216,7 @@ async function xlsx(){
 }
 $('save').onclick=async()=>{
   $('save').disabled=true;$('msg').textContent='Creating Excel…';
-  try{const blob=await xlsx(),nm=P.base(name)+'.xlsx';await P.save(blob,nm,blob.type);
+  try{const blob=await xlsx(),nm=await P.save(blob,P.base(name)+'.xlsx',blob.type);
     $('msg').textContent='Done: '+nm+' ('+sheets.length+(sheets.length===1?' sheet, ':' sheets, ')+P.fmt(blob.size)+').'}
   catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Something went wrong creating the Excel file.'}
   $('save').disabled=false;

@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <header>
@@ -156,7 +156,7 @@ footer p{margin:0 0 6px;max-width:75ch}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="../common.js?v=2"></script>
+<script src="../common.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -310,7 +310,7 @@ $('go').onclick=build;
 $('dl').onclick=async()=>{
   if(!out)return;
   const n=($('fname').value.trim()||'documents').replace(/\.pdf$/i,'')+'.pdf';
-  try{await P.save(out,n);$('dlNote').textContent='Downloaded as '+n+'.'}
+  try{await P.save(out,n,'',{ask:false});$('dlNote').textContent='Downloaded as '+n+'.'}
   catch(e){$('dlNote').textContent=P.saveError(e)}
 };
 render();

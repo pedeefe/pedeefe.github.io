@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <header>
@@ -89,7 +89,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="../common.js?v=2"></script>
+<script src="../common.js?v=3"></script>
 <script>
 {
 const $=P.$;
@@ -196,8 +196,7 @@ $('go').onclick=async()=>{
       r=textDocx(pages);
     }else r=await imageDocx();
     $('msg').textContent='Building the Word file…';
-    const blob=await pack(r),nm=P.base(name)+'.docx';
-    await P.save(blob,nm,blob.type);
+    const blob=await pack(r),nm=await P.save(blob,P.base(name)+'.docx',blob.type);
     $('msg').textContent='Done: '+nm+' ('+P.fmt(blob.size)+').';
     if(empty.length){$('warn').hidden=false;$('warn').textContent=(empty.length===1?'Page '+empty[0]+' has no text (it looks like a photo or scan) and was left empty.':'Pages '+empty.join(', ')+' have no text (they look like photos or scans) and were left empty.')}
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Something went wrong creating the Word file.'}

@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <header>
@@ -108,7 +108,7 @@ aside h3{font-size:17px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="../common.js?v=2"></script>
+<script src="../common.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
@@ -160,8 +160,8 @@ $('extract').onclick=async()=>{
   const idx=[...sel].sort((a,b)=>a-b);$('extract').disabled=true;$('msg').textContent='Creating PDF…';
   try{
     const bytes=await build(await P.loadLib(buf),idx);
-    const nm=P.base(name)+'-pages-'+toRange(sel).replace(/\s/g,'').replace(/,/g,'_')+'.pdf';
-    await P.save(bytes,nm);$('msg').textContent='Done: '+nm+' ('+P.fmt(bytes.length)+').';
+    let nm=P.base(name)+'-pages-'+toRange(sel).replace(/\s/g,'').replace(/,/g,'_')+'.pdf';
+    nm=await P.save(bytes,nm);$('msg').textContent='Done: '+nm+' ('+P.fmt(bytes.length)+').';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):(e.message||'Something went wrong.')}
   sync(false);
 };
@@ -172,8 +172,8 @@ $('split').onclick=async()=>{
     for(let i=0;i<n;i++){$('msg').textContent='Splitting page '+(i+1)+' of '+n+'…';zip.file(b+'-page-'+String(i+1).padStart(w,'0')+'.pdf',await build(src,[i]))}
     $('msg').textContent='Packing…';
     const blob=await zip.generateAsync({type:'blob'});
-    await P.save(blob,b+'-split.zip','application/zip');
-    $('msg').textContent='Done: '+n+' files in '+b+'-split.zip ('+P.fmt(blob.size)+').';
+    const zn=await P.save(blob,b+'-split.zip','application/zip');
+    $('msg').textContent='Done: '+n+' files in '+zn+' ('+P.fmt(blob.size)+').';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):(e.message||'Something went wrong.')}
   $('split').disabled=false;
 };

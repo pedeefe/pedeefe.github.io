@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -90,7 +90,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script src="lib/mammoth.browser.min.js"></script>
 <script>
 {
@@ -239,8 +239,7 @@ async function convert(){
 $('go').onclick=async()=>{
   $('go').disabled=true;$('bar').hidden=false;$('msg').textContent='Convirtiendo…';$('warn').hidden=true;
   try{
-    const r=await convert(),nm=P.base(name).replace(/\.docx$/i,'')+'.pdf';
-    await P.save(r.bytes,nm);
+    const r=await convert(),nm=await P.save(r.bytes,P.base(name).replace(/\.docx$/i,'')+'.pdf');
     $('msg').textContent='Listo: '+nm+' ('+r.pages+(r.pages===1?' página, ':' páginas, ')+P.fmt(r.bytes.length)+').';
     const w=[];if(r.skipped)w.push(r.skipped===1?'1 imagen no se pudo poner (formato no compatible).':r.skipped+' imágenes no se pudieron poner (formato no compatible).');
     if(lost)w.push('Algunos símbolos especiales se cambiaron por "?".');

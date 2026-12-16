@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -58,8 +58,8 @@
 .thumb{height:170px;display:grid;place-items:center;background:var(--card);border-radius:8px;overflow:hidden}
 .thumb canvas{max-width:100%;max-height:100%;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .2s}
 .pg .n{font-size:13px;color:var(--mut);text-align:center}
-.pg .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.pg .acts button{height:40px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.pg .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.pg .acts button{height:38px;min-width:0;padding:0;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
 .pg .acts button:disabled{opacity:.3;cursor:default}
 .pg .acts .del:hover{color:var(--red);border-color:var(--red)}
 </style>
@@ -100,7 +100,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 {
 
@@ -165,8 +165,8 @@ $('save').onclick=async()=>{
     const copied=await out.copyPages(src,pages.map(p=>p.i));
     copied.forEach((pg,k)=>{const r=(pg.getRotation().angle+pages[k].rot)%360;pg.setRotation(PDFLib.degrees(r));out.addPage(pg)});
     const bytes=await out.save();
-    const n=P.base(name)+'-organizado.pdf';
-    await P.save(bytes,n);
+    let n=P.base(name)+'-organizado.pdf';
+    n=await P.save(bytes,n);
     $('saveInfo').textContent='Listo: '+n+' ('+P.fmt(bytes.length)+').';
   }catch(e){$('saveInfo').textContent=e&&e.code?P.saveError(e):(e.message||'Algo salió mal.')}
   $('save').disabled=false;

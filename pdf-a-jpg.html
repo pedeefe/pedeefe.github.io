@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -102,7 +102,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 {
 const $=P.$;
@@ -176,8 +176,8 @@ $('all').onclick=async()=>{
   try{
     const zip=new JSZip();imgs.forEach(it=>zip.file(it.name,it.blob));
     const blob=await zip.generateAsync({type:'blob'});
-    const nm=P.base(name)+'-imagenes.zip';
-    await P.save(blob,nm,'application/zip');$('msg').textContent='Listo: '+nm+' ('+P.fmt(blob.size)+').';
+    let nm=P.base(name)+'-imagenes.zip';
+    nm=await P.save(blob,nm,'application/zip');$('msg').textContent='Listo: '+nm+' ('+P.fmt(blob.size)+').';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Algo salió mal.'}
   $('all').disabled=false;
 };

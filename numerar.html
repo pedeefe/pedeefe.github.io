@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -132,7 +132,7 @@ label.chk input{width:20px;height:20px;accent-color:var(--red)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 {
 const $=P.$,{PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
@@ -241,8 +241,8 @@ $('save').onclick=async()=>{
   if(!$('numOn').checked&&!($('wmOn').checked&&$('wm').value.trim())){$('msg').textContent='Activa los números o escribe una marca de agua.';return}
   $('save').disabled=true;$('msg').textContent='Creando PDF…';
   try{
-    const bytes=await build(),nm=P.base(name)+($('wmOn').checked&&$('wm').value.trim()?'-marca':'')+($('numOn').checked?'-numerado':'')+'.pdf';
-    await P.save(bytes,nm);$('msg').textContent='Listo: '+nm+' ('+P.fmt(bytes.length)+').';
+    let bytes=await build(),nm=P.base(name)+($('wmOn').checked&&$('wm').value.trim()?'-marca':'')+($('numOn').checked?'-numerado':'')+'.pdf';
+    nm=await P.save(bytes,nm);$('msg').textContent='Listo: '+nm+' ('+P.fmt(bytes.length)+').';
   }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Algo salió mal.'}
   $('save').disabled=false;
 };

@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header>
@@ -90,7 +90,7 @@ label.chk input{width:20px;height:20px;accent-color:var(--red)}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 {
 const $=P.$;
@@ -158,7 +158,7 @@ $('copy').onclick=async()=>{
   $('msg').textContent='Copiado. Ya lo puedes pegar donde quieras.';
 };
 $('txt').onclick=async()=>{
-  try{await P.save(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),P.base(name)+'.txt');$('msg').textContent='Listo: '+P.base(name)+'.txt'}
+  try{const tn=await P.save(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),P.base(name)+'.txt');$('msg').textContent='Listo: '+tn}
   catch(e){$('msg').textContent=P.saveError(e)}
 };
 }

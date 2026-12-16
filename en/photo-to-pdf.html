@@ -33,7 +33,7 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 <header>
@@ -76,11 +76,23 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
 .ed .stage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;padding:24px}
 .ed .stage>canvas{display:block}
 .ed svg.ov{position:absolute;overflow:visible;pointer-events:none}
-.ed .h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(224,36,47,.85);touch-action:none;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ed .h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #e0242f;background:rgba(224,36,47,.12);touch-action:none;cursor:grab;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.5)}
+.ed .h::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#e0242f;box-shadow:0 0 0 1.5px #fff}
+.ed .h[data-drag]{opacity:.35}
 .ed .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
-.ed .lens{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid #fff;pointer-events:none;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.6);background:#000}
-.ed .lens canvas{position:absolute;max-width:none;max-height:none}
-.ed .lens::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #e0242f;border-radius:50%}
+.ed .lens{position:absolute;width:130px;height:130px;border-radius:50%;border:3px solid #fff;pointer-events:none;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.6);background:#000}
+.ed .lens canvas{display:block;width:100%;height:100%;max-width:none}
+/* Vista previa */
+.pv{position:fixed;inset:0;z-index:50;background:#111;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.pv .bar2{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.pv .bar2 p{margin:0;font-size:15px;font-weight:600}
+.pv .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.pv .ghost:disabled{opacity:.35}
+.pv .nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:10px 14px}
+.pv .nav button{min-height:46px;white-space:nowrap}
+.pv .nav #pvPrev,.pv .nav #pvNext{min-width:52px;font-size:22px;padding:0 12px}
+.pv .view{display:grid;place-items:center;overflow:auto;padding:12px}
+.pv .view img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.6)}
 </style>
 <main>
   <div class="wrap">
@@ -102,7 +114,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
     <p class="msg" id="msg0"></p>
     <div class="layout" id="work" hidden>
       <section>
-        <p class="note" style="margin-top:0">Tap a photo (or ✂) to adjust the crop. Each photo becomes a page.</p>
+        <p class="note" style="margin-top:0">Tap a photo to see it large, or ✂ to adjust the crop. Each photo becomes a page.</p>
         <div class="list" id="list"></div>
       </section>
       <aside>
@@ -113,7 +125,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
         <label class="f">Page size
           <select id="size"><option value="letter">Letter (for printing)</option><option value="fit">Same as the crop</option></select>
         </label>
-        <p class="note" style="margin:0">If a photo is of an ID card, it is placed at real size. If you add the front and back one after the other, they go together on the same page.</p>
+        <p class="note" style="margin:0">If a photo is of an ID card lying horizontally, it is placed at real size. If you add the front and back one after the other, they go together on the same page.</p>
         <button class="go red" id="save">Create PDF</button>
         <p class="msg" id="msg"></p>
       </aside>
@@ -122,10 +134,15 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
   </div>
 </main>
 <div class="ed" id="ed" hidden role="dialog" aria-modal="true" aria-label="Adjust crop">
-  <div class="bar2"><p>Drag the 4 circles to the corners of the document.</p>
+  <div class="bar2"><p>Drag the 4 circles to the corners. While you move one, the magnifier shows the corner up close.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="eAuto">Detect</button><button class="ghost" id="eFull">Whole photo</button><button class="ghost" id="eRot">Rotate ↻</button></div></div>
   <div class="stage" id="stage"><canvas id="ecv"></canvas><svg class="ov" id="eov"><polygon fill="rgba(224,36,47,.18)" stroke="#e0242f" stroke-width="3"/></svg></div>
   <div class="bar2"><button class="ghost" id="eCancel">Cancel</button><button class="go red" id="eOk">Done</button></div>
+</div>
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="bar2"><p id="pvCap">Page 1</p><button class="ghost" id="pvClose">Close ✕</button></div>
+  <div class="view"><img id="pvImg" alt="Page preview"></div>
+  <div class="nav"><button class="ghost" id="pvPrev" aria-label="Previous page">‹</button><button class="ghost" id="pvEdit">✂ Adjust crop</button><button class="ghost" id="pvNext" aria-label="Next page">›</button></div>
 </div>
 <footer>
   <div class="wrap">
@@ -138,7 +155,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
 <script>
 {
 const $=P.$;
-const MAX=2000;           // lado máximo de la foto con la que trabajamos
+const MAX=2800;           // lado máximo de la foto con la que trabajamos
 let items=[],mode='color',busy=false,uid=0;
 const TIPS={color:'Brighter colors and a whiter background. Good for ID cards.',doc:'Removes shadows and leaves crisp black text on white. Ideal for papers and receipts.',orig:'Only crops and straightens, without changing colors.'};
 
@@ -241,31 +258,60 @@ function warp(src,q){
 }
 
 /* ---------- Mejorar la imagen ---------- */
+// Fondo del papel: el valor más claro de cada zona, suavizado. Dividir entre él quita sombras y manchas de luz.
+function background(L,w,h){
+  const s=Math.max(4,Math.round(Math.max(w,h)/48)),bw=Math.ceil(w/s),bh=Math.ceil(h/s),B=new Float32Array(bw*bh);
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){
+    // Usamos el percentil alto (no el máximo) para que un brillo suelto no cuente como papel.
+    const v=[];for(let y=by*s;y<Math.min(h,by*s+s);y+=2)for(let xx=bx*s;xx<Math.min(w,bx*s+s);xx+=2)v.push(L[y*w+xx]);
+    v.sort((a,b)=>a-b);B[by*bw+bx]=v[Math.floor(v.length*0.9)]||0}
+  const pass=(A,r,mx)=>{const R=new Float32Array(bw*bh);for(let y=0;y<bh;y++)for(let x2=0;x2<bw;x2++){let acc=0,n=0;
+    for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x2+dx;if(yy<0||xx<0||yy>=bh||xx>=bw)continue;const v=A[yy*bw+xx];if(mx){if(v>acc)acc=v}else{acc+=v;n++}}
+    R[y*bw+x2]=mx?acc:acc/n}return R};
+  const BG=pass(pass(B,2,true),2,false),out=new Float32Array(w*h);
+  for(let y=0;y<h;y++){const fy=Math.min(bh-1.001,Math.max(0,y/s-.5)),y0=fy|0,ty=fy-y0,y1=Math.min(bh-1,y0+1);
+    for(let xx=0;xx<w;xx++){const fx=Math.min(bw-1.001,Math.max(0,xx/s-.5)),x0=fx|0,tx=fx-x0,x1=Math.min(bw-1,x0+1);
+      out[y*w+xx]=(BG[y0*bw+x0]*(1-tx)+BG[y0*bw+x1]*tx)*(1-ty)+(BG[y1*bw+x0]*(1-tx)+BG[y1*bw+x1]*tx)*ty}}
+  return out;
+}
+// Enfoque (máscara de desenfoque): resalta orillas de letras sin inventar detalle.
+function sharpen(d,w,h,amt){
+  const N=w*h,L=new Float32Array(N),T=new Float32Array(N);
+  for(let i=0;i<N;i++)L[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+  for(let y=0;y<h;y++){const r=y*w;for(let x=0;x<w;x++)T[r+x]=(L[r+Math.max(0,x-1)]+L[r+x]+L[r+Math.min(w-1,x+1)])/3}
+  for(let y=0;y<h;y++){const a=Math.max(0,y-1)*w,b=y*w,c=Math.min(h-1,y+1)*w;
+    for(let x=0;x<w;x++){const bl=(T[a+x]+T[b+x]+T[c+x])/3,dd=(L[b+x]-bl)*amt,i=(b+x)*4;
+      d[i]+=dd;d[i+1]+=dd;d[i+2]+=dd}}
+}
+const sstep=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t)};
 function enhance(cv,m){
   if(m==='orig')return cv;
-  const w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true}),id=x.getImageData(0,0,w,h),d=id.data,N=w*h;
+  const w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true}),id=x.getImageData(0,0,w,h),N=w*h;
+  // Trabajamos en flotantes para no perder detalle entre pasos.
+  const d=new Float32Array(N*4);for(let i=0;i<N*4;i++)d[i]=id.data[i];
+  sharpen(d,w,h,m==='doc'?1.2:0.8);
+  const L=new Float32Array(N);for(let i=0;i<N;i++)L[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+  const bg=background(L,w,h),o=id.data;
   if(m==='color'){
-    const hist=new Uint32Array(256);for(let i=0;i<N;i++)hist[(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2])|0]++;
-    const pct=p=>{let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=N*p)return i}return 255};
-    const lo=pct(0.01),hi=Math.max(lo+40,pct(0.93)),sc=255/(hi-lo);
-    for(let i=0;i<N*4;i+=4){const r=(d[i]-lo)*sc,g=(d[i+1]-lo)*sc,b=(d[i+2]-lo)*sc,l=0.299*r+0.587*g+0.114*b;
-      d[i]=l+(r-l)*1.2;d[i+1]=l+(g-l)*1.2;d[i+2]=l+(b-l)*1.2}
+    // Fondo parejo, papel blanco (lo que se transparenta del reverso se va) y colores un poco más vivos.
+    const hist=new Uint32Array(256),G=new Float32Array(N);
+    for(let i=0;i<N;i++){G[i]=Math.min(2.2,235/Math.max(bg[i],40));hist[Math.max(0,Math.min(255,L[i]*G[i]))|0]++}
+    let s=0,lo=0;for(;lo<255;lo++){s+=hist[lo];if(s>=N*0.005)break}
+    lo=Math.min(lo,90);
+    for(let i=0;i<N;i++){const j=i*4,g=G[i];let r=d[j]*g,gg=d[j+1]*g,b=d[j+2]*g;
+      const l=0.299*r+0.587*gg+0.114*b;
+      // Curva: estira negros a negro y todo lo casi blanco a blanco.
+      let t=Math.min(1,Math.max(0,(l-lo)/(232-lo)));t=t<1?1-Math.pow(1-t,1.5):1;
+      const nl=t*255,f=l>1?nl/l:0,sat=1.15*(1-Math.pow(t,6));
+      r=nl+(r*f-nl)*sat;gg=nl+(gg*f-nl)*sat;b=nl+(b*f-nl)*sat;
+      // Lo que es casi papel y casi sin color (sombra del reverso, manchitas) se vuelve blanco.
+      // Los colores claros de una credencial no se tocan porque sí tienen color.
+      const ratio=L[i]/Math.max(bg[i],40),ch=(Math.max(d[j],d[j+1],d[j+2])-Math.min(d[j],d[j+1],d[j+2]))/Math.max(bg[i],40);
+      const wv=sstep(0.7,0.88,ratio)*(1-sstep(0.1,0.22,ch));
+      o[j]=r+(255-r)*wv;o[j+1]=gg+(255-gg)*wv;o[j+2]=b+(255-b)*wv}
   }else{
-    // Fondo estimado: el valor más claro de la zona, suavizado. Dividir entre él quita sombras.
-    const L=new Float32Array(N);for(let i=0;i<N;i++)L[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
-    const s=Math.max(4,Math.round(Math.max(w,h)/48)),bw=Math.ceil(w/s),bh=Math.ceil(h/s),B=new Float32Array(bw*bh);
-    for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let mx=0;
-      for(let y=by*s;y<Math.min(h,by*s+s);y+=2)for(let xx=bx*s;xx<Math.min(w,bx*s+s);xx+=2)if(L[y*w+xx]>mx)mx=L[y*w+xx];B[by*bw+bx]=mx}
-    const pass=(A,r,fn)=>{const R=new Float32Array(bw*bh);for(let y=0;y<bh;y++)for(let x2=0;x2<bw;x2++){let acc=fn==='max'?0:0,n=0;
-      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x2+dx;if(yy<0||xx<0||yy>=bh||xx>=bw)continue;const v=A[yy*bw+xx];if(fn==='max'){if(v>acc)acc=v}else{acc+=v;n++}}
-      R[y*bw+x2]=fn==='max'?acc:acc/n}return R};
-    const BG=pass(pass(B,2,'max'),2,'avg');
-    for(let y=0;y<h;y++){const fy=Math.min(bh-1.001,Math.max(0,y/s-.5)),y0=fy|0,ty=fy-y0;
-      for(let xx=0;xx<w;xx++){const fx=Math.min(bw-1.001,Math.max(0,xx/s-.5)),x0=fx|0,tx=fx-x0;
-        const y1=Math.min(bh-1,y0+1),x1=Math.min(bw-1,x0+1);
-        const bg=(BG[y0*bw+x0]*(1-tx)+BG[y0*bw+x1]*tx)*(1-ty)+(BG[y1*bw+x0]*(1-tx)+BG[y1*bw+x1]*tx)*ty;
-        let r=L[y*w+xx]/Math.max(bg,30);r=Math.min(1,Math.max(0,(r-0.45)/0.43));r=Math.pow(r,1.6);
-        const i=(y*w+xx)*4;d[i]=d[i+1]=d[i+2]=r*255}}
+    for(let i=0;i<N;i++){let r=L[i]/Math.max(bg[i],30);r=Math.min(1,Math.max(0,(r-0.45)/0.38));r=Math.pow(r,1.6);
+      const j=i*4;o[j]=o[j+1]=o[j+2]=r*255}
   }
   x.putImageData(id,0,0);return cv;
 }
@@ -273,7 +319,7 @@ function enhance(cv,m){
 async function processItem(it){
   const cv=enhance(warp(it.src,it.quad),mode);
   it.w=cv.width;it.h=cv.height;
-  it.blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',mode==='doc'?0.8:0.86));
+  it.blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',mode==='doc'?0.85:0.9));
   if(it.url)URL.revokeObjectURL(it.url);it.url=URL.createObjectURL(it.blob);
   cv.width=cv.height=0;
 }
@@ -283,9 +329,9 @@ function draw(){
   const g=$('list');g.textContent='';
   items.forEach((it,i)=>{
     const c=document.createElement('div');c.className='it';
-    c.innerHTML='<button class="th" aria-label="Adjust crop"><img alt=""></button><div class="cap"></div><div class="row"><button class="ghost" data-a="up" aria-label="Move earlier">←</button><button class="ghost" data-a="edit" aria-label="Adjust crop" title="Adjust crop">✂</button><button class="ghost" data-a="down" aria-label="Move later">→</button><button class="ghost" data-a="del" aria-label="Remove">✕</button></div>';
+    c.innerHTML='<button class="th" aria-label="View large"><img alt=""></button><div class="cap"></div><div class="row"><button class="ghost" data-a="up" aria-label="Move earlier">←</button><button class="ghost" data-a="edit" aria-label="Adjust crop" title="Adjust crop">✂</button><button class="ghost" data-a="down" aria-label="Move later">→</button><button class="ghost" data-a="del" aria-label="Remove">✕</button></div>';
     c.querySelector('img').src=it.url;c.querySelector('.cap').textContent='Page '+(i+1)+(isCard(it)?' · ID card':'');
-    c.querySelector('.th').onclick=()=>openEditor(it);
+    c.querySelector('.th').onclick=()=>openPreview(it);
     c.querySelector('[data-a=up]').disabled=i===0;c.querySelector('[data-a=down]').disabled=i===items.length-1;
     c.querySelector('.row').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
       if(a==='edit')openEditor(it);
@@ -310,7 +356,7 @@ function openEditor(it){
   const cv=$('ecv');cv.width=E.src.width;cv.height=E.src.height;cv.getContext('2d').drawImage(E.src,0,0);
   document.querySelectorAll('.ed .h,.ed .lens').forEach(n=>n.remove());
   E.handles=[0,1,2,3].map(i=>{const h=document.createElement('div');h.className='h';h.setAttribute('aria-label','Corner '+(i+1));$('stage').append(h);bindHandle(h,i);return h});
-  E.lens=document.createElement('div');E.lens.className='lens';E.lens.hidden=true;const lc=document.createElement('canvas');lc.width=lc.height=110;E.lens.append(lc);$('stage').append(E.lens);
+  E.lens=document.createElement('div');E.lens.className='lens';E.lens.hidden=true;const lc=document.createElement('canvas');lc.width=lc.height=LENS*Math.min(3,devicePixelRatio||1);E.lens.append(lc);$('stage').append(E.lens);
   requestAnimationFrame(layout);
 }
 function fitCanvas(){const st=$('stage'),cv=$('ecv'),aw=st.clientWidth-48,ah=st.clientHeight-48,k=Math.min(aw/cv.width,ah/cv.height);
@@ -329,14 +375,32 @@ function bindHandle(h,i){
   const move=e=>{if(!h.dataset.drag)return;const g=geo();
     const x=Math.max(0,Math.min(E.src.width,(e.clientX-g.c.left)/g.k)),y=Math.max(0,Math.min(E.src.height,(e.clientY-g.c.top)/g.k));
     E.quad[i]=[x,y];layout();
-    // Lupa arriba del dedo para ver la esquina exacta.
-    const lc=E.lens.firstChild,lx=e.clientX-g.s.left,ly=e.clientY-g.s.top;
-    Object.assign(E.lens.style,{left:Math.max(0,Math.min(g.s.width-110,lx-55))+'px',top:Math.max(0,ly-180)+'px'});
-    const cx=lc.getContext('2d'),r=55/(g.k*3);cx.fillStyle='#000';cx.fillRect(0,0,110,110);
-    cx.drawImage(E.src,x-r,y-r,r*2,r*2,0,0,110,110);};
+    drawLens(e,g,i);};
   h.addEventListener('pointermove',move);
   const up=()=>{delete h.dataset.drag;E.lens.hidden=true};
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+}
+// Lupa arriba del dedo: foto ampliada con las orillas del recorte y una mira para atinarle a la esquina.
+const LENS=130,ZOOM=3;
+function drawLens(e,g,i){
+  const lc=E.lens.firstChild,S=lc.width,lx=e.clientX-g.s.left,ly=e.clientY-g.s.top;
+  let top=ly-LENS-70;if(top<0)top=Math.min(g.s.height-LENS,ly+70);
+  let left=lx-LENS/2;if(top>ly-LENS&&top<ly+40)left=lx>g.s.width/2?lx-LENS-60:lx+60;
+  Object.assign(E.lens.style,{left:Math.max(0,Math.min(g.s.width-LENS,left))+'px',top:Math.max(0,top)+'px'});
+  // k: escala de la foto original a pixeles de la lupa
+  const [x,y]=E.quad[i],k=g.k*ZOOM*S/LENS,cx=lc.getContext('2d'),c=S/2;
+  cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#000';cx.fillRect(0,0,S,S);
+  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+  cx.setTransform(k,0,0,k,c-x*k,c-y*k);cx.drawImage(E.src,0,0);
+  // Orillas del recorte
+  cx.setTransform(1,0,0,1,0,0);cx.lineWidth=S/LENS*2;cx.strokeStyle='rgba(224,36,47,.9)';cx.beginPath();
+  E.quad.forEach((p,j)=>{const px=c+(p[0]-x)*k,py=c+(p[1]-y)*k;j?cx.lineTo(px,py):cx.moveTo(px,py)});cx.closePath();cx.stroke();
+  // Mira: líneas finas con un hueco al centro para ver el punto exacto.
+  const u=S/LENS,gap=6*u;
+  const cross=(col,lw)=>{cx.strokeStyle=col;cx.lineWidth=lw*u;cx.beginPath();
+    cx.moveTo(0,c);cx.lineTo(c-gap,c);cx.moveTo(c+gap,c);cx.lineTo(S,c);cx.moveTo(c,0);cx.lineTo(c,c-gap);cx.moveTo(c,c+gap);cx.lineTo(c,S);cx.stroke()};
+  cross('rgba(0,0,0,.55)',3);cross('#fff',1.2);
+  cx.fillStyle='#fff';cx.fillRect(c-u,c-u,2*u,2*u);
 }
 function closeEditor(){$('ed').hidden=true;document.body.style.overflow='';E=null}
 $('eCancel').onclick=closeEditor;
@@ -355,11 +419,29 @@ $('eOk').onclick=async()=>{
   if(area(E.quad)<100){$('msg').textContent='The crop is too small.';return}
   const it=E.it;it.src=E.src;it.quad=E.quad;closeEditor();
   $('msg').textContent='Straightening…';await processItem(it);$('msg').textContent='';draw();
+  openPreview(it);
 };
 
+/* ---------- Vista previa ---------- */
+let V=null;
+function openPreview(it){
+  V=it;const i=items.indexOf(it);if(i<0)return;
+  $('pv').hidden=false;document.body.style.overflow='hidden';
+  $('pvImg').src=it.url;
+  $('pvCap').textContent='Page '+(i+1)+' of '+items.length+(isCard(it)?' · ID card (real size)':'');
+  $('pvPrev').disabled=i===0;$('pvNext').disabled=i===items.length-1;
+}
+function closePreview(){$('pv').hidden=true;document.body.style.overflow='';V=null}
+$('pvClose').onclick=closePreview;
+$('pvPrev').onclick=()=>{const i=items.indexOf(V);if(i>0)openPreview(items[i-1])};
+$('pvNext').onclick=()=>{const i=items.indexOf(V);if(i<items.length-1)openPreview(items[i+1])};
+$('pvEdit').onclick=()=>{const it=V;closePreview();openEditor(it)};
+addEventListener('keydown',e=>{if(!V)return;if(e.key==='Escape')closePreview();if(e.key==='ArrowLeft')$('pvPrev').click();if(e.key==='ArrowRight')$('pvNext').click()});
+
 /* ---------- Crear el PDF ---------- */
-// Una credencial (INE) mide 8.56 × 5.4 cm: proporción de ~1.59.
-const isCard=it=>{const a=Math.max(it.w,it.h)/Math.min(it.w,it.h);return a>1.45&&a<1.75};
+// Una credencial (INE) mide 8.56 × 5.4 cm: proporción de ~1.59, y siempre acostada.
+// Las hojas y páginas de libro son paradas, así que no cuentan.
+const isCard=it=>{const a=it.w/it.h;return a>1.45&&a<1.8};
 const CARD=[8.56/2.54*72,5.4/2.54*72];
 
 $('save').onclick=async()=>{

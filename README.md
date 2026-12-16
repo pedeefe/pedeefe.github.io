@@ -13,6 +13,7 @@ Herramientas PDF gratis, en español y privadas: todo se procesa en el navegador
 - **Llenar formulario** (`formulario.html`): escribe en los campos de un formulario PDF.
 - **Extraer texto** (`texto.html`): copia o descarga el texto del PDF.
 - **Word a PDF** (`word-a-pdf.html`): .docx a PDF con [mammoth.js](https://github.com/mwilliamson/mammoth.js) (en `lib/`, licencia BSD-2) y pdf-lib.
+- **PDF a Excel** (`pdf-a-excel.html`): detecta filas y columnas del texto del PDF y arma un .xlsx con vista previa.
 - **PDF a Word** (`pdf-a-word.html`): .docx con texto editable o con cada página como imagen.
 
 Página: https://pedeefe.github.io

@@ -14,6 +14,7 @@ Herramientas PDF gratis, en español y privadas: todo se procesa en el navegador
 - **Extraer texto** (`texto.html`): copia o descarga el texto del PDF.
 - **Word a PDF** (`word-a-pdf.html`): .docx a PDF con [mammoth.js](https://github.com/mwilliamson/mammoth.js) (en `lib/`, licencia BSD-2) y pdf-lib.
 - **PDF a Excel** (`pdf-a-excel.html`): detecta filas y columnas del texto del PDF y arma un .xlsx con vista previa.
+- **PDF a PDF/A** (`pdf-a-pdfa.html`): convierte a PDF/A-2b con pdf-lib: perfil sRGB (`lib/srgb.icc`), XMP, ID, quita JavaScript/adjuntos, pasa CMYK a RGB e incrusta Liberation (`lib/fonts/`, OFL) en lugar de Helvetica/Times/Courier no incrustadas. Probado con veraPDF.
 - **PDF a Word** (`pdf-a-word.html`): .docx con texto editable o con cada página como imagen.
 
 Página: https://pedeefe.github.io

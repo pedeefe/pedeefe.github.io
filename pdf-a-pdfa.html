@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF a PDF/A gratis: para tu tesis o trámite · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para convertir un PDF a PDF/A-2b (ISO 19005-2) en el navegador: incrusta las letras, agrega perfil de color sRGB y metadatos XMP, y quita JavaScript y adjuntos. Útil para entregar tesis en repositorios universitarios. No sube archivos.">
+<meta name="description" content="Convierte tu PDF a PDF/A-2b, el formato de archivo que piden universidades y repositorios de tesis. Gratis, sin registro y sin subir tus archivos.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/pdf-a-pdfa.html">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/pdf-a-pdfa.html">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/pdf-to-pdfa.html">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/pdf-a-pdfa.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedeefe">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="PDF a PDF/A gratis: para tu tesis o trámite · Pedeefe">
+<meta property="og:description" content="Convierte tu PDF a PDF/A-2b, el formato de archivo que piden universidades y repositorios de tesis. Gratis, sin registro y sin subir tus archivos.">
+<meta property="og:url" content="https://pedeefe.github.io/pdf-a-pdfa.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: herramientas PDF gratis">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a><a href="index.html#herramientas">Más herramientas</a></nav><a class="lang" href="en/pdf-to-pdfa.html" hreflang="en" lang="en">English</a>
+    </div>
+    <h1>Convierte PDF a PDF/A</h1>
+    <p>Deja tu tesis o documento en PDF/A, el formato &quot;de archivo&quot; que piden universidades y repositorios para que se pueda abrir igual dentro de muchos años.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.box{max-width:640px;margin:20px auto 0;display:grid;gap:14px}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:12px 14px}
+.file b{overflow-wrap:anywhere}
+.rep{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.rep h2{font-size:19px;margin:0}
+.rep ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:8px;font-size:14px;margin:0}
+.warn ul{margin:6px 0 0;padding-left:20px}
+</style>
+<main>
+  <div class="wrap">
+    <div class="box">
+      <label class="drop" id="drop">
+        <b>Elige el PDF que quieres pasar a PDF/A</b>
+        <span>Arrástralo aquí o toca para buscarlo</span>
+        <input type="file" id="pick" accept=".pdf,application/pdf">
+      </label>
+      <div class="file" id="file" hidden><div><b id="fileName"></b><br><span class="note" id="fileInfo"></span></div><button class="ghost" id="other">Cambiar</button></div>
+      <button class="go red" id="go" disabled>Convertir a PDF/A</button>
+      <p class="msg" id="msg"></p>
+      <div class="rep" id="rep" hidden>
+        <h2 id="repT"></h2>
+        <ul id="fixed"></ul>
+        <div class="warn" id="probs" hidden></div>
+      </div>
+      <p class="note" style="margin:0">Se convierte a <b>PDF/A-2b</b>, el tipo que aceptan la mayoría de las universidades y repositorios de tesis. Tu PDF se ve igual: solo se le agrega lo que exige el formato (letras incrustadas, perfil de color y datos del archivo) y se le quita lo que no permite (como código JavaScript).</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador; nada se sube a internet.</p>
+    <p>PDF/A es una versión de PDF pensada para guardarse por mucho tiempo: lleva dentro todo lo que necesita para verse igual en cualquier computadora. Si tu escuela pide específicamente PDF/A-1b, lo más seguro es sacarlo desde Word con la opción “Compatible con ISO 19005-1 (PDF/A)”.</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="common.js?v=3"></script>
+<script src="lib/qpdf.js"></script>
+<script>
+{
+const $=P.$;
+const {PDFDocument,PDFName,PDFDict,PDFArray,PDFRef,PDFStream,PDFRawStream,PDFHexString,PDFString,PDFNumber,decodePDFRawStream}=PDFLib;
+let file=null,buf=null,wasm=null;
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg').textContent='Elige un archivo PDF.';return}pick(f)});
+$('other').onclick=()=>$('pick').click();
+async function pick(f){
+  file=f;buf=await f.arrayBuffer();
+  $('drop').hidden=true;$('file').hidden=false;$('fileName').textContent=f.name;$('fileInfo').textContent=P.fmt(f.size);
+  $('go').disabled=false;$('msg').textContent='';$('rep').hidden=true;
+}
+
+// Corre qpdf (compilado para el navegador): lo usamos para quitar candados que no piden contraseña al abrir.
+async function qpdf(args,input){
+  if(!wasm)wasm=await (await fetch('lib/qpdf.wasm')).arrayBuffer();
+  const q=await Module({wasmBinary:wasm,noInitialRun:true,print:()=>{},printErr:()=>{}});
+  q.FS.writeFile('/in.pdf',new Uint8Array(input));
+  let rc;try{rc=q.callMain([...args,'/in.pdf','/out.pdf'])}catch(e){rc=e&&e.status!=null?e.status:2}
+  let out=null;try{out=q.FS.readFile('/out.pdf')}catch(e){}
+  return {rc,out};
+}
+
+/* ---------- Ayudantes para leer el PDF por dentro ---------- */
+const N=s=>PDFName.of(s);
+let ctx=null;
+const get=(d,k)=>d&&d.get?d.get(N(k)):undefined;
+const look=o=>o instanceof PDFRef?ctx.lookup(o):o;
+const lget=(d,k)=>look(get(d,k));
+const nm=o=>{o=look(o);return o instanceof PDFName?o.asString().slice(1).replace(/#([0-9a-f]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16))):null};
+const numv=o=>{o=look(o);return o instanceof PDFNumber?o.asNumber():null};
+const dictOf=o=>{o=look(o);return o instanceof PDFDict?o:o&&o.dict instanceof PDFDict?o.dict:null};
+const arr=o=>{o=look(o);return o instanceof PDFArray?o.asArray():[]};
+const bytesOf=s=>{try{return s instanceof PDFRawStream?decodePDFRawStream(s).decode():s.getContents?s.getContents():null}catch(e){return null}};
+
+/* ---------- Letras de reemplazo ---------- */
+// Si el PDF usa Helvetica/Arial, Times o Courier sin incrustarlas, ponemos Liberation (misma medida de cada letra).
+let FONTS=null;const ttf={};
+async function fontMeta(){if(!FONTS)FONTS=await (await fetch('lib/fonts/fonts.json')).json();return FONTS}
+function family(base){
+  const b=base.replace(/^[A-Z]{6}\+/,'').replace(/[\s_]/g,'').toLowerCase();
+  let fam=null;
+  if(/^(helvetica|arial|liberationsans|arimo|nimbussans)/.test(b))fam='Sans';
+  else if(/^(times|liberationserif|tinos|nimbusroman)/.test(b))fam='Serif';
+  else if(/^(courier|liberationmono|cousine|nimbusmono)/.test(b))fam='Mono';
+  if(!fam)return null;
+  const bold=/bold|black|heavy|semibold|demi/.test(b),ital=/italic|oblique|ital/.test(b);
+  return 'Liberation'+fam+'-'+(bold&&ital?'BoldItalic':bold?'Bold':ital?'Italic':'Regular');
+}
+async function fontFile(key){
+  if(!ttf[key]){const b=new Uint8Array(await (await fetch('lib/fonts/'+key+'.ttf')).arrayBuffer());
+    ttf[key]=ctx.register(ctx.flateStream(b,{Length1:b.length}))}
+  return ttf[key];
+}
+async function embedStandard(d,report){
+  const base=nm(get(d,'BaseFont'))||'',key=family(base);
+  if(!key){report.badFonts.add(base.replace(/^[A-Z]{6}\+/,'')||'(sin nombre)');return}
+  const M=await fontMeta(),F=M.fonts[key],E=M.enc;
+  // Qué letra corresponde a cada código, según la codificación que ya traía.
+  let enc=lget(d,'Encoding'),names;
+  const sub=nm(get(d,'Subtype'));
+  const def=sub==='TrueType'?'WinAnsiEncoding':'StandardEncoding';
+  if(enc instanceof PDFName)names=(E[nm(enc)]||E[def]).slice();
+  else if(enc instanceof PDFDict){names=(E[nm(get(enc,'BaseEncoding'))]||E[def]).slice();
+    let code=0;for(const x of arr(get(enc,'Differences'))){const v=look(x);if(v instanceof PDFNumber)code=v.asNumber();else if(v instanceof PDFName){names[code]=nm(v);code++}}}
+  else names=E[def].slice();
+  const win=E.WinAnsiEncoding,diff=[];
+  let first=255,last=0;
+  for(let c=0;c<256;c++){const n=names[c];if(!n)continue;if(c<first)first=c;if(c>last)last=c;
+    if(n!==win[c]&&F.w[n]!=null)diff.push(c,n)}
+  if(first>last){first=32;last=32}
+  const widths=[];for(let c=first;c<=last;c++){const n=names[c];widths.push(n&&F.w[n]!=null?F.w[n]:F.w['.notdef'])}
+  const fname='PDFEEF+'+F.name,isMono=key.includes('Mono'),isSerif=key.includes('Serif'),isItal=/Italic/.test(key);
+  const fd=ctx.obj({Type:'FontDescriptor',FontName:fname,Flags:32+(isMono?1:0)+(isSerif?2:0)+(isItal?64:0),FontBBox:F.bbox,ItalicAngle:F.ital,
+    Ascent:F.asc,Descent:F.desc,CapHeight:F.cap,StemV:/Bold/.test(key)?120:80,FontFile2:await fontFile(key)});
+  d.set(N('Subtype'),N('TrueType'));d.set(N('BaseFont'),N(fname));d.set(N('FontDescriptor'),ctx.register(fd));
+  d.set(N('Encoding'),diff.length?ctx.obj({Type:'Encoding',BaseEncoding:'WinAnsiEncoding',Differences:diff.map((v,i)=>i%2?N(v):v)}):N('WinAnsiEncoding'));
+  d.set(N('FirstChar'),ctx.obj(first));d.set(N('LastChar'),ctx.obj(last));d.set(N('Widths'),ctx.obj(widths));
+  report.fonts.add(base.replace(/^[A-Z]{6}\+/,''));
+}
+const hasFile=fd=>fd&&(get(fd,'FontFile')||get(fd,'FontFile2')||get(fd,'FontFile3'));
+async function fixFont(d,report){
+  const sub=nm(get(d,'Subtype'));
+  if(sub==='Type3')return;
+  if(sub==='Type0'){
+    const cid=dictOf(arr(get(d,'DescendantFonts'))[0]),fd=cid&&dictOf(get(cid,'FontDescriptor'));
+    if(fd){fd.delete(N('CIDSet'))}
+    if(cid&&nm(get(cid,'Subtype'))==='CIDFontType2'&&fd&&get(fd,'FontFile2')&&!get(cid,'CIDToGIDMap'))cid.set(N('CIDToGIDMap'),N('Identity'));
+    if(!hasFile(fd))report.badFonts.add((nm(get(d,'BaseFont'))||'').replace(/^[A-Z]{6}\+/,''));
+    return;
+  }
+  const fd=dictOf(get(d,'FontDescriptor'));
+  if(hasFile(fd)){
+    fd.delete(N('CharSet'));
+    // TrueType "simbólica" no debe traer codificación (regla de PDF/A).
+    const fl=numv(get(fd,'Flags'))||0;
+    if(sub==='TrueType'&&(fl&4)&&!(fl&32)&&get(d,'Encoding')){d.delete(N('Encoding'));report.misc.add('enc')}
+    return;
+  }
+  await embedStandard(d,report);
+}
+
+/* ---------- Lo que PDF/A no permite ---------- */
+const BAD_ACTIONS=new Set(['Launch','Sound','Movie','ResetForm','ImportData','JavaScript','Hide','SetOCGState','Rendition','Trans','GoTo3DView']);
+const OK_NAMED=new Set(['NextPage','PrevPage','FirstPage','LastPage']);
+const badAction=a=>{a=dictOf(a);if(!a)return false;const s=nm(get(a,'S'));return BAD_ACTIONS.has(s)||(s==='Named'&&!OK_NAMED.has(nm(get(a,'N'))))};
+const BAD_ANNOTS=new Set(['FileAttachment','Sound','Movie','Screen','3D','RichMedia','TrapNet']);
+const FONT_TYPES=new Set(['Type0','Type1','MMType1','TrueType','Type3']);
+
+function cleanDict(d,report,fonts){
+  if(get(d,'AA')){d.delete(N('AA'));report.js=true}
+  if(get(d,'A')&&badAction(get(d,'A'))){d.delete(N('A'));report.js=true}
+  const type=nm(get(d,'Type')),sub=nm(get(d,'Subtype'));
+  if((type==='Font'||(!type&&FONT_TYPES.has(sub)&&get(d,'BaseFont')))&&FONT_TYPES.has(sub))fonts.add(d);
+  if(type==='FontDescriptor'){d.delete(N('CharSet'))}
+  // Funciones de transferencia y medios tonos: no se permiten.
+  if(get(d,'TR')){d.delete(N('TR'));report.misc.add('gs')}
+  if(get(d,'TR2')&&nm(get(d,'TR2'))!=='Default'){d.delete(N('TR2'));report.misc.add('gs')}
+  if(get(d,'HTP')){d.delete(N('HTP'))}
+  if(get(d,'HTO')){d.delete(N('HTO'))}
+  if(sub==='Image'){if(get(d,'Interpolate'))d.delete(N('Interpolate'));if(get(d,'Alternates'))d.delete(N('Alternates'));if(get(d,'OPI'))d.delete(N('OPI'))}
+  if(sub==='Form'&&type!=='Annot'){if(get(d,'OPI'))d.delete(N('OPI'));if(get(d,'Ref'))d.delete(N('Ref'));if(get(d,'PS'))d.delete(N('PS'));if(nm(get(d,'Subtype2'))==='PS')d.delete(N('Subtype2'))}
+  if(sub==='PS')report.problems.add('ps');
+  if(get(d,'EF')){d.delete(N('EF'));report.files=report.files||1}
+  const f=get(d,'Filter');
+  if([f,...arr(f)].some(x=>nm(x)==='LZWDecode'))report.problems.add('lzw');
+  if(get(d,'F')&&(get(d,'Length')!==undefined))report.problems.add('ext');
+  // Color CMYK de dispositivo en imágenes
+  const cs=get(d,'ColorSpace');
+  if(get(d,'ShadingType')&&cs){const c=look(cs);if(nm(c)==='DeviceCMYK')report.cmyk=true}
+  // Grupo de transparencia en CMYK: se mezcla en RGB.
+  if(nm(get(d,'S'))==='Transparency'&&nm(get(d,'CS'))==='DeviceCMYK'){d.set(N('CS'),N('DeviceRGB'));report.misc.add('cmyk')}
+  if(sub==='Image'&&cs){const c=look(cs);if(nm(c)==='DeviceCMYK'||(c instanceof PDFArray&&arr(c).some(x=>nm(x)==='DeviceCMYK')))report.cmyk=true}
+}
+function walk(o,seen,fn){
+  if(o instanceof PDFStream||o instanceof PDFRawStream)o=o.dict;
+  if(!o||seen.has(o))return;
+  if(o instanceof PDFDict){seen.add(o);fn(o);for(const [,v] of o.entries())if(!(v instanceof PDFRef))walk(v,seen,fn)}
+  else if(o instanceof PDFArray){seen.add(o);for(const v of o.asArray())if(!(v instanceof PDFRef))walk(v,seen,fn)}
+}
+
+/* ---------- Dibujo de las páginas ---------- */
+// Todos los "guiones de dibujo": páginas, figuras, apariencias de campos, patrones y letras tipo 3.
+function contentRefs(doc){
+  const out=new Set();
+  for(const p of doc.getPages()){const c=get(p.node,'Contents');if(c instanceof PDFRef)out.add(c);else arr(c).forEach(r=>r instanceof PDFRef&&out.add(r))}
+  for(const [ref,o] of ctx.enumerateIndirectObjects()){
+    if(!(o instanceof PDFRawStream||o instanceof PDFStream))continue;const d=o.dict;
+    if(nm(get(d,'Subtype'))==='Form'||numv(get(d,'PatternType'))===1)out.add(ref);
+    if(nm(get(d,'Type'))==='Font'||get(d,'CharProcs')){}
+  }
+  for(const [,o] of ctx.enumerateIndirectObjects()){const d=dictOf(o);const cp=d&&nm(get(d,'Subtype'))==='Type3'&&lget(d,'CharProcs');
+    if(cp)for(const [,v] of cp.entries())if(v instanceof PDFRef)out.add(v)}
+  return out;
+}
+// Lee el guion de dibujo y cambia los colores CMYK (k, K, y espacios /DeviceCMYK) por su equivalente RGB.
+function cmykToRgb(bytes){
+  let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  const n=s.length,toks=[],edits=[];let i=0,left=false;
+  const ws=c=>c===32||c===10||c===13||c===9||c===12||c===0,delim=c=>ws(c)||'()<>[]{}/%'.indexOf(String.fromCharCode(c))>=0;
+  let fill=false,stroke=false;const st=[];
+  const rgb=(c,m,y,k)=>[(1-c)*(1-k),(1-m)*(1-k),(1-y)*(1-k)].map(v=>(Math.round(Math.min(1,Math.max(0,v))*10000)/10000).toString());
+  while(i<n){const c=s.charCodeAt(i);
+    if(ws(c)){i++;continue}
+    if(c===37){while(i<n&&s[i]!=='\n'&&s[i]!=='\r')i++;continue}
+    const st0=i;let t,kind;
+    if(c===40){let d=0;do{const ch=s[i];if(ch==='\\'){i+=2;continue}if(ch==='(')d++;else if(ch===')')d--;i++}while(i<n&&d>0);kind='str'}
+    else if(c===60&&s[i+1]==='<'){i+=2;kind='op'}
+    else if(c===62&&s[i+1]==='>'){i+=2;kind='op'}
+    else if(c===60){while(i<n&&s[i]!=='>')i++;i++;kind='str'}
+    else if(c===91||c===93||c===123||c===125){i++;kind='op'}
+    else if(c===47){i++;while(i<n&&!delim(s.charCodeAt(i)))i++;kind='name'}
+    else{while(i<n&&!delim(s.charCodeAt(i)))i++;if(i===st0)i++;t=s.slice(st0,i);kind=/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?'num':'op'}
+    t=s.slice(st0,i);toks.push({t,kind,a:st0,b:i});
+    if(kind!=='op'){continue}
+    if(t==='BI'){const m=/\sEI(?=[\s]|$)/g;const id=s.indexOf('ID',i);m.lastIndex=id+2;const r=m.exec(s);i=r?r.index+3:n;toks.length=0;continue}
+    const L=toks.length,ops=toks.slice(Math.max(0,L-5),L-1),nums=ops.filter(x=>x.kind==='num');
+    const last4=L>=5&&toks.slice(L-5,L-1).every(x=>x.kind==='num')?toks.slice(L-5,L-1):null;
+    if((t==='k'||t==='K')&&last4){edits.push([last4[0].a,toks[L-1].b,rgb(...last4.map(x=>+x.t)).join(' ')+(t==='k'?' rg':' RG')])}
+    else if((t==='cs'||t==='CS')&&L>=2&&toks[L-2].kind==='name'){const isC=toks[L-2].t==='/DeviceCMYK';if(isC)edits.push([toks[L-2].a,toks[L-2].b,'/DeviceRGB']);if(t==='cs')fill=isC;else stroke=isC}
+    else if((t==='sc'||t==='scn')&&fill&&last4)edits.push([last4[0].a,toks[L-1].b,rgb(...last4.map(x=>+x.t)).join(' ')+' '+t]);
+    else if((t==='SC'||t==='SCN')&&stroke&&last4)edits.push([last4[0].a,toks[L-1].b,rgb(...last4.map(x=>+x.t)).join(' ')+' '+t]);
+    else if(t==='q')st.push([fill,stroke]);else if(t==='Q'&&st.length)[fill,stroke]=st.pop();
+    toks.length=0;
+  }
+  if(!edits.length)return {out:null,left};
+  let o='',p=0;for(const [a,b,r] of edits){o+=s.slice(p,a)+r;p=b}o+=s.slice(p);
+  const u=new Uint8Array(o.length);for(let j=0;j<o.length;j++)u[j]=o.charCodeAt(j)&255;
+  return {out:u,left};
+}
+// Quita objetos que ya nadie usa (por ejemplo, el JavaScript o los adjuntos que quitamos).
+function prune(){
+  const keep=new Set(),q=[ctx.trailerInfo.Root,ctx.trailerInfo.Info].filter(Boolean);
+  const visit=o=>{if(o instanceof PDFRef){if(!keep.has(o.tag)){keep.add(o.tag);q.push(o)}return}
+    if(o instanceof PDFRawStream||o instanceof PDFStream)o=o.dict;
+    if(o instanceof PDFDict)for(const [,v] of o.entries())visit(v);else if(o instanceof PDFArray)o.asArray().forEach(visit)};
+  q.forEach(r=>keep.add(r.tag));
+  while(q.length){const r=q.pop();visit(ctx.lookup(r))}
+  for(const [ref] of ctx.enumerateIndirectObjects())if(!keep.has(ref.tag))ctx.delete(ref);
+}
+
+/* ---------- Datos del archivo (XMP) ---------- */
+const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const iso=d=>d.toISOString().replace(/\.\d{3}Z$/,'Z');
+function xmp(m){
+  return '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>\n<x:xmpmeta xmlns:x="adobe:ns:meta/">\n<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'+
+  '<rdf:Description rdf:about="" xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/">\n'+
+  '<pdfaid:part>2</pdfaid:part>\n<pdfaid:conformance>B</pdfaid:conformance>\n<dc:format>application/pdf</dc:format>\n'+
+  (m.title?'<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'+xe(m.title)+'</rdf:li></rdf:Alt></dc:title>\n':'')+
+  (m.author?'<dc:creator><rdf:Seq><rdf:li>'+xe(m.author)+'</rdf:li></rdf:Seq></dc:creator>\n':'')+
+  (m.subject?'<dc:description><rdf:Alt><rdf:li xml:lang="x-default">'+xe(m.subject)+'</rdf:li></rdf:Alt></dc:description>\n':'')+
+  (m.keywords?'<pdf:Keywords>'+xe(m.keywords)+'</pdf:Keywords>\n':'')+
+  '<pdf:Producer>'+xe(m.producer)+'</pdf:Producer>\n'+
+  (m.creator?'<xmp:CreatorTool>'+xe(m.creator)+'</xmp:CreatorTool>\n':'')+
+  '<xmp:CreateDate>'+iso(m.created)+'</xmp:CreateDate>\n<xmp:ModifyDate>'+iso(m.modified)+'</xmp:ModifyDate>\n<xmp:MetadataDate>'+iso(m.modified)+'</xmp:MetadataDate>\n'+
+  '</rdf:Description>\n</rdf:RDF>\n</x:xmpmeta>\n'+' '.repeat(1024)+'\n<?xpacket end="w"?>';
+}
+const pdfDate=d=>'D:'+d.toISOString().replace(/[-:T]/g,'').slice(0,14)+"Z";
+const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+
+/* ---------- Convertir ---------- */
+async function convert(){
+  const report={fonts:new Set(),badFonts:new Set(),js:false,files:0,annots:0,misc:new Set(),problems:new Set(),cmyk:false,was:null,title:false};
+  let data=buf,doc;
+  try{doc=await PDFDocument.load(data,{updateMetadata:false})}
+  catch(e){
+    if(!/encrypt/i.test(e&&e.message||''))throw new Error('open');
+    $('msg').textContent='Quitando el candado de permisos…';
+    const r=await qpdf(['--decrypt'],data);
+    if(r.rc!==0&&r.rc!==3||!r.out)throw new Error('locked');
+    data=r.out;doc=await PDFDocument.load(data,{updateMetadata:false});report.misc.add('enc0');
+  }
+  ctx=doc.context;
+  const cat=doc.catalog;
+  // ¿Ya decía ser PDF/A?
+  const md=lget(cat,'Metadata');
+  if(md){const t=new TextDecoder().decode(bytesOf(md)||new Uint8Array());const m=/pdfaid:part(?:>|=")(\d)/.exec(t),c=/pdfaid:conformance(?:>|=")(\w)/.exec(t);if(m)report.was=m[1]+(c?c[1].toLowerCase():'')}
+
+  // Formularios: PDF/A no deja que el lector "dibuje" los campos; los dibujamos nosotros.
+  const af=lget(cat,'AcroForm');
+  if(af){
+    if(get(af,'XFA')){af.delete(N('XFA'));report.misc.add('xfa')}
+    const na=lget(af,'NeedAppearances');
+    if(na&&na.asBoolean&&na.asBoolean()){try{doc.getForm().updateFieldAppearances()}catch(e){}af.delete(N('NeedAppearances'))}
+    else if(na)af.delete(N('NeedAppearances'));
+  }
+  // Catálogo: nada de JavaScript, acciones automáticas ni archivos adjuntos.
+  const oa=get(cat,'OpenAction');if(oa&&badAction(oa)){cat.delete(N('OpenAction'));report.js=true}
+  const names=lget(cat,'Names');
+  if(names){if(get(names,'JavaScript')){names.delete(N('JavaScript'));report.js=true}
+    if(get(names,'EmbeddedFiles')){names.delete(N('EmbeddedFiles'));report.files++}}
+  if(get(cat,'AF'))cat.delete(N('AF'));
+  ['Requirements','Collection','NeedsRendering'].forEach(k=>cat.delete(N(k)));
+  // Capas (contenido opcional): cada configuración necesita nombre y no puede tener AS.
+  const ocp=lget(cat,'OCProperties');
+  if(ocp){const confs=[lget(ocp,'D'),...arr(get(ocp,'Configs')).map(look)].filter(Boolean);
+    confs.forEach((c,i)=>{c.delete(N('AS'));if(!get(c,'Name'))c.set(N('Name'),PDFHexString.fromText(i?'Capas '+i:'Predeterminado'))});
+    for(const g of arr(get(ocp,'OCGs')).map(look))if(g&&!get(g,'Name'))g.set(N('Name'),PDFHexString.fromText('Capa'))}
+
+  // Anotaciones de cada página
+  for(const page of doc.getPages()){
+    const pd=page.node;pd.delete(N('AA'));
+    const annots=lget(pd,'Annots');if(!(annots instanceof PDFArray))continue;
+    const keep=[];
+    for(const r of annots.asArray()){const a=dictOf(r);if(!a)continue;const sub=nm(get(a,'Subtype'));
+      if(BAD_ANNOTS.has(sub)){report.annots++;continue}
+      let fl=numv(get(a,'F'))||0;fl=(fl|4)&~(1|2|32|256);a.set(N('F'),ctx.obj(fl));
+      if(sub!=='Popup'&&sub!=='Link'){
+        const rc=arr(get(a,'Rect')).map(numv),w=Math.abs((rc[2]||0)-(rc[0]||0)),h=Math.abs((rc[3]||0)-(rc[1]||0));
+        let ap=lget(a,'AP');
+        if(ap){ap.delete(N('D'));ap.delete(N('R'))}
+        else if(w>0&&h>0){const x=ctx.register(ctx.stream(new Uint8Array(),{Type:'XObject',Subtype:'Form',BBox:[0,0,w,h]}));a.set(N('AP'),ctx.obj({N:x}))}
+        if(ap&&sub==='Widget'){
+          let ft=null,x=a;for(let i=0;i<20&&x&&!ft;i++){ft=nm(get(x,'FT'));x=dictOf(get(x,'Parent'))}
+          const n=look(get(ap,'N')),isStream=n instanceof PDFRawStream||n instanceof PDFStream;
+          // Casillas y botones: su apariencia debe ser una lista de estados (encendido/apagado).
+          if(ft==='Btn'&&isStream){const k=nm(get(a,'AS'))||'On';ap.set(N('N'),ctx.obj({[k]:get(ap,'N')}));a.set(N('AS'),N(k))}
+          // Campo de texto con apariencia "de estados": se queda solo la que se ve.
+          if(ft&&ft!=='Btn'&&n instanceof PDFDict){const as=nm(get(a,'AS'));if(as&&get(n,as))ap.set(N('N'),get(n,as))}
+        }
+      }
+      keep.push(r)}
+    if(keep.length!==annots.size())pd.set(N('Annots'),ctx.obj(keep));
+  }
+
+  // Recorremos todo el PDF
+  const fonts=new Set(),seen=new Set();
+  for(const [,o] of ctx.enumerateIndirectObjects())walk(o,seen,d=>cleanDict(d,report,fonts));
+  walk(ctx.trailerInfo.Info,seen,()=>{});
+  for(const f of fonts)await fixFont(f,report);
+
+  // Color CMYK "de dispositivo" en el dibujo de las páginas: lo pasamos a RGB (PDF/A no lo deja sin perfil CMYK).
+  for(const ref of contentRefs(doc)){
+    const o=ctx.lookup(ref);if(!(o instanceof PDFRawStream||o instanceof PDFStream))continue;
+    const b=bytesOf(o);if(!b||b.length>8e6)continue;
+    const r=cmykToRgb(b);if(r.left)report.cmyk=true;if(!r.out)continue;
+    const ns=ctx.flateStream(r.out,{});
+    for(const [k,v] of o.dict.entries()){const kn=k.asString();if(kn!=='/Length'&&kn!=='/Filter'&&kn!=='/DecodeParms')ns.dict.set(k,v)}
+    ctx.assign(ref,ns);report.misc.add('cmyk')}
+
+  // Perfil de color sRGB (OutputIntent), salvo que ya traiga uno de PDF/A.
+  const ois=arr(get(cat,'OutputIntents')).map(dictOf).filter(Boolean),hasPdfa=ois.some(o=>nm(get(o,'S'))==='GTS_PDFA1'&&get(o,'DestOutputProfile'));
+  let rgbIntent=!hasPdfa;report.keptIntent=hasPdfa;
+  if(hasPdfa){const p=dictOf(get(ois.find(o=>nm(get(o,'S'))==='GTS_PDFA1'),'DestOutputProfile'));rgbIntent=numv(get(p,'N'))===3;
+    if(numv(get(p,'N'))===4)report.cmyk=false}
+  else{
+    const icc=new Uint8Array(await (await fetch('lib/srgb.icc')).arrayBuffer());
+    const pr=ctx.register(ctx.flateStream(icc,{N:3}));
+    cat.set(N('OutputIntents'),ctx.obj([ctx.obj({Type:'OutputIntent',S:'GTS_PDFA1',OutputConditionIdentifier:PDFString.of('sRGB IEC61966-2.1'),RegistryName:PDFString.of('http://www.color.org'),Info:PDFString.of('sRGB IEC61966-2.1'),DestOutputProfile:pr})]));
+  }
+  if(report.cmyk&&rgbIntent)report.problems.add('cmyk');
+
+  // Datos del archivo: iguales en la ficha clásica y en XMP.
+  const now=new Date();now.setMilliseconds(0);
+  const m={title:doc.getTitle(),author:doc.getAuthor(),subject:doc.getSubject(),keywords:doc.getKeywords(),creator:doc.getCreator(),producer:'Pedeefe (pedeefe.github.io)',created:doc.getCreationDate()||now,modified:now};
+  if(m.created&&isNaN(m.created))m.created=now;
+  m.created=new Date(Math.floor(m.created.getTime()/1000)*1000);
+  if(!m.title){m.title=P.base(file.name);report.title=true}
+  const info=ctx.obj({});
+  const T=s=>PDFHexString.fromText(s);
+  info.set(N('Title'),T(m.title));
+  if(m.author)info.set(N('Author'),T(m.author));
+  if(m.subject)info.set(N('Subject'),T(m.subject));
+  if(m.keywords)info.set(N('Keywords'),T(m.keywords));
+  if(m.creator)info.set(N('Creator'),T(m.creator));
+  info.set(N('Producer'),T(m.producer));
+  info.set(N('CreationDate'),PDFString.of(pdfDate(m.created)));info.set(N('ModDate'),PDFString.of(pdfDate(m.modified)));
+  ctx.trailerInfo.Info=ctx.register(info);
+  const meta=ctx.stream(new TextEncoder().encode(xmp(m)),{Type:'Metadata',Subtype:'XML'});
+  cat.set(N('Metadata'),ctx.register(meta));
+  // Identificador del archivo (obligatorio en PDF/A)
+  const id=hex(16);ctx.trailerInfo.ID=ctx.obj([PDFHexString.of(id),PDFHexString.of(id)]);
+  delete ctx.trailerInfo.Encrypt;
+
+  prune();
+  const bytes=await doc.save({useObjectStreams:true,updateFieldAppearances:false});
+  return {bytes,report};
+}
+
+/* ---------- Pantalla ---------- */
+$('go').onclick=async()=>{
+  if(!buf)return;$('go').disabled=true;$('rep').hidden=true;$('msg').textContent='Convirtiendo…';
+  let r;
+  try{r=await convert()}
+  catch(e){$('go').disabled=false;
+    $('msg').innerHTML=e&&e.message==='locked'?'Este PDF pide contraseña para abrirse. Quítasela primero en <a href="contrasena.html">Poner o quitar contraseña</a> y vuelve a intentar.':'No pude abrir ese PDF. Puede estar dañado.';return}
+  const {bytes,report}=r;
+  try{const n=await P.save(bytes,P.base(file.name)+'-pdfa.pdf');
+    $('msg').textContent='Listo: '+n+' ('+P.fmt(bytes.length)+').';
+  }catch(e){$('msg').textContent=P.saveError(e)}
+  showReport(report);$('go').disabled=false;
+};
+function showReport(R){
+  const ok=!R.problems.size&&!R.badFonts.size;
+  $('repT').textContent=ok?'Tu PDF quedó como PDF/A-2b':'Quedó casi listo, pero hay algo que revisar';
+  const li=[];
+  if(R.was)li.push('Ya decía ser PDF/A-'+R.was+'; lo revisamos y lo dejamos como PDF/A-2b.');
+  li.push(R.keptIntent?'Se conservó su perfil de color y se pusieron los datos del archivo en el formato que pide PDF/A.':'Se agregó el perfil de color sRGB y los datos del archivo en el formato que pide PDF/A.');
+  if(R.fonts.size)li.push('Se incrustaron las letras que faltaban: '+[...R.fonts].join(', ')+'.');
+  else if(!R.badFonts.size)li.push('Todas las letras ya venían incrustadas.');
+  if(R.js)li.push('Se quitó código JavaScript y acciones automáticas.');
+  if(R.files)li.push('Se quitaron archivos adjuntos (PDF/A-2b no los permite).');
+  if(R.annots)li.push('Se quitaron '+R.annots+' elemento(s) multimedia o adjuntos de las páginas.');
+  if(R.title)li.push('No tenía título; se le puso el nombre del archivo.');
+  if(R.misc.has('enc0'))li.push('Se quitó el candado de permisos (no pedía contraseña al abrir).');
+  if(R.misc.has('cmyk'))li.push('Se pasaron los colores CMYK (de imprenta) a RGB.');
+  if(R.misc.has('xfa'))li.push('Se quitó la parte de formulario "dinámico" (XFA).');
+  $('fixed').innerHTML='';li.forEach(t=>{const e=document.createElement('li');e.textContent=t;$('fixed').append(e)});
+  const pr=[];
+  if(R.badFonts.size)pr.push('Usa letras que no vienen dentro del PDF y no tenemos con qué reemplazarlas: '+[...R.badFonts].join(', ')+'.');
+  if(R.problems.has('cmyk'))pr.push('Usa colores CMYK (de imprenta) sin perfil de color.');
+  if(R.problems.has('lzw'))pr.push('Tiene partes comprimidas con un método viejo (LZW) que PDF/A no permite.');
+  if(R.problems.has('ps')||R.problems.has('ext'))pr.push('Tiene contenido que depende de archivos externos o de PostScript.');
+  $('probs').hidden=!pr.length;
+  if(pr.length){$('probs').innerHTML='<b>Puede que no pase la revisión de PDF/A:</b><ul></ul><p style="margin:8px 0 0">Lo más seguro es volver a sacar el PDF desde el programa original. En Word: <b>Archivo › Guardar como › PDF › Opciones</b> y marca <b>“Compatible con ISO 19005-1 (PDF/A)”</b>.</p>';
+    pr.forEach(t=>{const e=document.createElement('li');e.textContent=t;$('probs').querySelector('ul').append(e)})}
+  $('rep').hidden=false;
+}
+}
+</script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

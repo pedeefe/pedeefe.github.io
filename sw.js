@@ -1,8 +1,8 @@
 // Pedeefe: guarda la página en el celular para que abra rápido y funcione sin internet.
 // Los PDF nunca pasan por aquí: solo se guardan los archivos de la propia página.
-const CACHE = 'pedeefe-v4';
+const CACHE = 'pedeefe-v5';
 const PAGES = ['./', 'index.html', 'juntar.html', 'organizar.html', 'separar.html', 'editar.html',
-  'foto-a-pdf.html', 'pdf-a-jpg.html', 'numerar.html', 'contrasena.html', 'formulario.html', 'texto.html',
+  'foto-a-pdf.html', 'pdf-a-jpg.html', 'numerar.html', 'contrasena.html', 'formulario.html', 'texto.html', 'word-a-pdf.html', 'pdf-a-word.html',
   'en/', 'style.css?v=5', 'common.js?v=2', 'app.js?v=4', 'favicon.svg?v=3', 'icons/icon-192.png', 'manifest.webmanifest'];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 

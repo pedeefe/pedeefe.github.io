@@ -12,6 +12,8 @@ Herramientas PDF gratis, en español y privadas: todo se procesa en el navegador
 - **Poner o quitar contraseña** (`contrasena.html`): cifrado AES-256 o quitar la clave conociéndola (qpdf en WebAssembly, en `lib/`).
 - **Llenar formulario** (`formulario.html`): escribe en los campos de un formulario PDF.
 - **Extraer texto** (`texto.html`): copia o descarga el texto del PDF.
+- **Word a PDF** (`word-a-pdf.html`): .docx a PDF con [mammoth.js](https://github.com/mwilliamson/mammoth.js) (en `lib/`, licencia BSD-2) y pdf-lib.
+- **PDF a Word** (`pdf-a-word.html`): .docx con texto editable o con cada página como imagen.
 
 Página: https://pedeefe.github.io
 

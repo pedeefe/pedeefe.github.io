@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF a Word gratis: convierte a .docx editable · Pedeefe</title>
+<meta name="claude:search" content="Herramienta de Pedeefe para convertir un PDF a Word .docx en el navegador: texto editable con párrafos y títulos, o copia idéntica con cada página como imagen. No sube archivos.">
+<meta name="description" content="Convierte tu PDF en un documento de Word (.docx) para editar el texto. Gratis, sin registro y sin subir tus archivos.">
+<!-- seo -->
+<link rel="canonical" href="https://pedeefe.github.io/pdf-a-word.html">
+<link rel="alternate" hreflang="es" href="https://pedeefe.github.io/pdf-a-word.html">
+<link rel="alternate" hreflang="en" href="https://pedeefe.github.io/en/pdf-to-word.html">
+<link rel="alternate" hreflang="x-default" href="https://pedeefe.github.io/pdf-a-word.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedeefe">
+<meta name="theme-color" content="#e0242f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedeefe">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="PDF a Word gratis: convierte a .docx editable · Pedeefe">
+<meta property="og:description" content="Convierte tu PDF en un documento de Word (.docx) para editar el texto. Gratis, sin registro y sin subir tus archivos.">
+<meta property="og:url" content="https://pedeefe.github.io/pdf-a-word.html">
+<meta property="og:image" content="https://pedeefe.github.io/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pedeefe: herramientas PDF gratis">
+<meta name="twitter:card" content="summary_large_image">
+
+<script data-goatcounter="https://pedeefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
+      <nav class="tools" aria-label="Herramientas"><a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a><a href="index.html#herramientas">Más herramientas</a></nav><a class="lang" href="en/pdf-to-word.html" hreflang="en" lang="en">English</a>
+    </div>
+    <h1>Convierte PDF a Word</h1>
+    <p>Saca el texto de tu PDF en un documento de Word para poder editarlo, o haz una copia idéntica en .docx.</p>
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+  </div>
+</header>
+<style>
+.box{max-width:640px;margin:20px auto 0;display:grid;gap:14px}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:12px 14px}
+.file b{overflow-wrap:anywhere}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.mode:has(input:checked){border-color:var(--red)}
+.mode input{width:20px;height:20px;accent-color:var(--red);margin-top:2px}
+.mode b{font-size:16px}
+.mode span{grid-column:2;color:var(--mut);font-size:14px}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:8px;font-size:14px;margin:0}
+</style>
+<main>
+  <div class="wrap">
+    <div class="box">
+      <label class="drop" id="drop">
+        <b>Elige el PDF que quieres pasar a Word</b>
+        <span>Arrástralo aquí o toca para buscarlo</span>
+        <input type="file" id="pick" accept=".pdf,application/pdf">
+      </label>
+      <div class="file" id="file" hidden><div><b id="fileName"></b><br><span class="note" id="fileInfo"></span></div><button class="ghost" id="other">Cambiar</button></div>
+      <div class="modes" role="radiogroup" aria-label="Tipo de conversión">
+        <label class="mode"><input type="radio" name="mode" value="text" checked><b>Texto editable</b><span>Saca el texto en párrafos y títulos para que lo puedas cambiar. El diseño se simplifica.</span></label>
+        <label class="mode"><input type="radio" name="mode" value="image"><b>Igual que el original</b><span>Cada página va como imagen dentro del Word: se ve idéntico, pero el texto no se puede editar.</span></label>
+      </div>
+      <button class="go red" id="go" disabled>Convertir a Word</button>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <p class="msg" id="msg"></p>
+      <p class="warn" id="warn" hidden></p>
+      <p class="note" style="margin:0">Funciona mejor con documentos de texto como cartas, tareas o contratos. Las tablas, columnas y diseños elaborados se convierten en texto simple. Los PDF escaneados (fotos de hojas) no tienen texto que sacar: usa "Igual que el original".</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="index.html"><b>Ped<span style="color:var(--red)">ee</span>fe</b></a> · Herramientas PDF gratis. Todo se hace en tu navegador; nada se sube a internet.</p>
+    
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="common.js?v=2"></script>
+<script>
+{
+const $=P.$;
+let buf=null,name='',doc=null;
+
+P.dropzone($('drop'),$('pick'),fs=>{const f=fs.find(P.isPdf);if(!f){$('msg').textContent='Elige un archivo PDF.';return}load(f)});
+$('other').onclick=()=>$('pick').click();
+
+async function load(f){
+  $('msg').textContent='Abriendo '+f.name+'…';
+  try{buf=await f.arrayBuffer();if(doc)doc.destroy();doc=await P.openPdf(buf)}
+  catch(e){$('msg').innerHTML=e&&e.name==='PasswordException'?'Este PDF tiene contraseña. Primero quítasela en <a href="contrasena.html">Poner o quitar contraseña</a>.':'No pude abrir ese PDF. Puede estar dañado.';return}
+  name=f.name;$('drop').hidden=true;$('file').hidden=false;$('fileName').textContent=f.name;
+  $('fileInfo').textContent=doc.numPages+(doc.numPages===1?' página · ':' páginas · ')+P.fmt(f.size);
+  $('go').disabled=false;$('msg').textContent='';$('warn').hidden=true;
+}
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const TW=20; // twips por punto
+
+// Lee el texto de una página y lo agrupa en renglones y párrafos.
+async function paragraphs(page){
+  const tc=await page.getTextContent(),v=page.getViewport({scale:1});
+  const items=tc.items.filter(i=>'str' in i&&i.str.trim()!=='').map(i=>{
+    const [x,y]=v.convertToViewportPoint(i.transform[4],i.transform[5]);
+    const size=Math.hypot(i.transform[2],i.transform[3])||10,font=(tc.styles[i.fontName]||{}).fontFamily||'';
+    return {s:i.str,x,y,size,w:i.width*(v.scale||1),bold:/bold|black|heavy/i.test(i.fontName+' '+font)}});
+  items.sort((a,b)=>a.y-b.y||a.x-b.x);
+  const lines=[];
+  for(const it of items){
+    const l=lines.find(l=>Math.abs(l.y-it.y)<Math.min(l.size,it.size)*0.5);
+    if(l){l.items.push(it);l.size=Math.max(l.size,it.size)}else lines.push({y:it.y,size:it.size,items:[it]});
+  }
+  lines.sort((a,b)=>a.y-b.y);
+  for(const l of lines){l.items.sort((a,b)=>a.x-b.x);let t='',end=null;
+    for(const it of l.items){if(end!=null&&it.x-end>it.size*0.25&&!t.endsWith(' ')&&!it.s.startsWith(' '))t+=' ';t+=it.s;end=it.x+it.w}
+    l.text=t.replace(/\s+/g,' ').trim();l.x=l.items[0].x;l.right=end;l.bold=l.items.every(i=>i.bold)}
+  return {lines:lines.filter(l=>l.text),width:v.width};
+}
+
+function textDocx(pages){
+  // Tamaño de letra más común = texto normal.
+  const cnt={};pages.forEach(p=>p.lines.forEach(l=>{const k=Math.round(l.size);cnt[k]=(cnt[k]||0)+l.text.length}));
+  const body=+Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||11;
+  const out=[];
+  pages.forEach((p,pi)=>{
+    let para=null;const flush=()=>{if(para){out.push(para);para=null}};
+    p.lines.forEach((l,k)=>{
+      const prev=p.lines[k-1],head=l.size>=body*1.25,gap=prev?l.y-prev.y:0;
+      const cont=para&&!head&&!para.head&&Math.abs(l.size-para.size)<1&&gap<l.size*1.9&&!/^([•·▪\-–]|\d+[.)])\s/.test(l.text)&&!(prev&&prev.right<p.width*0.6&&/[.:!?]$/.test(prev.text));
+      if(cont){para.text+=(para.text.endsWith('-')?'':' ')+l.text;if(para.text.endsWith('-'))para.text=para.text}
+      else{flush();para={text:l.text,size:l.size,head,bold:l.bold||head,center:Math.abs((l.x+l.right)/2-p.width/2)<p.width*0.06&&l.right-l.x<p.width*0.7}}
+    });
+    flush();
+    if(pi<pages.length-1)out.push({pagebreak:1});
+  });
+  const xml=out.map(p=>{
+    if(p.pagebreak)return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    const sz=Math.round(Math.min(Math.max(p.head?p.size:Math.min(p.size,body),8),40)*2*(11/Math.max(body,6))*1)||22;
+    const rpr='<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'+(p.bold?'<w:b/>':'')+'<w:sz w:val="'+Math.min(80,Math.max(16,sz))+'"/></w:rPr>';
+    return '<w:p><w:pPr>'+(p.head?'<w:keepNext/>':'')+'<w:spacing w:after="'+(p.head?120:160)+'"/>'+(p.center?'<w:jc w:val="center"/>':'')+'</w:pPr><w:r>'+rpr+'<w:t xml:space="preserve">'+esc(p.text)+'</w:t></w:r></w:p>';
+  }).join('');
+  return {xml,rels:'',media:[]};
+}
+
+async function imageDocx(){
+  const parts=[],media=[];let rels='';
+  for(let i=1;i<=doc.numPages;i++){
+    $('msg').textContent='Convirtiendo página '+i+' de '+doc.numPages+'…';$('bar').firstChild.style.width=(i/doc.numPages*100)+'%';
+    const page=await doc.getPage(i),v1=page.getViewport({scale:1}),v=page.getViewport({scale:Math.min(2,2400/Math.max(v1.width,v1.height))});
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await page.render({canvasContext:x,viewport:v}).promise;
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));c.width=c.height=0;
+    media.push({name:'page'+i+'.jpeg',blob});
+    const id='rIdImg'+i;rels+='<Relationship Id="'+id+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/page'+i+'.jpeg"/>';
+    // Se ajusta al ancho útil de la hoja carta (con márgenes de 1 cm).
+    const maxW=(612-2*28.35)*12700,maxH=(792-2*28.35)*12700,k=Math.min(maxW/(v1.width*12700),maxH/(v1.height*12700));
+    const cx=Math.round(v1.width*12700*k),cy=Math.round(v1.height*12700*k);
+    parts.push('<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="Pagina '+i+'"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="'+i+'" name="page'+i+'.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'+(i<doc.numPages?'<w:r><w:br w:type="page"/></w:r>':'')+'</w:p>');
+  }
+  return {xml:parts.join(''),rels,media,margin:567};
+}
+
+async function pack(r){
+  const zip=new JSZip(),m=r.margin||1440;
+  zip.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  zip.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+r.rels+'</Relationships>');
+  r.media.forEach(f=>zip.file('word/media/'+f.name,f.blob));
+  zip.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>'+(r.xml||'<w:p/>')+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="'+m+'" w:right="'+m+'" w:bottom="'+m+'" w:left="'+m+'" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>');
+  return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+$('go').onclick=async()=>{
+  const mode=document.querySelector('input[name=mode]:checked').value;
+  $('go').disabled=true;$('bar').hidden=false;$('warn').hidden=true;
+  try{
+    let r,empty=[];
+    if(mode==='text'){
+      const pages=[];
+      for(let i=1;i<=doc.numPages;i++){$('msg').textContent='Leyendo página '+i+' de '+doc.numPages+'…';$('bar').firstChild.style.width=(i/doc.numPages*100)+'%';
+        const p=await paragraphs(await doc.getPage(i));pages.push(p);if(!p.lines.length)empty.push(i)}
+      if(empty.length===doc.numPages){$('msg').textContent='';$('warn').hidden=false;$('warn').textContent='Este PDF no tiene texto que sacar: sus páginas son fotos o escaneos. Elige "Igual que el original".';$('bar').hidden=true;$('go').disabled=false;return}
+      r=textDocx(pages);
+    }else r=await imageDocx();
+    $('msg').textContent='Armando el archivo de Word…';
+    const blob=await pack(r),nm=P.base(name)+'.docx';
+    await P.save(blob,nm,blob.type);
+    $('msg').textContent='Listo: '+nm+' ('+P.fmt(blob.size)+').';
+    if(empty.length){$('warn').hidden=false;$('warn').textContent=(empty.length===1?'La página '+empty[0]+' no tiene texto (parece una foto o escaneo) y quedó vacía.':'Las páginas '+empty.join(', ')+' no tienen texto (parecen fotos o escaneos) y quedaron vacías.')}
+  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Algo salió mal al crear el Word.'}
+  $('bar').hidden=true;$('go').disabled=false;
+};
+}
+</script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

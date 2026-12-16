@@ -21,4 +21,4 @@ Hecho con [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/
 
 **Inglés:** la versión en inglés vive en `en/` con nombres de archivo en inglés (por ejemplo `en/merge-compress.html`). Cada página enlaza a su versión en el otro idioma (selector arriba y `hreflang`).
 
-**Buzón de ideas:** el botón "¿Qué herramienta te falta?" (en `app.js`) manda las ideas por correo a pedeefe.mx@gmail.com con [FormSubmit](https://formsubmit.co). La primera vez FormSubmit pide confirmar el correo con un clic.
+**Buzón de ideas:** el botón "¿Qué herramienta te falta?" (en `app.js`) manda las ideas por correo (a la cuenta de Pedeefe) con [FormSubmit](https://formsubmit.co). La primera vez FormSubmit pide confirmar el correo con un clic.

@@ -21,7 +21,7 @@
   };
   const MSG = T.msg;
   // Buzón de ideas: llegan por correo con FormSubmit (formsubmit.co), sin servidor propio.
-  const IDEAS = 'https://formsubmit.co/pedeefe.mx@gmail.com';
+  const IDEAS = 'https://formsubmit.co/5b8d0f62cb48c634b3415ce7857309da';
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };

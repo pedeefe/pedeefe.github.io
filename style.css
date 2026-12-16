@@ -54,3 +54,20 @@ input[type=text],input[type=number]{min-height:44px;border:1px solid var(--line)
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
 footer p{margin:0 0 6px;max-width:75ch}
 footer a{color:inherit}
+
+/* Instalar como app */
+.install{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:2px solid #fff;border-radius:99px;background:transparent;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;margin-right:auto;margin-left:6px}
+.install:hover{background:#fff;color:var(--redD)}
+.pd-sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+.pd-sheet{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:91;background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35);display:grid;gap:10px}
+.pd-sheet h2{font-size:22px}
+.pd-sheet ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.pd-sheet svg{vertical-align:-3px;color:#0a84ff}
+/* Compartir al terminar */
+.pd-share{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:10px}
+.pd-share p{margin:0;font-size:15px}
+.pd-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pd-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#1fa855;color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.pd-wa:hover{background:#178a45}
+.pd-x{margin-left:auto}
+.savebar .pd-share{flex-basis:100%;order:5}

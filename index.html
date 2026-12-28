@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="d_RKvlZG41wYt_xt7ATft4TVoAnIFceqQgxD0dR8CeI" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedeefe · Herramientas PDF gratis y privadas</title>
-<meta name="claude:search" content="Pedeefe es una colección de herramientas gratuitas para PDF en español: juntar y comprimir, organizar páginas, separar, editar o firmar, fotos a PDF, PDF a JPG, numerar y marca de agua, contraseña, llenar formularios y extraer texto. Todo se procesa en el navegador sin subir archivos. Encabezado rojo con tarjetas para cada herramienta, parecido a iLovePDF.">
+<meta name="claude:search" content="Pedeefe es una colección de herramientas gratuitas para PDF en español: juntar y comprimir, organizar páginas, separar, editar o firmar, fotos a PDF, PDF a JPG, numerar y marca de agua, contraseña, llenar formularios y extraer texto. Todo se procesa en el navegador sin subir archivos. Portada animada en 3D sobre un mar rojo de noche, con tarjetas para cada herramienta, parecido a iLovePDF.">
 <meta name="description" content="Junta, comprime, separa, edita, firma y llena tus PDF. Convierte Word a PDF, PDF a Word, fotos a PDF y PDF a JPG. Gratis, sin registro y sin subir tus archivos.">
 <!-- seo -->
 <link rel="canonical" href="https://pedeefe.github.io/">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pedeefe">
-<meta name="theme-color" content="#e0242f">
+<meta name="theme-color" content="#16040a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pedeefe">
 <meta property="og:locale" content="es_MX">
@@ -41,7 +41,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=7">
 <style>
-header{padding-bottom:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:-20px}
 .tool{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.06);transition:transform .15s,border-color .15s}
 .tool:hover{transform:translateY(-2px);border-color:var(--red)}
@@ -57,9 +56,11 @@ header{padding-bottom:44px}
 .ideas p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .why b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--red);margin-bottom:4px}
 </style>
+<link rel="stylesheet" href="portada.css?v=1">
 </head>
 <body>
-<header>
+<header class="portada" id="portada">
+  <canvas id="cielo" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="index.html" aria-label="Pedeefe, inicio" style="display:inline-flex;align-items:center;gap:8px"><svg class="logo" width="36" height="36" style="flex:none" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#e0242f"/><rect x="22" y="20" width="40" height="52" rx="6" fill="#ffb8bd" transform="rotate(-10 42 46)"/><rect x="36" y="28" width="40" height="52" rx="6" fill="#fff"/><path d="M50 46v26" stroke="#e0242f" stroke-width="6" stroke-linecap="round"/><circle cx="57" cy="53" r="7.5" fill="none" stroke="#e0242f" stroke-width="6"/></svg><span>ped<span class="ee">ee</span>fe</span></a>
@@ -67,10 +68,20 @@ header{padding-bottom:44px}
         <a href="juntar.html">Juntar y comprimir</a><a href="organizar.html">Organizar</a><a href="separar.html">Separar</a><a href="editar.html">Editar y firmar</a>
       </nav><a class="lang" href="en/" hreflang="en" lang="en">English</a>
     </div>
+  </div>
+  <div class="wrap copia">
     <h1>Todo lo que necesitas para tus PDF</h1>
     <p>Junta, comprime, separa, firma, llena y protege tus documentos, o conviértelos a foto y de foto a PDF. Gratis, sin registro y en español.</p>
-    <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+    <div class="acciones">
+      <a class="empezar" href="#herramientas">Elegir herramienta</a>
+      <span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tus archivos nunca salen de tu dispositivo</span>
+    </div>
   </div>
+  <div class="wrap mando"><div class="placa">
+    <div class="cap"><b id="escena">Hojas sueltas</b><a id="abrir" href="organizar.html">Organizar páginas →</a></div>
+    <button id="cambiar" type="button" aria-label="Transformar la figura"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 13a8 8 0 0 0 14.3 4M5 3v4.5h4.500M19 21v-4.500h-4.500"/></svg></button>
+    <button id="pausa" type="button" aria-label="Pausar animación"><svg class="p1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="p2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+  </div></div>
 </header>
 
 <main>
@@ -179,6 +190,7 @@ header{padding-bottom:44px}
     <p><b>Pedeefe</b> · Herramientas PDF gratis. Todo se hace en tu navegador con pdf-lib y pdf.js; nada se sube a internet.</p>
   </div>
 </footer>
+<script src="portada.js?v=1"></script>
 <script src="app.js?v=4"></script>
 </body>
 </html>

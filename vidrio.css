@@ -27,9 +27,13 @@
 :root header.portada .install{background:rgba(255,255,255,.14)}
 :root header :is(.lang,.install):hover{background:rgba(255,255,255,.24);color:#fff}
 
-/* Hasta arriba de la página, Safari pinta la franja de la hora con el color de lo que esté fijo en la orilla: esta tira es del color del encabezado. app.js la quita al bajar. */
-.pd-orilla{position:fixed;inset:0 0 auto;height:8px;z-index:1;pointer-events:none;background:#e0242f}
-:root:has(header.portada) .pd-orilla{background:#100207}
+/* Detrás de la hora, el iPhone deja ver el lienzo que queda más allá de la página. Arriba es del color del encabezado; al bajar,
+   app.js pone "abajo" y vuelve al color de la página, para que la orilla de abajo tampoco se note. El fondo de la página va en body::before. */
+:root{background:#e0242f}
+:root:has(header.portada){background:#100207}
+:root.abajo.abajo{background:var(--bg)}
+:root body{position:relative;min-height:100vh;background:none}
+:root body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
 
 /* Botones */
 :root :is(.ghost,.del,.pg .acts button,.tabs button){border-color:transparent;border-radius:99px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-low)}
@@ -92,8 +96,7 @@
 /* iOS pinta la franja de la hora y la batería con el color de fondo: por eso es el mismo tono con el que empieza el difuminado. */
 :root :is(.pv,.ed){background:linear-gradient(#3a0d14,#2b0c12 16%,#190b0e 34%,#100b0c 50%,#190b0e 66%,#2b0c12 84%,#3a0d14) #3a0d14}
 /* Safari a veces toma el color de sus barras del fondo de la página y no del visor: mientras esté abierto, son iguales. */
-:root:has(:is(.pv,.ed):not([hidden])),:root:has(:is(.pv,.ed):not([hidden])) body{background:#3a0d14}
-:root:has(:is(.pv,.ed):not([hidden])) .pd-orilla{display:none}
+:root:has(:is(.pv,.ed):not([hidden])){background:#3a0d14}
 
 @media (prefers-reduced-transparency:reduce){
   :root{--v-fill:var(--bg)}

@@ -1,5 +1,5 @@
 /* Portada animada: noche roja, mar y hojas de luz */
-header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;--humo:250px;min-height:min(920px,111svh);padding:16px 0 calc(var(--humo) - 30px);background:linear-gradient(#16040a,#4a0913 58%,#8f1620 64%,#1c040b 66%,#10030a)}
+header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;--humo:250px;min-height:min(920px,111svh);padding:16px 0 calc(var(--humo) - 84px);background:linear-gradient(#16040a,#4a0913 58%,#8f1620 64%,#1c040b 66%,#10030a)}
 .portada #cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
 .portada #cielo:active{cursor:grabbing}
 .portada.con3d #cielo{opacity:1}
@@ -23,28 +23,44 @@ header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;
 .portada .lock{margin:0;background:none;color:#fff;padding:0}
 .portada :focus-visible{outline-color:#fff}
 .portada .mando{display:flex;justify-content:flex-end}
-.portada .placa{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px}
+.portada .placa{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 20px;border-radius:99px;background:rgba(22,3,9,.34)}
 .portada .cap{text-align:right}
-.portada .cap b{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif}
-.portada .cap a{color:#fff;font-size:15px;display:inline-flex;align-items:center;min-height:32px;text-underline-offset:3px}
+.portada .cap b{display:block;font:700 16px/1.2 "Space Grotesk",sans-serif;text-wrap:balance}
+.portada .cap a{color:#fff;font-size:14px;display:inline-flex;align-items:center;min-height:26px;text-underline-offset:3px}
 .portada .mando button{flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#fff;background:none}
-.portada #cambiar{width:68px;height:68px}
-.portada #pausa{width:44px;height:44px}
+.portada #cambiar{width:48px;height:48px}
+.portada #cambiar svg{width:24px;height:24px}
+.portada #pausa{width:40px;height:40px}
 .portada #pausa .p2,.portada #pausa.alto .p1{display:none}
 .portada #pausa.alto .p2{display:block}
 .portada.sin3d .mando button{display:none}
-@media (max-width:819px){
-  header.portada{--humo:250px;min-height:clamp(926px,calc(100svh + 156px),1056px)}
+@media (max-width:819px) and (min-height:501px),(max-width:559px){
+  header.portada{--humo:250px;min-height:clamp(926px,calc(100svh + 156px),1056px);padding-bottom:calc(var(--humo) - 30px)}
   .portada::before{background:linear-gradient(rgba(16,2,8,.66),rgba(16,2,8,.3) 40%,transparent 56%)}
   .portada .top{margin-bottom:8px}
   .portada .copia{margin-block:0 auto;padding-block:14px}
   .portada h1{font-size:clamp(31px,8.6vw,46px)}
   .portada .copia p{margin-top:10px;font-size:16px}
   .portada .acciones{margin-top:16px}
-  .portada .placa{flex:1;padding:8px 8px 8px 20px;border-radius:40px}
+  .portada .placa{flex:1;padding:11px 12px 11px 24px;border-radius:40px;background:none}
   .portada nav.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:6px;flex-basis:calc(100% + 36px)!important;pointer-events:auto}
   .portada nav.tools a{flex:none}
   .portada .cap{text-align:left;margin-right:auto}
-  .portada #cambiar{width:60px;height:60px;order:2}
-  .portada #pausa{order:1}
+  .portada #cambiar{width:52px;height:52px;order:2}
+  .portada #pausa{width:44px;height:44px;order:1}
+}
+/* Celular acostado: texto a la izquierda, figura a la derecha y todo más bajo */
+@media (min-width:560px) and (max-height:500px){
+  header.portada{--humo:150px;min-height:0;padding:12px 0 calc(var(--humo) - 56px)}
+  .portada .top{flex-wrap:nowrap;margin-bottom:0}
+  .portada .top>*{flex:none}
+  .portada nav.tools{display:none} /* las mismas herramientas están justo abajo */
+  .portada .top a.lang{order:3;margin-left:auto}
+  .portada .copia{margin:0 auto;padding-block:14px 0}
+  .portada .copia>*{max-width:min(400px,47%)}
+  .portada h1{font-size:clamp(26px,3.9vw,34px)}
+  .portada .copia p{margin-top:8px;font-size:15px;line-height:1.45}
+  .portada .acciones{margin-top:14px;gap:10px 16px}
+  .portada .empezar{min-height:44px;padding:0 20px;font-size:16px}
+  .portada .mando{position:absolute;inset:auto 0 calc(var(--humo) - 56px)}
 }

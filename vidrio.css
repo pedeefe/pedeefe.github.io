@@ -20,9 +20,9 @@
   -webkit-mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent)}
 
 /* Encabezado de las herramientas: se difumina hacia la página, como la portada */
-:root header:not(.portada){position:relative;isolation:isolate;padding-bottom:112px;background:none}
-:root header:not(.portada)::before{content:"";position:absolute;inset:0 0 -110px;z-index:-1;pointer-events:none;background:radial-gradient(90% 70% at 88% 45%,rgba(255,120,110,.5),transparent 62%),linear-gradient(#e0242f,#cf1f2b 50%,#dc3a44);-webkit-mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px))}
-:root header:not(.portada)+style+main:not([style]),:root header:not(.portada)+main:not([style]){padding-top:8px}
+:root header:not(.portada){position:relative;isolation:isolate;padding-bottom:36px;background:none}
+:root header:not(.portada)::before{content:"";position:absolute;inset:0 0 -184px;z-index:-1;pointer-events:none;background:radial-gradient(90% 70% at 88% 45%,rgba(255,120,110,.5),transparent 62%),linear-gradient(#e0242f,#cf1f2b 50%,#dc3a44);-webkit-mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 230px),rgba(0,0,0,0.98) calc(100% - 211px),rgba(0,0,0,0.926) calc(100% - 192px),rgba(0,0,0,0.844) calc(100% - 172px),rgba(0,0,0,0.741) calc(100% - 153px),rgba(0,0,0,0.624) calc(100% - 134px),rgba(0,0,0,0.5) calc(100% - 115px),rgba(0,0,0,0.376) calc(100% - 96px),rgba(0,0,0,0.259) calc(100% - 77px),rgba(0,0,0,0.156) calc(100% - 58px),rgba(0,0,0,0.074) calc(100% - 38px),rgba(0,0,0,0.02) calc(100% - 19px),rgba(0,0,0,0) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 230px),rgba(0,0,0,0.98) calc(100% - 211px),rgba(0,0,0,0.926) calc(100% - 192px),rgba(0,0,0,0.844) calc(100% - 172px),rgba(0,0,0,0.741) calc(100% - 153px),rgba(0,0,0,0.624) calc(100% - 134px),rgba(0,0,0,0.5) calc(100% - 115px),rgba(0,0,0,0.376) calc(100% - 96px),rgba(0,0,0,0.259) calc(100% - 77px),rgba(0,0,0,0.156) calc(100% - 58px),rgba(0,0,0,0.074) calc(100% - 38px),rgba(0,0,0,0.02) calc(100% - 19px),rgba(0,0,0,0) calc(100% - 0px))}
+:root header:not(.portada)+style+main:not([style]),:root header:not(.portada)+main:not([style]){padding-top:0}
 :root header:not(.portada) :is(.lang,.lock,nav.tools a[aria-current]),:root header .install{border:0;color:#fff;background:rgba(110,4,14,.30);box-shadow:inset 1px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1px -1.5px 1px -.5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.25),0 4px 14px rgba(80,0,10,.16)}
 :root header.portada .install{background:rgba(255,255,255,.14)}
 :root header :is(.lang,.install):hover{background:rgba(255,255,255,.24);color:#fff}
@@ -66,6 +66,16 @@
 :root main .add{border-radius:18px;background:var(--v-fill)}
 :root .pd-share{border:0;border-radius:22px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-high)}
 
+/* El contenido empieza pegado al encabezado, encima del difuminado: lo primero de cada página va en vidrio más lleno para que se lea sobre el rojo */
+:root{--v-top:linear-gradient(170deg,light-dark(rgba(255,255,255,.92),rgba(44,26,29,.86)),light-dark(rgba(255,255,255,.76),rgba(28,16,18,.74)))}
+:root header:not(.portada)~main :is(.drop:not(.on),aside,.top2,.head,.file,.bar2,.it,.pg,section>.note:first-child,.box:not(.modal .box):has(>.tabs):not(:has(>.top2))){background:var(--v-top)}
+:root header:not(.portada)~main :is(.head:not(:has(.opts)),.bar2,.file,section>.note:first-child){border-radius:22px;box-shadow:var(--v-rim),var(--v-high)}
+:root header:not(.portada)~main :is(.head:not(:has(.opts)),.bar2){padding:14px 16px}
+:root main section>.note:first-child{padding:10px 16px;border-radius:18px}
+:root main>.wrap>:is(.pick,.layout,.box),:root main #work>.bar2{margin-top:8px}
+:root main>#start.wrap{padding-top:8px!important}
+:root main #msg0:empty,:root main .wrap:has(>#pick0):has(>#work:not([hidden]))>.note{display:none}
+
 /* Campos para escribir y elegir */
 :root :is(input:not([type]),input[type=text],input[type=number],input[type=password],input[type=email],select,.pd-fn,.pd-f textarea):not(.fld,.pd-fn input){border:1px solid var(--line);border-radius:14px;color:var(--ink);background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.07))}
 :root select option{background:var(--bg);color:var(--ink)}
@@ -73,7 +83,7 @@
 /* Lo que flota encima: aquí sí se desenfoca lo que queda detrás */
 :root :is(.savebar,.tb){background:var(--v-bar);border-color:transparent;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
 :root .savebar{box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.22)),0 -8px 28px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.45))}
-:root .tb{box-shadow:inset 0 -1px 0 light-dark(#fff,rgba(255,255,255,.14)),0 8px 28px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.45))}
+:root .tb{background:light-dark(rgba(255,255,255,.80),rgba(18,14,15,.84));box-shadow:inset 0 -1px 0 light-dark(#fff,rgba(255,255,255,.14)),0 8px 28px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.45))}
 :root :is(.pd-sheet,.modal .box){border-radius:30px;background:light-dark(rgba(255,255,255,.80),rgba(30,22,24,.80));box-shadow:var(--v-rim),0 20px 60px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
 :root .pd-sheet-bg{background:rgba(20,2,6,.38)}
 

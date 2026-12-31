@@ -75,7 +75,8 @@
 
 /* Visor, recorte de fotos y resultado: fondo oscuro siempre, así que su vidrio también es el oscuro */
 :root :is(.pv,.ed,#res){color-scheme:dark}
-:root :is(.pv,.ed){background:radial-gradient(120% 60% at 50% 0,#3a0d14,transparent 70%),radial-gradient(120% 55% at 50% 100%,#35101a,transparent 70%),#100b0c}
+/* iOS pinta la franja de la hora y la batería con el color de fondo: por eso es el mismo tono con el que empieza el difuminado. */
+:root :is(.pv,.ed){background:radial-gradient(120% 55% at 50% 100%,#35101a,transparent 70%),linear-gradient(#3a0d14,#2b0c12 18%,#190b0e 38%,#100b0c 58%) #3a0d14}
 
 @media (prefers-reduced-transparency:reduce){
   :root{--v-fill:var(--bg)}

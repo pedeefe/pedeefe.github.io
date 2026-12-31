@@ -260,7 +260,7 @@ const fit = (o, w, h) => { o.w = w; o.h = h; gl.bindTexture(gl.TEXTURE_2D, o.t);
   gl.bindFramebuffer(gl.FRAMEBUFFER, o.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0); };
 const A = target(), B = target(), C = target();
 let q = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.6), cw = 0, ch = 0, wide = true, room = .4, mid = -.3; // hueco libre entre el texto y los botones (celular)
-const size = () => { cw = cv.clientWidth; ch = cv.clientHeight; if (!cw || !ch) return; wide = cw >= 820; const b = cv.getBoundingClientRect(), y0 = hero.querySelector('.acciones').getBoundingClientRect().bottom - b.top, y1 = hero.querySelector('.mando').getBoundingClientRect().top - b.top; room = Math.max(y1 - y0, 200) / ch; mid = 1 - (y0 + y1) / ch; const w = cv.width = Math.round(cw * q), h = cv.height = Math.round(ch * q); fit(A, w, h); fit(B, w >> 2, h >> 2); fit(C, w >> 2, h >> 2); if (!raf) draw(); };
+const size = () => { cw = cv.clientWidth; ch = cv.clientHeight; if (!cw || !ch) return; wide = matchMedia('(min-width:820px),(min-width:560px) and (max-height:500px)').matches; const b = cv.getBoundingClientRect(), y0 = hero.querySelector(wide ? '.top' : '.acciones').getBoundingClientRect().bottom - b.top, y1 = hero.querySelector('.mando').getBoundingClientRect().top - b.top; room = Math.max(y1 - y0, 200) / ch; mid = 1 - (y0 + y1) / ch; const w = cv.width = Math.round(cw * q), h = cv.height = Math.round(ch * q); fit(A, w, h); fit(B, w >> 2, h >> 2); fit(C, w >> 2, h >> 2); if (!raf) draw(); };
 
 // ---------- Cámara y estado ----------
 let yaw = -.28, pitch = .06, vy = 0, tyaw = yaw, tp = pitch, u = 1, clock = 3, last = 0, raf = 0, seen = true, glow = 1, tap = [0, 0, -99], slow = 0, frames = 0;
@@ -271,8 +271,8 @@ const camera = () => {
   const f = [-eye[0], 1.72 - eye[1], -eye[2]], l = Math.hypot(...f); f.forEach((_, i) => f[i] /= l);
   const r = [-f[2], 0, f[0]], rl = Math.hypot(...r); r[0] /= rl; r[2] /= rl;
   const up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
-  const asp = cw / ch, ty = wide ? .36 : Math.max(.2 / room, .265 / asp);
-  view = { eye, cam: [...r, ...up, -f[0], -f[1], -f[2]], tan: [ty * asp, ty], shift: wide ? [.38, .04] : [0, mid], asp };
+  const asp = cw / ch, ty = wide ? Math.max(.25 / room, .5 / asp) : Math.max(.2 / room, .265 / asp);
+  view = { eye, cam: [...r, ...up, -f[0], -f[1], -f[2]], tan: [ty * asp, ty], shift: [wide ? .42 : 0, mid], asp };
 };
 // Botones de vidrio: Safari no deja doblar el fondo con CSS, así que el lente se dibuja aquí, justo debajo de cada botón
 const GLASS = [['.placa', .5], ['#cambiar', .85], ['#pausa', .85], ['.empezar', .8], ['.lang', .8]].map(([s, d]) => [hero.querySelector(s), d]);

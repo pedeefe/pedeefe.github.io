@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=7">
-<link rel="stylesheet" href="../vidrio.css?v=2">
+<link rel="stylesheet" href="../vidrio.css?v=3">
 </head>
 <body>
 <header>
@@ -97,7 +97,14 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
 /* En el celular, separa los botones de abajo de la orilla y de la barra de inicio del iPhone. */
 @media(pointer:coarse){.pv .nav,.ed .bar2:last-child{padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 14px))}}
 .pv .view{display:grid;place-items:center;overflow:auto;padding:12px}
+.pv #pvClose{width:44px;padding:0}
+.pv #pvDone{min-height:44px;padding:0 18px;font-size:16px}
 .pv .view img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+/* Vista previa del PDF terminado: las hojas una debajo de otra */
+#fin .view{display:flex;flex-direction:column;align-items:center;gap:16px;-webkit-overflow-scrolling:touch}
+#fin .view img{flex:none;width:100%;max-width:640px;max-height:none;height:auto}
+#fin .view p{margin:auto;text-align:center;max-width:34ch;opacity:.85}
+#fin .nav{grid-template-columns:auto 1fr}
 </style>
 <main>
   <div class="wrap">
@@ -145,9 +152,14 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0
   <div class="bar2"><button class="ghost" id="eCancel">Cancel</button><button class="go red" id="eOk">Done</button></div>
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Preview">
-  <div class="bar2"><p id="pvCap" aria-live="polite">Page 1</p><button class="ghost" id="pvAdd" aria-label="Add another page">+ Add</button><button class="ghost" id="pvClose">Close ✕</button></div>
+  <div class="bar2"><button class="ghost" id="pvClose" aria-label="Close">✕</button><p id="pvCap" aria-live="polite">Page 1</p><button class="ghost" id="pvAdd" aria-label="Add another page">+ Add</button><button class="go red" id="pvDone">Done</button></div>
   <div class="view"><img id="pvImg" alt="Page preview"></div>
   <div class="nav"><button class="ghost" id="pvPrev" aria-label="Previous page">‹</button><button class="ghost" id="pvEdit">✂ Adjust crop</button><button class="ghost" id="pvNext" aria-label="Next page">›</button></div>
+</div>
+<div class="pv" id="fin" hidden role="dialog" aria-modal="true" aria-label="PDF preview">
+  <div class="bar2"><p id="finCap" aria-live="polite">Your PDF</p></div>
+  <div class="view" id="finView"></div>
+  <div class="nav"><button class="ghost" id="finBack">‹ Back to photos</button><button class="go red" id="finSave">Download</button></div>
 </div>
 <footer>
   <div class="wrap">
@@ -176,7 +188,7 @@ async function loadImage(file){
 
 // Los avisos salen también en la vista previa, porque tapa el resto de la página.
 const say=t=>{$('msg0').textContent=t;if(V&&t)$('pvCap').textContent=t};
-const PVB=['pvAdd','pvClose','pvPrev','pvEdit','pvNext'];
+const PVB=['pvAdd','pvDone','pvClose','pvPrev','pvEdit','pvNext'];
 async function add(files){
   const fromPv=!!V,first=items.length;let bad='';
   files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
@@ -460,30 +472,81 @@ addEventListener('keydown',e=>{if(!V)return;if(e.key==='Escape')$('pvClose').cli
 const isCard=it=>{const a=it.w/it.h;return a>1.45&&a<1.8};
 const CARD=[8.56/2.54*72,5.4/2.54*72];
 
+async function buildPdf(){
+  const {PDFDocument}=PDFLib,doc=await PDFDocument.create(),letter=$('size').value==='letter';
+  const imgs=[];for(const it of items)imgs.push({it,img:await doc.embedJpg(await it.blob.arrayBuffer())});
+  for(let i=0;i<imgs.length;i++){
+    const {it,img}=imgs[i];
+    if(!letter){const k=792/Math.max(it.w,it.h),pw=it.w*k,ph=it.h*k;doc.addPage([pw,ph]).drawImage(img,{x:0,y:0,width:pw,height:ph});continue}
+    if(isCard(it)){
+      // Credenciales a tamaño real; si la siguiente también es credencial, va en la misma hoja (frente y reverso).
+      const pg=doc.addPage([612,792]),pair=[imgs[i]];
+      if(i+1<imgs.length&&isCard(imgs[i+1].it)){pair.push(imgs[i+1]);i++}
+      let y=792-72;
+      for(const p of pair){const land=p.it.w>=p.it.h,w=land?CARD[0]:CARD[1],h=land?CARD[1]:CARD[0];y-=h;pg.drawImage(p.img,{x:(612-w)/2,y,width:w,height:h});y-=36}
+      continue;
+    }
+    const land=it.w>it.h*1.15,PW=land?792:612,PH=land?612:792,m=30,k=Math.min((PW-2*m)/it.w,(PH-2*m)/it.h),w=it.w*k,h=it.h*k;
+    doc.addPage([PW,PH]).drawImage(img,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h});
+  }
+  return {bytes:await doc.save(),n:doc.getPageCount()};
+}
+const pages=(n,bytes)=>n+(n===1?' page':' pages')+' · '+P.fmt(bytes.length);
+// Pregunta el nombre y descarga. Regresa el aviso que se muestra.
+async function download(r){
+  try{return 'Done: '+await P.save(r.bytes,'scanned-photos.pdf')+' ('+pages(r.n,r.bytes)+').'}
+  catch(e){return e&&e.code?P.saveError(e):'Something went wrong creating the PDF.'}
+}
+
 $('save').onclick=async()=>{
   if(!items.length||busy)return;busy=true;$('save').disabled=true;$('msg').textContent='Creating PDF…';
-  try{
-    const {PDFDocument}=PDFLib,doc=await PDFDocument.create(),letter=$('size').value==='letter';
-    const imgs=[];for(const it of items)imgs.push({it,img:await doc.embedJpg(await it.blob.arrayBuffer())});
-    for(let i=0;i<imgs.length;i++){
-      const {it,img}=imgs[i];
-      if(!letter){const k=792/Math.max(it.w,it.h),pw=it.w*k,ph=it.h*k;doc.addPage([pw,ph]).drawImage(img,{x:0,y:0,width:pw,height:ph});continue}
-      if(isCard(it)){
-        // Credenciales a tamaño real; si la siguiente también es credencial, va en la misma hoja (frente y reverso).
-        const pg=doc.addPage([612,792]),pair=[imgs[i]];
-        if(i+1<imgs.length&&isCard(imgs[i+1].it)){pair.push(imgs[i+1]);i++}
-        let y=792-72;
-        for(const p of pair){const land=p.it.w>=p.it.h,w=land?CARD[0]:CARD[1],h=land?CARD[1]:CARD[0];y-=h;pg.drawImage(p.img,{x:(612-w)/2,y,width:w,height:h});y-=36}
-        continue;
-      }
-      const land=it.w>it.h*1.15,PW=land?792:612,PH=land?612:792,m=30,k=Math.min((PW-2*m)/it.w,(PH-2*m)/it.h),w=it.w*k,h=it.h*k;
-      doc.addPage([PW,PH]).drawImage(img,{x:(PW-w)/2,y:(PH-h)/2,width:w,height:h});
-    }
-    const bytes=await doc.save(),nm=await P.save(bytes,'scanned-photos.pdf');
-    $('msg').textContent='Done: '+nm+' ('+doc.getPageCount()+(doc.getPageCount()===1?' page, ':' pages, ')+P.fmt(bytes.length)+').';
-  }catch(e){$('msg').textContent=e&&e.code?P.saveError(e):'Something went wrong creating the PDF.'}
+  try{$('msg').textContent=await download(await buildPdf())}catch(e){$('msg').textContent='Something went wrong creating the PDF.'}
   busy=false;$('save').disabled=false;
 };
+
+/* ---------- "Done": crea el PDF y lo enseña antes de descargar ---------- */
+let F=null;
+// pdf.js solo se carga cuando hace falta, para que la página abra rápido.
+let pdfjsP=null;
+const loadPdfjs=()=>pdfjsP||(pdfjsP=new Promise((ok,no)=>{
+  const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',s=document.createElement('script');
+  s.src=base+'pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';ok()};
+  s.onerror=()=>{pdfjsP=null;s.remove();no(new Error('pdf.js'))};document.head.append(s)}));
+
+$('pvDone').onclick=async()=>{
+  if(!V||busy)return;busy=true;const it=V,off=PVB.map(b=>$(b).disabled);
+  PVB.forEach(b=>$(b).disabled=true);say('Creating PDF…');
+  let r=null;try{r=await buildPdf()}catch(e){}
+  PVB.forEach((b,i)=>$(b).disabled=off[i]);busy=false;$('msg0').textContent='';
+  if(!r){say('Something went wrong creating the PDF.');return}
+  closePreview();openFinal(r,it);
+};
+async function openFinal(r,it){
+  const f=F={r,it,urls:[]},view=$('finView');
+  $('fin').hidden=false;document.body.style.overflow='hidden';
+  $('finCap').textContent='Your PDF · '+pages(r.n,r.bytes);
+  const wait=document.createElement('p');wait.textContent='Preparing the preview…';view.replaceChildren(wait);view.scrollTop=0;
+  let doc=null;
+  try{
+    await loadPdfjs();if(F!==f)return;
+    doc=await P.openPdf(r.bytes);
+    const cv=document.createElement('canvas'),W=Math.min(640,view.clientWidth-24)*Math.min(devicePixelRatio||1,2);
+    for(let i=1;i<=doc.numPages&&F===f;i++){
+      const page=await doc.getPage(i),v=page.getViewport({scale:W/page.getViewport({scale:1}).width});
+      cv.width=Math.round(v.width);cv.height=Math.round(v.height);
+      await page.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;page.cleanup();
+      const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));if(F!==f)break;
+      const img=new Image(),url=URL.createObjectURL(blob);f.urls.push(url);
+      img.alt='Page '+i;img.width=cv.width;img.height=cv.height;img.src=url;wait.remove();view.append(img);
+    }
+    cv.width=cv.height=0;
+  }catch(e){if(F===f){wait.textContent='The PDF is ready, but I couldn\'t show the preview. Check your connection; you can still download it.';view.append(wait)}}
+  if(doc)doc.destroy();
+}
+function closeFinal(){const f=F;if(!f)return;F=null;f.urls.forEach(u=>URL.revokeObjectURL(u));$('finView').replaceChildren();$('fin').hidden=true;openPreview(f.it)}
+$('finBack').onclick=closeFinal;
+$('finSave').onclick=async()=>{const f=F;if(!f)return;$('finSave').disabled=true;const t=await download(f.r);$('finSave').disabled=false;$('msg').textContent=t;if(F===f)$('finCap').textContent=t};
+addEventListener('keydown',e=>{if(F&&e.key==='Escape'&&!document.querySelector('.pd-sheet'))closeFinal()});
 }
 </script>
 <script src="../app.js?v=4"></script>

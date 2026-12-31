@@ -1,0 +1,83 @@
+/* Vidrio líquido para todo el sitio. Se carga después de style.css; ":root" le gana a los estilos propios de cada página.
+   Solo desenfoca lo que flota encima del contenido (barras, avisos, visor): en lo demás no se nota y gasta batería. */
+:root{
+  --v-fill:linear-gradient(160deg,light-dark(rgba(255,255,255,.82),rgba(255,255,255,.12)),light-dark(rgba(255,255,255,.46),rgba(255,255,255,.045)));
+  --v-rim:inset 1px 1.5px 1px -.5px light-dark(#fff,rgba(255,255,255,.42)),inset -1px -1.5px 1px -.5px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2)),inset 0 0 0 .5px light-dark(rgba(120,20,30,.16),rgba(255,255,255,.14));
+  --v-gloss:inset 1px 1.5px 1px -.5px rgba(255,255,255,.7),inset -1px -1.5px 1px -.5px rgba(255,255,255,.35),inset 0 10px 14px -10px rgba(255,255,255,.45);
+  --v-low:0 1px 2px light-dark(rgba(90,10,20,.08),rgba(0,0,0,.4)),0 4px 14px light-dark(rgba(90,10,20,.08),rgba(0,0,0,.3));
+  --v-high:0 2px 4px light-dark(rgba(90,10,20,.05),rgba(0,0,0,.3)),0 14px 36px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.4));
+  --v-bar:light-dark(rgba(255,255,255,.66),rgba(18,14,15,.84));
+}
+
+/* Luces de color detrás del contenido, para que el vidrio tenga algo que dejar ver */
+:root main{position:relative;--card:light-dark(rgba(120,20,30,.055),rgba(255,255,255,.07));--line:light-dark(rgba(90,20,28,.17),rgba(255,255,255,.17))}
+:root main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(closest-side,light-dark(rgba(224,36,47,.19),rgba(224,36,47,.27)),transparent) -190px 40px/560px 560px,
+    radial-gradient(closest-side,light-dark(rgba(255,122,92,.25),rgba(150,30,60,.30)),transparent) calc(100% + 210px) 330px/600px 600px,
+    radial-gradient(closest-side,light-dark(rgba(214,60,120,.16),rgba(120,16,50,.32)),transparent) 30% 720px/620px 520px;
+  background-repeat:repeat-y;background-size:560px 1240px,600px 1240px,620px 1240px;
+  -webkit-mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent)}
+
+/* Encabezado de las herramientas: se difumina hacia la página, como la portada */
+:root header:not(.portada){position:relative;isolation:isolate;padding-bottom:84px;background:radial-gradient(90% 120% at 88% 0,rgba(255,120,110,.55),transparent 60%),linear-gradient(#e0242f,#c01a26 55%,#a5121d)}
+:root header:not(.portada)::after{content:"";position:absolute;inset:auto 0 0;height:72px;z-index:-1;pointer-events:none;background:linear-gradient(light-dark(rgba(200,40,52,0),rgba(11,11,11,0)),light-dark(rgba(226,84,94,.45),rgba(11,11,11,.3)) 30%,light-dark(rgba(246,170,175,.85),rgba(11,11,11,.72)) 60%,light-dark(rgba(255,232,233,.97),rgba(11,11,11,.95)) 82%,var(--bg))}
+:root header:not(.portada)+style+main:not([style]),:root header:not(.portada)+main:not([style]){padding-top:8px}
+:root header:not(.portada) :is(.lang,.lock,nav.tools a[aria-current]),:root header .install{border:0;color:#fff;background:rgba(110,4,14,.30);box-shadow:inset 1px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1px -1.5px 1px -.5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.25),0 4px 14px rgba(80,0,10,.16)}
+:root header.portada .install{background:rgba(255,255,255,.14)}
+:root header :is(.lang,.install):hover{background:rgba(255,255,255,.24);color:#fff}
+
+/* Botones */
+:root :is(.ghost,.del,.pg .acts button,.tabs button){border-color:transparent;border-radius:99px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-low)}
+:root :is(.go,.dl,.pd-wa,.pd-ideabtn){border-radius:99px}
+:root :is(.ghost,.del,.go,.dl,.pd-wa,.pd-ideabtn,.install,.pg .acts button,.seg button,.tabs button){transition:transform .18s,background-color .18s,filter .18s;-webkit-tap-highlight-color:transparent}
+:root :is(.ghost,.del,.go,.dl,.pd-wa,.pd-ideabtn,.install,.pg .acts button,.seg button,.tabs button):active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
+:root .go{background:light-dark(rgba(18,10,12,.88),rgba(224,36,47,.86));box-shadow:var(--v-gloss),0 6px 18px light-dark(rgba(20,0,5,.22),rgba(224,36,47,.22))}
+:root :is(.go.red,.dl){background:rgba(218,28,40,.92);box-shadow:var(--v-gloss),0 6px 18px rgba(224,36,47,.28)}
+:root .pd-wa{background:rgba(18,128,62,.94);box-shadow:var(--v-gloss),0 4px 14px rgba(20,130,60,.22)}
+:root .pd-ideabtn{border-color:transparent;color:light-dark(var(--redD),#ff8a90);background:var(--v-fill);box-shadow:var(--v-rim),var(--v-low)}
+:root .pd-ideabtn:hover{background:var(--red);color:#fff}
+
+/* Selectores de opciones: riel hundido y pastilla de vidrio */
+:root :is(.seg,main .box:not(:has(>.top2))>.tabs){border-radius:99px;box-shadow:inset 0 1px 3px light-dark(rgba(90,10,20,.14),rgba(0,0,0,.5)),inset 0 0 0 .5px var(--line)}
+:root .seg button{border-radius:99px}
+:root .box:not(:has(>.top2))>.tabs button:not([aria-pressed=true]){background:transparent;box-shadow:none}
+:root .tabs button{border-radius:99px}
+:root .seg button[aria-pressed=true]{background:light-dark(rgba(18,10,12,.88),rgba(224,36,47,.86));color:#fff;box-shadow:var(--v-gloss),0 2px 8px rgba(40,0,8,.25)}
+:root :is(.tabs button[aria-pressed=true]){background:rgba(218,28,40,.92);color:#fff;box-shadow:var(--v-gloss),0 2px 8px rgba(224,36,47,.3)}
+:root .ghost[aria-pressed=true]{background:light-dark(rgba(18,10,12,.88),rgba(224,36,47,.86));box-shadow:var(--v-gloss),var(--v-low)}
+
+/* Tarjetas y paneles */
+:root main :is(.tool,aside,.ideas,.top2,.head:has(.opts),.rep,.it,.im,.pg,.mode,.box:not(.modal .box):has(>.tabs):not(:has(>.top2)),#list>li){background:var(--v-fill);box-shadow:var(--v-rim),var(--v-low)}
+:root main :is(.tool,aside,.ideas,.top2,.head:has(.opts),.rep,.box:not(.modal .box):has(>.tabs):not(:has(>.top2))){border:1px solid transparent;border-radius:26px;box-shadow:var(--v-rim),var(--v-high)}
+:root main :is(.it,.im,.pg,.mode,#list>li){border-radius:18px}
+:root main :is(.it,.im,#list>li){border-color:transparent}
+:root main :is(.tool svg,.tool span,.why b){color:light-dark(var(--red),var(--redL))}
+:root main .tool:hover{border-color:rgba(224,36,47,.55)}
+:root main #list>li.dragging{background:var(--bg);border-color:var(--red)}
+:root main .pg.over{box-shadow:0 0 0 2px var(--red)}
+:root main :is(.file,.warn){border-radius:16px}
+:root main .drop{border-radius:26px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-high)}
+:root main .drop.on{background:light-dark(#fdecec,#2a0d10)}
+:root main .add{border-radius:18px;background:var(--v-fill)}
+:root .pd-share{border:0;border-radius:22px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-high)}
+
+/* Campos para escribir y elegir */
+:root :is(input:not([type]),input[type=text],input[type=number],input[type=password],input[type=email],select,.pd-fn,.pd-f textarea):not(.fld,.pd-fn input){border:1px solid var(--line);border-radius:14px;color:var(--ink);background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.07))}
+:root select option{background:var(--bg);color:var(--ink)}
+
+/* Lo que flota encima: aquí sí se desenfoca lo que queda detrás */
+:root :is(.savebar,.tb){background:var(--v-bar);border-color:transparent;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+:root .savebar{box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.22)),0 -8px 28px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.45))}
+:root .tb{box-shadow:inset 0 -1px 0 light-dark(#fff,rgba(255,255,255,.14)),0 8px 28px light-dark(rgba(90,10,20,.10),rgba(0,0,0,.45))}
+:root :is(.pd-sheet,.modal .box){border-radius:30px;background:light-dark(rgba(255,255,255,.80),rgba(30,22,24,.80));box-shadow:var(--v-rim),0 20px 60px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
+:root .pd-sheet-bg{background:rgba(20,2,6,.38)}
+
+/* Visor, recorte de fotos y resultado: fondo oscuro siempre, así que su vidrio también es el oscuro */
+:root :is(.pv,.ed,#res){color-scheme:dark}
+:root :is(.pv,.ed){background:radial-gradient(120% 60% at 50% 0,#3a0d14,transparent 70%),radial-gradient(120% 55% at 50% 100%,#35101a,transparent 70%),#100b0c}
+
+@media (prefers-reduced-transparency:reduce){
+  :root{--v-fill:var(--bg)}
+  :root :is(.savebar,.tb,.pd-sheet,.modal .box){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}

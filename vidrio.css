@@ -21,11 +21,15 @@
 
 /* Encabezado de las herramientas: se difumina hacia la página, como la portada */
 :root header:not(.portada){position:relative;isolation:isolate;padding-bottom:112px;background:none}
-:root header:not(.portada)::before{content:"";position:absolute;inset:0 0 -110px;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 88% 0,rgba(255,120,110,.5),transparent 62%),linear-gradient(#e0242f,#cf1f2b 50%,#dc3a44);-webkit-mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px))}
+:root header:not(.portada)::before{content:"";position:absolute;inset:0 0 -110px;z-index:-1;pointer-events:none;background:radial-gradient(90% 70% at 88% 45%,rgba(255,120,110,.5),transparent 62%),linear-gradient(#e0242f,#cf1f2b 50%,#dc3a44);-webkit-mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 260px),rgba(0,0,0,0.98) calc(100% - 238px),rgba(0,0,0,0.926) calc(100% - 217px),rgba(0,0,0,0.844) calc(100% - 195px),rgba(0,0,0,0.741) calc(100% - 173px),rgba(0,0,0,0.624) calc(100% - 152px),rgba(0,0,0,0.5) calc(100% - 130px),rgba(0,0,0,0.376) calc(100% - 108px),rgba(0,0,0,0.259) calc(100% - 87px),rgba(0,0,0,0.156) calc(100% - 65px),rgba(0,0,0,0.074) calc(100% - 43px),rgba(0,0,0,0.02) calc(100% - 22px),rgba(0,0,0,0) calc(100% - 0px))}
 :root header:not(.portada)+style+main:not([style]),:root header:not(.portada)+main:not([style]){padding-top:8px}
 :root header:not(.portada) :is(.lang,.lock,nav.tools a[aria-current]),:root header .install{border:0;color:#fff;background:rgba(110,4,14,.30);box-shadow:inset 1px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1px -1.5px 1px -.5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.25),0 4px 14px rgba(80,0,10,.16)}
 :root header.portada .install{background:rgba(255,255,255,.14)}
 :root header :is(.lang,.install):hover{background:rgba(255,255,255,.24);color:#fff}
+
+/* Hasta arriba de la página, Safari pinta la franja de la hora con el color de lo que esté fijo en la orilla: esta tira es del color del encabezado. app.js la quita al bajar. */
+.pd-orilla{position:fixed;inset:0 0 auto;height:8px;z-index:1;pointer-events:none;background:#e0242f}
+:root:has(header.portada) .pd-orilla{background:#100207}
 
 /* Botones */
 :root :is(.ghost,.del,.pg .acts button,.tabs button){border-color:transparent;border-radius:99px;background:var(--v-fill);box-shadow:var(--v-rim),var(--v-low)}
@@ -76,7 +80,10 @@
 /* Visor, recorte de fotos y resultado: fondo oscuro siempre, así que su vidrio también es el oscuro */
 :root :is(.pv,.ed,#res){color-scheme:dark}
 /* iOS pinta la franja de la hora y la batería con el color de fondo: por eso es el mismo tono con el que empieza el difuminado. */
-:root :is(.pv,.ed){background:radial-gradient(120% 55% at 50% 100%,#35101a,transparent 70%),linear-gradient(#3a0d14,#2b0c12 18%,#190b0e 38%,#100b0c 58%) #3a0d14}
+:root :is(.pv,.ed){background:linear-gradient(#3a0d14,#2b0c12 16%,#190b0e 34%,#100b0c 50%,#190b0e 66%,#2b0c12 84%,#3a0d14) #3a0d14}
+/* Safari a veces toma el color de sus barras del fondo de la página y no del visor: mientras esté abierto, son iguales. */
+:root:has(:is(.pv,.ed):not([hidden])),:root:has(:is(.pv,.ed):not([hidden])) body{background:#3a0d14}
+:root:has(:is(.pv,.ed):not([hidden])) .pd-orilla{display:none}
 
 @media (prefers-reduced-transparency:reduce){
   :root{--v-fill:var(--bg)}

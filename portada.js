@@ -214,8 +214,24 @@ precision mediump float;in vec4 vc;out vec4 o;void main(){vec2 p=gl_PointCoord*2
 const BL = `#version 300 es
 precision highp float;uniform sampler2D t;uniform vec2 d;uniform float k;in vec2 v;out vec4 o;void main(){vec3 c=vec3(0);float s=0.;for(int i=-6;i<=6;i++){float w=exp(-float(i*i)/14.);c+=max(texture(t,v+d*float(i)).rgb-k,0.)*w;s+=w;}o=vec4(c/s,1.);}`;
 const CO = `#version 300 es
-precision highp float;uniform sampler2D t,g;uniform float uTime;in vec2 v;out vec4 o;
-void main(){vec3 c=texture(t,v).rgb+texture(g,v).rgb*1.15;c=c*(1.+c*.12)/(1.+c*.62);c*=1.25;c=pow(max(c,0.),vec3(.80));
+precision highp float;uniform sampler2D t,g;uniform float uTime,uQ;uniform vec2 uRes;uniform vec4 uBox[5];uniform vec2 uGl[5];in vec2 v;out vec4 o;
+// vidrio: distancia al borde de cada botón; cerca del borde dobla la escena como un lente
+float sd(vec2 p,vec2 h,float r){vec2 k=abs(p)-h+r;return min(max(k.x,k.y),0.)+length(max(k,0.))-r;}
+void main(){
+  vec2 f=gl_FragCoord.xy,off=vec2(0);float in_=0.,edge=0.,dark=1.,lift=0.;
+  for(int i=0;i<5;i++){vec2 h=uBox[i].zw,p=f-uBox[i].xy;if(h.x<1.)continue;float r=uGl[i].x,d=sd(p,h,r);if(d>=0.)continue;
+    vec2 n=vec2(sd(p+vec2(1,0),h,r)-sd(p-vec2(1,0),h,r),sd(p+vec2(0,1),h,r)-sd(p-vec2(0,1),h,r));n/=max(length(n),1e-3);
+    float bz=min(h.y,20.*uQ),e=clamp(1.+d/bz,0.,1.),k=1.-sqrt(max(1.-e*e,0.)),a=smoothstep(0.,1.5,-d);
+    off-=n*k*bz*1.9;in_=max(in_,a);edge=max(edge,k*(.35+.65*abs(dot(n,vec2(-.55,.83)))));
+    dark*=mix(1.,uGl[i].y,a);lift+=a*(i==0?.015:.07);}
+  vec3 c;
+  if(in_>0.){c=vec3(0);float w=0.,ro=fract(sin(dot(f,vec2(12.9898,78.233)))*43758.5453)*6.2832;
+    for(int i=0;i<14;i++){float j=float(i),l=sqrt((j+.5)/14.)*7.*uQ;vec2 s=vec2(cos(j*2.4+ro),sin(j*2.4+ro))*l;
+      c+=vec3(texture(t,(f+off*1.10+s)/uRes).r,texture(t,(f+off+s)/uRes).g,texture(t,(f+off*.90+s)/uRes).b);w+=1.;}
+    c=c/w+texture(g,(f+off)/uRes).rgb*1.15;}
+  else c=texture(t,v).rgb+texture(g,v).rgb*1.15;
+  c=c*(1.+c*.12)/(1.+c*.62);c*=1.25;c=pow(max(c,0.),vec3(.80));
+  c=c*dark+vec3(1.,.90,.90)*(lift+edge*in_*.20);
   vec2 q=v-.5;c*=1.-dot(q,q)*.55;c+=(fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.018;o=vec4(c,1);}`;
 
 const prog = (v, f) => { const p = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
@@ -258,6 +274,15 @@ const camera = () => {
   const asp = cw / ch, ty = wide ? .36 : Math.max(.2 / room, .265 / asp);
   view = { eye, cam: [...r, ...up, -f[0], -f[1], -f[2]], tan: [ty * asp, ty], shift: wide ? [.38, .04] : [0, mid], asp };
 };
+// Botones de vidrio: Safari no deja doblar el fondo con CSS, así que el lente se dibuja aquí, justo debajo de cada botón
+const GLASS = [['.placa', .5], ['#cambiar', .85], ['#pausa', .85], ['.empezar', .8], ['.lang', .8]].map(([s, d]) => [hero.querySelector(s), d]);
+const box = new Float32Array(20), gls = new Float32Array(10);
+const glass = () => {
+  const o = cv.getBoundingClientRect(), k = A.h / o.height;
+  GLASS.forEach(([n, d], i) => { const b = n.getBoundingClientRect(), hx = b.width * k / 2, hy = b.height * k / 2;
+    box.set([(b.left - o.left) * k + hx, A.h - (b.top - o.top) * k - hy, hx, hy], i * 4); gls.set([Math.min(hx, hy), d], i * 2); });
+  gl.uniform4fv(co.u.uBox, box); gl.uniform2fv(co.u.uGl, gls); gl.uniform2f(co.u.uRes, A.w, A.h); gl.uniform1f(co.u.uQ, k);
+};
 const draw = () => {
   if (!A.w || gl.isContextLost()) return; camera();
   const cu = o => { gl.uniform1f(o.u.uTime, clock); gl.uniform3fv(o.u.uEye, view.eye); gl.uniformMatrix3fv(o.u.uCam, false, view.cam); gl.uniform2fv(o.u.uShift, view.shift); gl.uniform2fv(o.u.uTan, view.tan); };
@@ -269,7 +294,7 @@ const draw = () => {
   gl.disable(gl.BLEND); gl.bindVertexArray(quad); gl.useProgram(bl.p); gl.activeTexture(gl.TEXTURE0); gl.viewport(0, 0, B.w, B.h);
   const pass = (from, to, x, y, k) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.bindTexture(gl.TEXTURE_2D, from.t); gl.uniform2f(bl.u.d, x, y); gl.uniform1f(bl.u.k, k); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   pass(A, B, 1 / B.w, 0, .42); pass(B, C, 0, 1 / B.h, 0); pass(C, B, 2.6 / B.w, 0, 0); pass(B, C, 0, 2.6 / B.h, 0);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, A.w, A.h); gl.useProgram(co.p); gl.uniform1f(co.u.uTime, clock); gl.uniform1i(co.u.t, 0); gl.uniform1i(co.u.g, 1); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, C.t); gl.activeTexture(gl.TEXTURE0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, A.w, A.h); gl.useProgram(co.p); glass(); gl.uniform1f(co.u.uTime, clock); gl.uniform1i(co.u.t, 0); gl.uniform1i(co.u.g, 1); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, C.t); gl.activeTexture(gl.TEXTURE0); gl.drawArrays(gl.TRIANGLES, 0, 3);
 };
 const tick = now => {
   raf = 0; const dt = Math.min((now - last) / 1000 || .016, .05), real = now - last; last = now; clock += dt;
@@ -304,6 +329,7 @@ const splash = e => {
   rip.set([p[0], p[1], clock, 1], ri * 4); ri = (ri + 1) % 4;
 };
 const ro = new ResizeObserver(size); for (const n of [cv, hero.querySelector('.top'), hero.querySelector('.copia')]) ro.observe(n);
+new ResizeObserver(() => { if (!raf) draw(); }).observe(hero.querySelector('.placa'));
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = performance.now(); loop(); }).observe(cv);
 document.addEventListener('visibilitychange', () => { last = performance.now(); loop(); });
 cv.addEventListener('webglcontextlost', () => { hero.classList.remove('con3d'); hero.classList.add('sin3d'); });

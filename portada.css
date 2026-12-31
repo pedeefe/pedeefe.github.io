@@ -42,11 +42,15 @@ header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;
   .portada h1{font-size:clamp(31px,8.6vw,46px)}
   .portada .copia p{margin-top:10px;font-size:16px}
   .portada .acciones{margin-top:16px}
-  .portada .placa{flex:1;padding:11px 12px 11px 24px;border-radius:40px;background:none}
+  .portada .mando{justify-content:center}
+  .portada .placa{width:min(320px,100%);gap:6px;padding:6px 6px 6px 20px;background:none}
+  .portada .cap b{font-size:14.5px}
+  .portada .cap a{font-size:13px;min-height:24px}
   .portada nav.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:6px;flex-basis:calc(100% + 36px)!important;pointer-events:auto}
   .portada nav.tools a{flex:none}
   .portada .cap{text-align:left;margin-right:auto}
-  .portada #cambiar{width:52px;height:52px;order:2}
+  .portada #cambiar{width:46px;height:46px;order:2}
+  .portada #cambiar svg{width:22px;height:22px}
   .portada #pausa{width:44px;height:44px;order:1}
 }
 /* Celular acostado: texto a la izquierda, figura a la derecha y todo más bajo */

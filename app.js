@@ -30,6 +30,13 @@
     try { navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src).href).catch(() => {}); } catch (e) {}
   }
 
+  /* ---------- Franja de la hora en Safari ---------- */
+  if (ios && document.querySelector('body > header')) {
+    const tira = el('div', 'pd-orilla'), ver = () => { const h = scrollY > 2; if (tira.hidden !== h) tira.hidden = h; };
+    tira.setAttribute('aria-hidden', 'true'); document.body.append(tira); ver();
+    addEventListener('scroll', ver, { passive: true });
+  }
+
   /* ---------- Instalar ---------- */
   let deferred = null;
   const top = document.querySelector('header .top');

@@ -1,9 +1,11 @@
 /* Portada animada: noche roja, mar y hojas de luz */
-header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:min(780px,94svh);padding:16px 0 56px;background:linear-gradient(#16040a,#4a0913 58%,#8f1620 64%,#1c040b 66%,#10030a)}
+header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;--humo:150px;min-height:min(860px,104svh);padding:16px 0 calc(var(--humo) + 14px);background:linear-gradient(#16040a,#4a0913 58%,#8f1620 64%,#1c040b 66%,#10030a)}
 .portada #cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
 .portada #cielo:active{cursor:grabbing}
 .portada.con3d #cielo{opacity:1}
 .portada::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(16,2,8,.72),rgba(16,2,8,.38) 38%,transparent 60%)}
+.portada::after{content:"";position:absolute;inset:auto 0 0;height:var(--humo);z-index:-1;pointer-events:none;background:linear-gradient(light-dark(rgba(120,14,26,0),rgba(11,11,11,0)),light-dark(rgba(150,18,32,.30),rgba(11,11,11,.16)) 20%,light-dark(rgba(196,44,56,.62),rgba(11,11,11,.5)) 42%,light-dark(rgba(238,130,136,.86),rgba(11,11,11,.8)) 62%,light-dark(rgba(253,216,218,.97),rgba(11,11,11,.95)) 81%,var(--bg))}
+.portada+main{padding-top:34px}
 .portada .wrap{width:100%;pointer-events:none}
 .portada a,.portada button{pointer-events:auto}
 .portada .copia{margin-block:auto;padding-block:24px}
@@ -11,25 +13,28 @@ header.portada{position:relative;isolation:isolate;overflow:hidden;display:flex;
 .portada h1{font-size:clamp(36px,5vw,58px);text-wrap:balance}
 .portada .copia p{margin-top:16px;font-size:18px;text-wrap:pretty}
 .portada .acciones{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:24px}
-.portada .empezar{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:#fff;color:#0b0b0b;font:700 18px "Space Grotesk",sans-serif;text-decoration:none}
-.portada .empezar:hover{background:#ffe3e5}
+.portada .empezar{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;color:#fff;font:700 18px "Space Grotesk",sans-serif;text-decoration:none}
+/* Vidrio: el brillo del borde va aquí; el fondo doblado lo dibuja portada.js. Sin 3D se usa el desenfoque del navegador */
+.portada :is(.empezar,.placa,.lang,.mando button){border:0;box-shadow:inset 1px 1.5px 1px -.5px rgba(255,255,255,.75),inset -1px -1.5px 1px -.5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.22),0 6px 22px rgba(10,0,4,.28);transition:background .2s,transform .2s}
+.portada:not(.con3d) :is(.empezar,.lang,.mando button){background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+.portada:not(.con3d) .placa{background:rgba(22,3,9,.6)}
+.portada :is(.empezar,.lang,.mando button):hover{background:rgba(255,255,255,.16)}
+.portada :is(.empezar,.lang,.mando button):active{transform:scale(.95);background:rgba(255,255,255,.24)}
 .portada .lock{margin:0;background:none;color:#fff;padding:0}
 .portada :focus-visible{outline-color:#fff}
 .portada .mando{display:flex;justify-content:flex-end}
-.portada .placa{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px;background:rgba(22,3,9,.82)}
+.portada .placa{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px}
 .portada .cap{text-align:right}
 .portada .cap b{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif}
 .portada .cap a{color:#fff;font-size:15px;display:inline-flex;align-items:center;min-height:32px;text-underline-offset:3px}
-.portada .mando button{flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#fff;border:1.5px solid rgba(255,255,255,.75);background:rgba(40,5,13,.55);transition:background .15s,transform .15s}
-.portada .mando button:hover{background:#e0242f}
+.portada .mando button{flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#fff;background:none}
 .portada #cambiar{width:68px;height:68px}
-.portada #cambiar:active{transform:scale(.94)}
-.portada #pausa{width:44px;height:44px;border-color:rgba(255,255,255,.4)}
+.portada #pausa{width:44px;height:44px}
 .portada #pausa .p2,.portada #pausa.alto .p1{display:none}
 .portada #pausa.alto .p2{display:block}
 .portada.sin3d .mando button{display:none}
 @media (max-width:819px){
-  header.portada{min-height:clamp(760px,100svh,900px);padding-bottom:44px}
+  header.portada{--humo:150px;min-height:clamp(870px,calc(100svh + 100px),1000px)}
   .portada::before{background:linear-gradient(rgba(16,2,8,.66),rgba(16,2,8,.3) 40%,transparent 56%)}
   .portada .top{margin-bottom:8px}
   .portada .copia{margin-block:0 auto;padding-block:14px}

@@ -32,6 +32,24 @@
   :root header:not(.portada) h1{font-size:30px}
 }
 
+/* Celular: logo, instalar e idioma en un solo renglón */
+@media (max-width:559px){
+  :root .top{column-gap:8px}
+  :root .top .brand{font-size:21px;padding:5px 11px 5px 5px;gap:7px!important}
+  :root .top .brand .logo{width:32px;height:32px}
+  :root .top .install{order:1;margin:0 auto;padding:0 11px;gap:5px;font-size:13px;white-space:nowrap}
+  :root .top .install svg{width:14px;height:14px}
+  :root .top a.lang{order:2;margin-left:0;padding:0 11px;font-size:13px}
+  :root .top:not(:has(.install:not([hidden]))) a.lang{margin-left:auto}
+}
+@media (max-width:379px){:root .top .install svg{display:none}}
+@media (max-width:345px){
+  :root .top{column-gap:5px}
+  :root .top .brand{font-size:18px;padding-right:9px}
+  :root .top .brand .logo{width:28px;height:28px}
+  :root .top :is(.install,a.lang){padding:0 8px}
+}
+
 /* Encabezado de las herramientas: se difumina hacia la página, como la portada */
 :root header:not(.portada){position:relative;isolation:isolate;padding-bottom:36px;background:none}
 :root header:not(.portada)::before{content:"";position:absolute;inset:0 0 -184px;z-index:-1;pointer-events:none;background:radial-gradient(90% 70% at 88% 45%,rgba(255,120,110,.5),transparent 62%),linear-gradient(#e0242f,#cf1f2b 50%,#dc3a44);-webkit-mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 230px),rgba(0,0,0,0.98) calc(100% - 211px),rgba(0,0,0,0.926) calc(100% - 192px),rgba(0,0,0,0.844) calc(100% - 172px),rgba(0,0,0,0.741) calc(100% - 153px),rgba(0,0,0,0.624) calc(100% - 134px),rgba(0,0,0,0.5) calc(100% - 115px),rgba(0,0,0,0.376) calc(100% - 96px),rgba(0,0,0,0.259) calc(100% - 77px),rgba(0,0,0,0.156) calc(100% - 58px),rgba(0,0,0,0.074) calc(100% - 38px),rgba(0,0,0,0.02) calc(100% - 19px),rgba(0,0,0,0) calc(100% - 0px));mask-image:linear-gradient(rgba(0,0,0,1) calc(100% - 230px),rgba(0,0,0,0.98) calc(100% - 211px),rgba(0,0,0,0.926) calc(100% - 192px),rgba(0,0,0,0.844) calc(100% - 172px),rgba(0,0,0,0.741) calc(100% - 153px),rgba(0,0,0,0.624) calc(100% - 134px),rgba(0,0,0,0.5) calc(100% - 115px),rgba(0,0,0,0.376) calc(100% - 96px),rgba(0,0,0,0.259) calc(100% - 77px),rgba(0,0,0,0.156) calc(100% - 58px),rgba(0,0,0,0.074) calc(100% - 38px),rgba(0,0,0,0.02) calc(100% - 19px),rgba(0,0,0,0) calc(100% - 0px))}

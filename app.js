@@ -30,12 +30,11 @@
     try { navigator.serviceWorker.register(new URL('sw.js', document.currentScript.src).href).catch(() => {}); } catch (e) {}
   }
 
-  /* ---------- Franja de la hora en Safari ---------- */
-  if (ios && document.querySelector('body > header')) {
-    const tira = el('div', 'pd-orilla'), ver = () => { const h = scrollY > 2; if (tira.hidden !== h) tira.hidden = h; };
-    tira.setAttribute('aria-hidden', 'true'); document.body.append(tira); ver();
-    addEventListener('scroll', ver, { passive: true });
-  }
+  /* ---------- Color detrás de la hora en iPhone (ver vidrio.css) ---------- */
+  // Cambia a media página, lejos de las dos orillas, para que al llegar a cualquiera ya tenga su color.
+  const raiz = document.documentElement;
+  const lienzo = () => raiz.classList.toggle('abajo', scrollY > (raiz.scrollHeight - innerHeight) / 2 + 1);
+  ['scroll', 'resize'].forEach(t => addEventListener(t, lienzo, { passive: true })); lienzo();
 
   /* ---------- Instalar ---------- */
   let deferred = null;
